@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const lang = 'es';
+---
+
+<BaseLayout
+  lang={lang}
+  title="Sector sin señal — Mauricio Diaz"
+  description="Página no encontrada en la versión Fanal (noindex)."
+>
+  <article class="not-found">
+    <p
+      style="font-family: 'Martian Mono', monospace; font-size: var(--tipo-hud); letter-spacing: var(--tracking-hud); text-transform: uppercase; color: var(--hud); margin: 0 0 var(--paso-3);"
+      lang="en"
+    >
+      Bearing unknown
+    </p>
+    <h1>Sector sin señal</h1>
+    <p>
+      El haz no encuentra este rumbo en la guardia. Vuelve al idioma que
+      prefieras:
+    </p>
+    <nav aria-label="Idiomas">
+      <a href={`${base}es/`}>Español</a>
+      <a href={`${base}en/`}>English</a>
+    </nav>
+  </article>
+</BaseLayout>

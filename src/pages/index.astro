@@ -1,0 +1,15 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<RootLayout>
+  <div class="lang-picker">
+    <h1>Mauricio Diaz</h1>
+    <ul>
+      <li><a href={`${base}es/`}>Español</a></li>
+      <li><a href={`${base}en/`}>English</a></li>
+    </ul>
+  </div>
+</RootLayout>

@@ -1,0 +1,24 @@
+@font-face {
+  font-family: 'Anybody';
+  src: url('/mauricio-diaz-v3/fonts/anybody.woff2') format('woff2');
+  font-weight: 560 760;
+  font-stretch: 90% 130%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('/mauricio-diaz-v3/fonts/familjen-grotesk.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('/mauricio-diaz-v3/fonts/martian-mono.woff2') format('woff2');
+  font-weight: 450;
+  font-style: normal;
+  font-display: swap;
+}

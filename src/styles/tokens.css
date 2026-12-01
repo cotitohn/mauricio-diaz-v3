@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+
+  --abismo: oklch(0.15 0.025 250);
+  --superficie: oklch(0.19 0.028 250);
+  --hueso: oklch(0.93 0.012 95);
+  --secundario: oklch(0.74 0.02 240);
+  --hud: oklch(0.68 0.025 240);
+  --luz: oklch(0.97 0.035 88);
+  --theme-color: oklch(0.15 0.025 250);
+
+  --tipo-nombre: clamp(3.25rem, 13vw, 12rem);
+  --tipo-frase: clamp(1.75rem, 4.2vw, 3.5rem);
+  --tipo-titulo: clamp(1.35rem, 2vw, 1.85rem);
+  --tipo-cuerpo: clamp(1.0625rem, 0.2vw + 1rem, 1.25rem);
+  --tipo-hud: 0.6875rem;
+  --medida: 66ch;
+  --interlineado: 1.55;
+  --tracking-hud: 0.12em;
+
+  --marca: 4px;
+  --paso-1: 8px;
+  --paso-2: 12px;
+  --paso-3: 20px;
+  --paso-4: 32px;
+  --paso-5: 52px;
+  --paso-6: 84px;
+  --paso-7: 136px;
+  --margen: clamp(1.25rem, 4vw, 3.5rem);
+  --radio-lente: 50%;
+  --radio-placa: 2px;
+
+  --d-140: 140ms;
+  --d-220: 220ms;
+  --d-380: 380ms;
+  --d-700: 700ms;
+  --d-1200: 1200ms;
+  --e-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --e-lampara: cubic-bezier(0.65, 0, 0.35, 1);
+}
