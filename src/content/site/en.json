@@ -1,0 +1,203 @@
+{
+  "locale": "en",
+  "htmlLang": "en",
+  "ogLocale": "en_US",
+  "title": "Mauricio Diaz — product engineer",
+  "description": "Mauricio Diaz, product engineer in Honduras. Consulting, custom software, and AI agent services. Contact via WhatsApp +504 3395-7261.",
+  "ogAlt": "Mauricio Diaz, product engineer. Version 3 in review.",
+  "jobTitle": "Product engineer",
+  "knowsAbout": [
+    "Flutter",
+    "Dart",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "Docker",
+    "consulting",
+    "custom software development",
+    "AI agent services"
+  ],
+  "skip": "Skip to content",
+  "positioning": "Custom software, consulting, and AI agents for clients in any country.",
+  "nav": [
+    { "href": "#hero", "label": "Home" },
+    { "href": "#declaracion", "label": "Statement" },
+    { "href": "#que-resuelvo", "label": "What I solve" },
+    { "href": "#como-trabajo", "label": "How I work" },
+    { "href": "#stack", "label": "Stack" },
+    { "href": "#formacion", "label": "Education" },
+    { "href": "#confidencialidad", "label": "Confidentiality" },
+    { "href": "#faq", "label": "FAQ" },
+    { "href": "#datos-rapidos", "label": "Quick facts" },
+    { "href": "#contacto", "label": "Contact" }
+  ],
+  "header": {
+    "opticLabel": "Optics",
+    "opticStatic": "STATIC"
+  },
+  "hero": {
+    "id": "hero",
+    "tagline": "Custom software, consulting, and AI agents for clients in any country.",
+    "cta": "Message on WhatsApp",
+    "seeking": "Looking for projects and consulting.",
+    "waMessage": "Hello Mauricio Diaz, I want to talk about a project or consulting."
+  },
+  "declaration": {
+    "id": "declaracion",
+    "text": "Mauricio Diaz designs and builds the software. He owns the outcome."
+  },
+  "solves": {
+    "id": "que-resuelvo",
+    "heading": "What I solve",
+    "problemLabel": "Problem",
+    "resultLabel": "Result",
+    "items": [
+      {
+        "title": "Custom software",
+        "problem": "You need software of your own.",
+        "result": "Mauricio Diaz designs and builds it. Mobile with Flutter and Dart. Web with React and the TypeScript ecosystem. Data in PostgreSQL. Infrastructure with Docker.",
+        "width": "wide"
+      },
+      {
+        "title": "Consulting",
+        "problem": "You need to decide what is worth building.",
+        "result": "Mauricio Diaz’s consulting clears that decision.",
+        "width": "mid"
+      },
+      {
+        "title": "AI agent services",
+        "problem": "Part of the work should be supported by AI agents.",
+        "result": "Mauricio Diaz offers that service. Human review and responsibility for the outcome are his.",
+        "width": "narrow"
+      }
+    ]
+  },
+  "how": {
+    "id": "como-trabajo",
+    "heading": "How I work",
+    "text": "Mauricio Diaz designs and builds. He offers AI agent services. He owns the outcome, with human review."
+  },
+  "stack": {
+    "id": "stack",
+    "heading": "Stack by layer",
+    "layers": [
+      {
+        "id": "capa-movil",
+        "bearing": "Mobile",
+        "heading": "Flutter and Dart",
+        "text": "Mauricio Diaz builds the mobile layer with Flutter and Dart."
+      },
+      {
+        "id": "capa-web",
+        "bearing": "Web",
+        "heading": "React and TypeScript",
+        "text": "On the web, Mauricio Diaz has been working lately with React and the TypeScript ecosystem."
+      },
+      {
+        "id": "capa-datos",
+        "bearing": "Data",
+        "heading": "PostgreSQL",
+        "text": "System data lives in PostgreSQL."
+      },
+      {
+        "id": "capa-infra",
+        "bearing": "Infrastructure",
+        "heading": "Docker",
+        "text": "The infrastructure he uses to run the system is Docker."
+      }
+    ]
+  },
+  "education": {
+    "id": "formacion",
+    "heading": "Education",
+    "text": "Vocational diploma in Computer Science (BTP en Informática) plus a one-year certificate from a programming academy, with solid backend, database, and frontend knowledge. Institution names are not published."
+  },
+  "confidentiality": {
+    "id": "confidencialidad",
+    "bearing": "Reserved sector",
+    "heading": "Confidentiality",
+    "text": "There is no case study section, no client names, no testimonials, and no metrics. Mauricio Diaz’s commissioned work lives in private repositories under confidentiality agreements."
+  },
+  "faq": {
+    "id": "faq",
+    "heading": "Frequently asked questions",
+    "lede": "Questions about Mauricio Diaz’s work. Build date: {date}.",
+    "items": [
+      {
+        "q": "What does Mauricio Diaz do?",
+        "a": "Mauricio Diaz is a product engineer and founder of CotitoHN Autonomous Digital Studio. He offers consulting, custom software development, and AI agent services for clients in any country."
+      },
+      {
+        "q": "What does he build with?",
+        "a": "On mobile he uses Flutter and Dart. On the web, React and the TypeScript ecosystem. Data in PostgreSQL and infrastructure in Docker."
+      },
+      {
+        "q": "In which countries does Mauricio Diaz work?",
+        "a": "Mauricio Diaz works with clients in any country, including English-speaking markets and Europe. This site is in Spanish and English for that reason."
+      },
+      {
+        "q": "Where can past projects be seen?",
+        "a": "They are not published. Mauricio Diaz’s work is in private repositories under confidentiality agreements. This page does not show cases, clients, or figures."
+      },
+      {
+        "q": "How do you reach him and what is he looking for?",
+        "a": "The published contact for Mauricio Diaz is WhatsApp, +504 3395-7261. He is looking for projects and consulting. There is no other channel published here."
+      },
+      {
+        "q": "What is Mauricio Diaz’s education?",
+        "a": "He has a vocational diploma in Computer Science and a one-year certificate from a programming academy. He states solid backend, database, and frontend knowledge. Institution names are not published here."
+      }
+    ]
+  },
+  "facts": {
+    "id": "datos-rapidos",
+    "heading": "Quick facts",
+    "updated": "Facts about Mauricio Diaz. Build date: {date}.",
+    "items": [
+      { "term": "Name", "detail": "Mauricio Diaz" },
+      { "term": "Role", "detail": "Product engineer" },
+      { "term": "Studio", "detail": "Founder of CotitoHN Autonomous Digital Studio" },
+      { "term": "Nationality", "detail": "Honduras" },
+      {
+        "term": "Education",
+        "detail": "Vocational diploma in Computer Science. One-year programming academy certificate."
+      },
+      {
+        "term": "Knowledge",
+        "detail": "Solid backend, database, and frontend knowledge."
+      },
+      { "term": "Stack", "detail": "Flutter, Dart, React, TypeScript, PostgreSQL, and Docker." },
+      {
+        "term": "Services",
+        "detail": "Custom software, consulting, and AI agent services."
+      },
+      {
+        "term": "Market",
+        "detail": "Any country, including English-speaking markets and Europe."
+      },
+      { "term": "Looking for", "detail": "Projects and consulting." },
+      { "term": "Contact", "detail": "WhatsApp +504 3395-7261" },
+      { "term": "LinkedIn", "detail": "https://www.linkedin.com/in/mauriciodiazhn/" },
+      { "term": "GitHub", "detail": "https://github.com/cotitohn" },
+      { "term": "Studio portfolio", "detail": "https://cotitohn.github.io/" }
+    ]
+  },
+  "contact": {
+    "id": "contacto",
+    "heading": "Contact",
+    "lede": "The published channel is WhatsApp. There is no email or form on this page.",
+    "noChannels": "No business hours are published.",
+    "messageLabel": "The message that opens in WhatsApp",
+    "phoneLabel": "WhatsApp"
+  },
+  "footer": {
+    "portfolio": "Studio portfolio",
+    "updated": "Updated on",
+    "monogram": "The MD monogram is generated on each build. There is no portrait.",
+    "fonts": "Fonts",
+    "langLabel": "Language",
+    "introAgain": "Watch the intro again",
+    "reviewNote": "Version 3 in review. The public canonical page today is https://cotitohn.github.io/mauricio-diaz/.",
+    "translationPending": "English copy: faithful translation, pending human review."
+  }
+}

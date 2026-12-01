@@ -1,0 +1,157 @@
+---
+import facts from '../generated/facts.json';
+import type { CollectionEntry } from 'astro:content';
+import { PHONE_DISPLAY, fill, wa } from '../lib/site';
+import { linkTerms } from '../lib/render-text';
+
+interface Props {
+  copy: CollectionEntry<'site'>['data'];
+}
+
+const { copy } = Astro.props;
+const whatsapp = wa(copy.hero.waMessage);
+const links = linkTerms(copy.locale);
+const monogramLabel =
+  copy.locale === 'en' ? 'MD monogram of Mauricio Diaz' : 'Monograma MD de Mauricio Diaz';
+---
+
+<article class="landing">
+  <header class="hero" id={copy.hero.id}>
+    <h1 class="hero__name">Mauricio Diaz</h1>
+    <p class="hero__title">{copy.jobTitle}</p>
+    <p class="hero__tagline">{copy.hero.tagline}</p>
+    <p class="hero__studio">
+      {
+        copy.locale === 'es'
+          ? 'Mauricio Diaz es ingeniero de producto y fundador de CotitoHN Autonomous Digital Studio, en Honduras.'
+          : 'Mauricio Diaz is a product engineer and founder of CotitoHN Autonomous Digital Studio, in Honduras.'
+      }
+    </p>
+    <a class="cta-primary" href={whatsapp}>
+      {copy.hero.cta}
+      <span class="cta-primary__phone">{PHONE_DISPLAY}</span>
+    </a>
+    <p class="hero__seeking">{copy.hero.seeking}</p>
+    <img
+      class="monogram"
+      src={`${import.meta.env.BASE_URL}monogram.svg`}
+      width="96"
+      height="96"
+      alt={monogramLabel}
+    />
+  </header>
+
+  <section
+    class="declaration"
+    id={copy.declaration.id}
+    aria-labelledby="declaracion-title"
+  >
+    <h2 class="declaration__text" id="declaracion-title">{copy.declaration.text}</h2>
+  </section>
+
+  <section
+    class="solves"
+    id={copy.solves.id}
+    aria-labelledby="solves-title"
+  >
+    <h2 id="solves-title">{copy.solves.heading}</h2>
+    {
+      copy.solves.items.map((item) => (
+        <article class:list={['solve-block', item.width && `solve-block--${item.width}`]}>
+          <h3>{item.title}</h3>
+          <p>
+            <strong>{copy.solves.problemLabel}:</strong> {item.problem}
+          </p>
+          <p>
+            <strong>{copy.solves.resultLabel}:</strong> {item.result}
+          </p>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="how" id={copy.how.id} aria-labelledby="how-title">
+    <h2 id="how-title">{copy.how.heading}</h2>
+    <p>{copy.how.text}</p>
+  </section>
+
+  <section class="stack" id={copy.stack.id} aria-labelledby="stack-title">
+    <h2 id="stack-title">{copy.stack.heading}</h2>
+    {
+      copy.stack.layers.map((layer) => (
+        <section
+          class="stack-layer"
+          id={layer.id}
+          aria-labelledby={`${layer.id}-title`}
+        >
+          <p class="stack-layer__bearing">{layer.bearing}</p>
+          <h3 id={`${layer.id}-title`}>{layer.heading}</h3>
+          <p>{layer.text}</p>
+        </section>
+      ))
+    }
+  </section>
+
+  <section class="education" id={copy.education.id} aria-labelledby="education-title">
+    <h2 id="education-title">{copy.education.heading}</h2>
+    <p>{copy.education.text}</p>
+  </section>
+
+  <section
+    class="confidentiality"
+    id={copy.confidentiality.id}
+    aria-labelledby="confidentiality-title"
+  >
+    <p class="confidentiality__bearing">{copy.confidentiality.bearing}</p>
+    <h2 id="confidentiality-title">{copy.confidentiality.heading}</h2>
+    <p>{copy.confidentiality.text}</p>
+  </section>
+
+  <section class="faq" id={copy.faq.id} aria-labelledby="faq-title">
+    <h2 id="faq-title">{copy.faq.heading}</h2>
+    <p class="lede">{fill(copy.faq.lede, { date: facts.generatedAt })}</p>
+    {
+      copy.faq.items.map((item) => (
+        <div class="faq-item">
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="facts" id={copy.facts.id} aria-labelledby="facts-title">
+    <h2 id="facts-title">{copy.facts.heading}</h2>
+    <p class="updated">{fill(copy.facts.updated, { date: facts.generatedAt })}</p>
+    <dl class="facts-list">
+      {
+        copy.facts.items.map((item) => (
+          <div class="facts-row">
+            <dt>{item.term}</dt>
+            <dd>
+              {links.has(item.term) ? (
+                <a href={item.detail}>{item.detail}</a>
+              ) : (
+                item.detail
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="contact" id={copy.contact.id} aria-labelledby="contact-title">
+    <h2 id="contact-title">{copy.contact.heading}</h2>
+    <p class="lede">{copy.contact.lede}</p>
+    <p class="phone">{PHONE_DISPLAY}</p>
+    <a class="cta-primary" href={whatsapp}>
+      {copy.hero.cta}
+      <span class="cta-primary__phone">{copy.contact.phoneLabel}</span>
+    </a>
+    <p>{copy.contact.noChannels}</p>
+    <p class="wa-message">
+      {copy.contact.messageLabel}: «{copy.hero.waMessage}»
+    </p>
+  </section>
+</article>

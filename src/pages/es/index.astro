@@ -1,8 +1,12 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Landing from '../../components/Landing.astro';
+
+const entry = await getEntry('site', 'es');
+if (!entry) throw new Error('Missing site/es content');
 ---
 
-<BaseLayout lang="es" title="Mauricio Diaz — ingeniero de producto">
-  <h1 class="hero-name">Mauricio Diaz</h1>
-  <p class="hero-title">Ingeniero de producto</p>
+<BaseLayout copy={entry.data}>
+  <Landing copy={entry.data} />
 </BaseLayout>

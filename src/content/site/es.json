@@ -1,0 +1,202 @@
+{
+  "locale": "es",
+  "htmlLang": "es-HN",
+  "ogLocale": "es_HN",
+  "title": "Mauricio Diaz — ingeniero de producto",
+  "description": "Mauricio Diaz, ingeniero de producto en Honduras. Consultoría, software a medida y agentes de IA. Contacto por WhatsApp +504 3395-7261.",
+  "ogAlt": "Mauricio Diaz, ingeniero de producto. Versión 3 en revisión.",
+  "jobTitle": "Ingeniero de producto",
+  "knowsAbout": [
+    "Flutter",
+    "Dart",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "Docker",
+    "consultoría",
+    "desarrollo de software a medida",
+    "servicios con agentes de IA"
+  ],
+  "skip": "Saltar al contenido",
+  "positioning": "Software a medida, consultoría y agentes de IA para clientes de cualquier país.",
+  "nav": [
+    { "href": "#hero", "label": "Inicio" },
+    { "href": "#declaracion", "label": "Declaración" },
+    { "href": "#que-resuelvo", "label": "Qué resuelvo" },
+    { "href": "#como-trabajo", "label": "Cómo trabajo" },
+    { "href": "#stack", "label": "Stack" },
+    { "href": "#formacion", "label": "Formación" },
+    { "href": "#confidencialidad", "label": "Confidencialidad" },
+    { "href": "#faq", "label": "Preguntas" },
+    { "href": "#datos-rapidos", "label": "Datos rápidos" },
+    { "href": "#contacto", "label": "Contacto" }
+  ],
+  "header": {
+    "opticLabel": "Óptica",
+    "opticStatic": "ESTÁTICA"
+  },
+  "hero": {
+    "id": "hero",
+    "tagline": "Software a medida, consultoría y agentes de IA para clientes de cualquier país.",
+    "cta": "Escribir por WhatsApp",
+    "seeking": "Busca proyectos y consultoría.",
+    "waMessage": "Hola Mauricio Diaz, quiero hablar de un proyecto o de consultoría."
+  },
+  "declaration": {
+    "id": "declaracion",
+    "text": "Mauricio Diaz diseña y construye el software. La responsabilidad del resultado es suya."
+  },
+  "solves": {
+    "id": "que-resuelvo",
+    "heading": "Qué resuelvo",
+    "problemLabel": "Problema",
+    "resultLabel": "Resultado",
+    "items": [
+      {
+        "title": "Software a medida",
+        "problem": "Hace falta un software propio.",
+        "result": "Mauricio Diaz lo diseña y lo construye. En móvil, Flutter y Dart. En web, React y el ecosistema TypeScript. Los datos, en PostgreSQL. La infraestructura, Docker.",
+        "width": "wide"
+      },
+      {
+        "title": "Consultoría",
+        "problem": "Hay que decidir qué tiene sentido construir.",
+        "result": "La consultoría de Mauricio Diaz ordena esa decisión.",
+        "width": "mid"
+      },
+      {
+        "title": "Servicios con agentes de IA",
+        "problem": "Una parte del trabajo se quiere apoyar en agentes de IA.",
+        "result": "Mauricio Diaz ofrece ese servicio. La revisión humana y la responsabilidad del resultado son suyas.",
+        "width": "narrow"
+      }
+    ]
+  },
+  "how": {
+    "id": "como-trabajo",
+    "heading": "Cómo trabajo",
+    "text": "Mauricio Diaz diseña y construye. Ofrece servicios con agentes de IA. La responsabilidad del resultado es suya, con revisión humana."
+  },
+  "stack": {
+    "id": "stack",
+    "heading": "Stack por capa",
+    "layers": [
+      {
+        "id": "capa-movil",
+        "bearing": "Móvil",
+        "heading": "Flutter y Dart",
+        "text": "La capa móvil la construye Mauricio Diaz con Flutter y Dart."
+      },
+      {
+        "id": "capa-web",
+        "bearing": "Web",
+        "heading": "React y TypeScript",
+        "text": "En web, Mauricio Diaz trabaja últimamente con React y el ecosistema TypeScript."
+      },
+      {
+        "id": "capa-datos",
+        "bearing": "Datos",
+        "heading": "PostgreSQL",
+        "text": "Los datos del sistema van en PostgreSQL."
+      },
+      {
+        "id": "capa-infra",
+        "bearing": "Infraestructura",
+        "heading": "Docker",
+        "text": "La infraestructura que usa para poner el sistema en marcha es Docker."
+      }
+    ]
+  },
+  "education": {
+    "id": "formacion",
+    "heading": "Formación",
+    "text": "BTP en Informática y un certificado de una academia de programadores de un año, con conocimientos sólidos de backend, bases de datos y frontend. Los nombres de las instituciones no están publicados."
+  },
+  "confidentiality": {
+    "id": "confidencialidad",
+    "bearing": "Sector reservado",
+    "heading": "Confidencialidad",
+    "text": "No hay sección de casos, ni clientes, ni testimonios, ni métricas. El trabajo de encargo de Mauricio Diaz vive en repositorios privados bajo acuerdos de confidencialidad."
+  },
+  "faq": {
+    "id": "faq",
+    "heading": "Preguntas frecuentes",
+    "lede": "Preguntas sobre el trabajo de Mauricio Diaz. Fecha de build: {date}.",
+    "items": [
+      {
+        "q": "¿A qué se dedica Mauricio Diaz?",
+        "a": "Mauricio Diaz es ingeniero de producto y fundador de CotitoHN Autonomous Digital Studio. Ofrece consultoría, desarrollo de software a medida y servicios con agentes de IA para clientes de cualquier país."
+      },
+      {
+        "q": "¿Con qué herramientas construye?",
+        "a": "En móvil trabaja con Flutter y Dart. En web, con React y el ecosistema TypeScript. Los datos van en PostgreSQL y la infraestructura en Docker."
+      },
+      {
+        "q": "¿En qué países trabaja Mauricio Diaz?",
+        "a": "Mauricio Diaz trabaja con clientes de cualquier país, incluidos los de habla inglesa y Europa. Por eso esta web está en español y en inglés."
+      },
+      {
+        "q": "¿Dónde se ven los proyectos anteriores?",
+        "a": "No se publican. El trabajo de Mauricio Diaz está en repositorios privados bajo acuerdos de confidencialidad. Esta página no muestra casos, clientes ni cifras."
+      },
+      {
+        "q": "¿Cómo se le escribe y qué está buscando?",
+        "a": "El contacto publicado de Mauricio Diaz es WhatsApp, +504 3395-7261. Busca proyectos y consultoría. No hay otro canal publicado aquí."
+      },
+      {
+        "q": "¿Qué formación tiene Mauricio Diaz?",
+        "a": "Tiene un BTP en Informática y un certificado de una academia de programadores de un año. Declara conocimientos sólidos de backend, bases de datos y frontend. Los nombres de las instituciones no están publicados."
+      }
+    ]
+  },
+  "facts": {
+    "id": "datos-rapidos",
+    "heading": "Datos rápidos",
+    "updated": "Datos sobre Mauricio Diaz. Fecha de build: {date}.",
+    "items": [
+      { "term": "Nombre", "detail": "Mauricio Diaz" },
+      { "term": "Oficio", "detail": "Ingeniero de producto" },
+      { "term": "Estudio", "detail": "Fundador de CotitoHN Autonomous Digital Studio" },
+      { "term": "Nacionalidad", "detail": "Honduras" },
+      {
+        "term": "Formación",
+        "detail": "BTP en Informática. Certificado de una academia de programadores de un año."
+      },
+      {
+        "term": "Conocimiento",
+        "detail": "Conocimientos sólidos de backend, bases de datos y frontend."
+      },
+      { "term": "Stack", "detail": "Flutter, Dart, React, TypeScript, PostgreSQL y Docker." },
+      {
+        "term": "Servicios",
+        "detail": "Software a medida, consultoría y servicios con agentes de IA."
+      },
+      {
+        "term": "Mercado",
+        "detail": "Cualquier país, incluidos los de habla inglesa y Europa."
+      },
+      { "term": "Busca", "detail": "Proyectos y consultoría." },
+      { "term": "Contacto", "detail": "WhatsApp +504 3395-7261" },
+      { "term": "LinkedIn", "detail": "https://www.linkedin.com/in/mauriciodiazhn/" },
+      { "term": "GitHub", "detail": "https://github.com/cotitohn" },
+      { "term": "Portafolio del estudio", "detail": "https://cotitohn.github.io/" }
+    ]
+  },
+  "contact": {
+    "id": "contacto",
+    "heading": "Contacto",
+    "lede": "El canal publicado es WhatsApp. No hay correo ni formulario en esta página.",
+    "noChannels": "No hay un horario publicado.",
+    "messageLabel": "El mensaje que se abre en WhatsApp",
+    "phoneLabel": "WhatsApp"
+  },
+  "footer": {
+    "portfolio": "Portafolio del estudio",
+    "updated": "Actualizado el",
+    "monogram": "El monograma MD se genera en cada build. No hay retrato.",
+    "fonts": "Fuentes",
+    "langLabel": "Idioma",
+    "introAgain": "Ver la intro otra vez",
+    "reviewNote": "Versión 3 en revisión. La página pública canónica hoy es https://cotitohn.github.io/mauricio-diaz/."
+  }
+}

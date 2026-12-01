@@ -1,0 +1,21 @@
+{
+  "title": "Mauricio Diaz — idioma",
+  "description": "Selector de idioma de la landing v3 de Mauricio Diaz (en revisión, noindex).",
+  "choose": "Elige el idioma de la página.",
+  "es": {
+    "heading": "Español",
+    "text": "Mauricio Diaz, ingeniero de producto. Consultoría, software a medida y agentes de IA.",
+    "cta": "Entrar en español"
+  },
+  "en": {
+    "heading": "English",
+    "text": "Mauricio Diaz, product engineer. Consulting, custom software, and AI agents.",
+    "cta": "Enter in English"
+  },
+  "contact": "Contacto publicado",
+  "footer": {
+    "portfolio": "Portafolio del estudio",
+    "updated": "Actualizado el",
+    "reviewNote": "Versión 3 en revisión. La página pública canónica hoy es https://cotitohn.github.io/mauricio-diaz/."
+  }
+}

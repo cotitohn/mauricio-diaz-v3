@@ -1,8 +1,19 @@
 ---
 import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import JsonLd from '../components/JsonLd.astro';
+import facts from '../generated/facts.json';
+import type { CollectionEntry } from 'astro:content';
+import { abs, CANONICAL_PUBLIC_V1 } from '../lib/site';
 
+interface Props {
+  gate: CollectionEntry<'gate'>['data'];
+}
+
+const { gate } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = abs('/og-root.svg');
 ---
 
 <!doctype html>
@@ -10,32 +21,37 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="oklch(0.15 0.025 250)" />
-    <link rel="canonical" href={canonical} />
-    <title>Mauricio Diaz — idioma</title>
-    <meta
-      name="description"
-      content="Selector de idioma de la landing v3 de Mauricio Diaz (en revisión, noindex)."
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <Seo
+      title={gate.title}
+      description={gate.description}
+      canonical={canonical}
+      ogLocale="es_HN"
+      ogImage={ogImage}
+      ogAlt="Mauricio Diaz — selector de idioma, versión 3 en revisión"
     />
-    <link
-      rel="preload"
-      href={`${base}fonts/anybody.woff2`}
-      as="font"
-      type="font/woff2"
-      crossorigin
+    <JsonLd
+      kind="root"
+      description={gate.description}
     />
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <a href={base}>Fanal</a>
     </header>
-    <main class="site-main" id="contenido">
+  <main class="site-main" id="contenido">
       <slot />
     </main>
     <footer class="site-footer">
       <p>
-        Versión en revisión · <span lang="en">noindex</span>
+        {gate.footer.reviewNote}{' '}
+        <a href={CANONICAL_PUBLIC_V1}>v1</a>
+      </p>
+      <p>
+        {gate.footer.updated} {facts.generatedAt}.
       </p>
     </footer>
   </body>

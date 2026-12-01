@@ -1,0 +1,9 @@
+# mauricio-diaz-v3 — fase de revisión (noindex en cada HTML).
+# En un project site de GitHub Pages, Google puede leer
+# https://cotitohn.github.io/robots.txt en lugar de este archivo.
+# No editar el robots del portafolio (cotitohn.github.io).
+
+User-agent: *
+Disallow:
+
+# IndexNow: desactivado mientras haya noindex (ver README).
