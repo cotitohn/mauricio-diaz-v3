@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  lang: 'es' | 'en';
+  title: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const metaDescription =
+  description ??
+  (lang === 'es'
+    ? 'Mauricio Diaz, ingeniero de producto. Versión 3 en revisión.'
+    : 'Mauricio Diaz, product engineer. Version 3 in review.');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="oklch(0.15 0.025 250)" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    <link
+      rel="preload"
+      href={`${base}fonts/anybody.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href={base}>{lang === 'es' ? 'Fanal' : 'Fanal'}</a>
+    </header>
+    <main class="site-main" id="contenido">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      {
+        lang === 'es' ? (
+          <p>
+            Versión en revisión · <span lang="en">noindex</span> · Canónica
+            actual:{' '}
+            <a href="https://cotitohn.github.io/mauricio-diaz/">v1</a>
+          </p>
+        ) : (
+          <p>
+            Review build · <span lang="en">noindex</span> · Current canonical:{' '}
+            <a href="https://cotitohn.github.io/mauricio-diaz/">v1</a>
+          </p>
+        )
+      }
+    </footer>
+  </body>
+</html>

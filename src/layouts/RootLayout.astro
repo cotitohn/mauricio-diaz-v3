@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="oklch(0.15 0.025 250)" />
+    <link rel="canonical" href={canonical} />
+    <title>Mauricio Diaz — idioma</title>
+    <meta
+      name="description"
+      content="Selector de idioma de la landing v3 de Mauricio Diaz (en revisión, noindex)."
+    />
+    <link
+      rel="preload"
+      href={`${base}fonts/anybody.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href={base}>Fanal</a>
+    </header>
+    <main class="site-main" id="contenido">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        Versión en revisión · <span lang="en">noindex</span>
+      </p>
+    </footer>
+  </body>
+</html>

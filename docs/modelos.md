@@ -21,3 +21,4 @@ La excepción no se hereda. Termina con el PR de cierre aprobado o con una cance
 | Fecha | Tarea | Modelo | Motivo | PR |
 | --- | --- | --- | --- | --- |
 | 2026-12-01 | PR 1, documentos y diseño | Grok 4.7 | Excepción §15 punto 1 (concepto y tokens). Fable no disponible en el entorno: Cursor exige comprar créditos para modelos no Grok, y comprar no está autorizado | https://github.com/cotitohn/mauricio-diaz-v3/pull/1 |
+| 2026-12-01 | PR 2, andamiaje, CI, despliegue y noindex | Composer 2.5 | Modelo económico (§15 y §16.2) | (este PR) |

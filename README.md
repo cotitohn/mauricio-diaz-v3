@@ -4,13 +4,13 @@ Landing personal de Mauricio Diaz, versión 3 («Fanal»).
 
 URL de publicación: https://cotitohn.github.io/mauricio-diaz-v3/
 
-Esta rama no despliega la página. La dirección queda escrita para cuando exista el sitio.
+El sitio se construye con Astro (salida estática) y se publica en la URL anterior al hacer merge en `main`, con GitHub Actions (`withastro/action` + `actions/deploy-pages`).
 
 Estado: en revisión. Cada HTML se publica con `noindex, follow` hasta que Mauricio Diaz elija una sola página canónica entre la v1, la v2 y la v3. Mientras dure esa fase no se envía sitemap ni IndexNow. El pie y `llms.txt`, cuando existan, señalan como página pública canónica de hoy a https://cotitohn.github.io/mauricio-diaz/
 
 La v1 (`cotitohn/mauricio-diaz`, https://cotitohn.github.io/mauricio-diaz/) y la v2 (`cotitohn/mauricio-diaz-v2`, https://cotitohn.github.io/mauricio-diaz-v2/) no se tocan. Tampoco el portafolio `cotitohn/cotitohn.github.io`. Cero commits, cero pull requests y cero issues en esos tres repositorios durante este encargo.
 
-Este repositorio todavía no tiene código de la página. Las decisiones están en `docs/`.
+Andamiaje actual: selector de idioma en la raíz, homes mínimas en `/es/` y `/en/`, tokens en `src/styles/tokens.css`, fuentes OFL en `public/fonts/`. El contenido completo llega en el PR 3.
 
 | Documento | Qué guarda |
 | --- | --- |
