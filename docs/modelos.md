@@ -1,0 +1,23 @@
+# Modelos
+
+Excepción de costo de la sección 15 del brief. Mau la autorizó el 1 de diciembre de 2026, según el brief, y vale solo para esta v3.
+
+Cubre tres tareas, y ninguna más:
+
+1. El diseño del concepto y de los tokens (`docs/diseno.md`).
+2. El shader y la arquitectura de la escena.
+3. La QA final: diseño, rendimiento, accesibilidad y el brief de Awwwards.
+
+Si un modelo de Fable está disponible en el entorno, se usa en esas tres tareas. Si no lo está, se usa el modelo más potente disponible y se anota aquí cuál fue y por qué.
+
+Todo lo demás (andamiaje de Astro, CI, copy a partir de hechos, SEO, `llms.txt`, imágenes, correcciones de CSS o de enlaces, documentación menor) va con el modelo económico. No se relanza un modelo potente para corregir un texto o un estilo.
+
+Siguen los encargos chicos y un PR por cambio. Antes de cada lanzamiento potente, un aviso de una línea a Goji, con el modelo y el para qué. Al hacer merge, se deja de vigilar el agente terminado.
+
+La excepción no se hereda. Termina con el PR de cierre aprobado o con una cancelación de Mau. No autoriza una v4, ni un cambio posterior de la v1, de la v2 o de la v3 ya elegida.
+
+## Registro
+
+| Fecha | Tarea | Modelo | Motivo | PR |
+| --- | --- | --- | --- | --- |
+| 2026-12-01 | PR 1, documentos y diseño | Grok 4.7 | Excepción §15 punto 1 (concepto y tokens). Fable no disponible en el entorno: Cursor exige comprar créditos para modelos no Grok, y comprar no está autorizado | Rama `v3/docs`. El número del PR se anota al abrirlo |
