@@ -1,0 +1,114 @@
+---
+import facts from '../generated/facts.json';
+import {
+  GITHUB,
+  LINKEDIN,
+  PERSON_NAME,
+  STUDIO_NAME,
+  STUDIO_URL,
+  abs,
+} from '../lib/site';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  kind: 'profile' | 'root';
+  locale?: 'es' | 'en';
+  description: string;
+  jobTitle?: string;
+  knowsAbout?: string[];
+  faq?: FaqItem[];
+}
+
+const { kind, locale = 'es', description, jobTitle, knowsAbout = [], faq = [] } = Astro.props;
+
+const siteRoot = abs('/');
+const personId = `${siteRoot}#person-v3`;
+const orgId = `${siteRoot}#organization-v3`;
+const websiteId = `${siteRoot}#website-v3`;
+const pageUrl = kind === 'root' ? abs('/') : abs(`/${locale}/`);
+const image = abs('/monogram.svg');
+
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: PERSON_NAME,
+  jobTitle: jobTitle ?? 'Ingeniero de producto',
+  description,
+  image,
+  url: siteRoot,
+  nationality: { '@type': 'Country', name: 'Honduras' },
+  knowsAbout,
+  sameAs: [LINKEDIN, GITHUB],
+  worksFor: { '@id': orgId },
+};
+
+const organization = {
+  '@type': 'Organization',
+  '@id': orgId,
+  name: STUDIO_NAME,
+  url: STUDIO_URL,
+  founder: { '@id': personId },
+  sameAs: [GITHUB],
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  url: siteRoot,
+  name: PERSON_NAME,
+  inLanguage: ['es', 'en'],
+};
+
+const graph: Record<string, unknown>[] = [website, person, organization];
+
+if (kind === 'profile') {
+  graph.push({
+    '@type': 'ProfilePage',
+    '@id': `${pageUrl}#profilepage-v3`,
+    url: pageUrl,
+    inLanguage: locale,
+    dateModified: facts.generatedAt,
+    isPartOf: { '@id': websiteId },
+    mainEntity: { '@id': personId },
+    primaryImageOfPage: image,
+  });
+  if (faq.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq-v3`,
+      url: pageUrl,
+      inLanguage: locale,
+      isPartOf: { '@id': websiteId },
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
+} else {
+  graph.push({
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage-v3`,
+    url: pageUrl,
+    name: PERSON_NAME,
+    description,
+    inLanguage: ['es', 'en'],
+    dateModified: facts.generatedAt,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': personId },
+    primaryImageOfPage: image,
+  });
+}
+
+const payload = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(payload)} />

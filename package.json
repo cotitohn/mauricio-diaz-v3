@@ -4,16 +4,18 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build",
+    "dev": "node scripts/prebuild.mjs && astro dev",
+    "build": "node scripts/prebuild.mjs && astro check && astro build && npx tsx scripts/postbuild.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "node scripts/prebuild.mjs && astro check"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
     "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.7",
+    "tsx": "^4.23.15",
     "typescript": "5.9.3"
   },
   "engines": {

@@ -1,32 +1,45 @@
 ---
 import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import JsonLd from '../components/JsonLd.astro';
+import facts from '../generated/facts.json';
+import type { CollectionEntry } from 'astro:content';
+import {
+  GITHUB,
+  LINKEDIN,
+  PERSON_NAME,
+  STUDIO_URL,
+  CANONICAL_PUBLIC_V1,
+  abs,
+} from '../lib/site';
+
+type SiteCopy = CollectionEntry<'site'>['data'];
 
 interface Props {
-  lang: 'es' | 'en';
-  title: string;
-  description?: string;
+  copy: SiteCopy;
 }
 
-const { lang, title, description } = Astro.props;
+const { copy } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const metaDescription =
-  description ??
-  (lang === 'es'
-    ? 'Mauricio Diaz, ingeniero de producto. Versión 3 en revisión.'
-    : 'Mauricio Diaz, product engineer. Version 3 in review.');
+const ogImage = copy.locale === 'en' ? abs('/og-en.svg') : abs('/og-es.svg');
+const htmlLang = copy.locale === 'en' ? 'en' : 'es';
+const home = abs(`/${copy.locale}/`);
+const fontLinks = [
+  { href: `${base}fonts/OFL-anybody.txt`, label: 'Anybody' },
+  { href: `${base}fonts/OFL-familjen-grotesk.txt`, label: 'Familjen Grotesk' },
+  { href: `${base}fonts/OFL-martian-mono.txt`, label: 'Martian Mono' },
+];
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="oklch(0.15 0.025 250)" />
-    <link rel="canonical" href={canonical} />
-    <title>{title}</title>
-    <meta name="description" content={metaDescription} />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <link
       rel="preload"
       href={`${base}fonts/anybody.woff2`}
@@ -34,29 +47,102 @@ const metaDescription =
       type="font/woff2"
       crossorigin
     />
+  <!--
+    Verificación de buscadores: slot vacío a propósito.
+    Mau pega aquí la meta de Google Search Console y la de Bing.
+  -->
+    <Seo
+      title={copy.title}
+      description={copy.description}
+      canonical={canonical}
+      ogLocale={copy.ogLocale}
+      ogImage={ogImage}
+      ogAlt={copy.ogAlt}
+    />
+    <JsonLd
+      kind="profile"
+      locale={copy.locale}
+      description={copy.positioning}
+      jobTitle={copy.jobTitle}
+      knowsAbout={copy.knowsAbout}
+      faq={copy.faq.items}
+    />
   </head>
   <body>
-    <header class="site-header">
-      <a href={base}>{lang === 'es' ? 'Fanal' : 'Fanal'}</a>
+    <a class="skip-link" href="#contenido">{copy.skip}</a>
+    <header class="site-header" id="cabecera">
+      <div class="site-header__name">
+        <a href={home}>
+          <abbr title={PERSON_NAME} class="monogram-abbr">MD</abbr>
+          <span class="site-header__role">{copy.jobTitle}</span>
+        </a>
+      </div>
+      <nav class="site-header__lang" aria-label={copy.footer.langLabel}>
+        <a href={abs('/es/')} hreflang="es" lang="es" aria-current={copy.locale === 'es' ? 'page' : undefined}>ES</a>
+        <a href={abs('/en/')} hreflang="en" lang="en" aria-current={copy.locale === 'en' ? 'page' : undefined}>EN</a>
+      </nav>
+      <p class="site-header__optic" aria-label={copy.header.opticLabel}>
+        <span class="site-header__optic-label">{copy.header.opticLabel}</span>
+        <span class="site-header__optic-value">{copy.header.opticStatic}</span>
+      </p>
     </header>
+    <nav class="section-nav" aria-label={copy.locale === 'en' ? 'Sections' : 'Secciones'}>
+      <ul>
+        {
+          copy.nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
     <main class="site-main" id="contenido">
       <slot />
     </main>
     <footer class="site-footer">
-      {
-        lang === 'es' ? (
-          <p>
-            Versión en revisión · <span lang="en">noindex</span> · Canónica
-            actual:{' '}
-            <a href="https://cotitohn.github.io/mauricio-diaz/">v1</a>
-          </p>
-        ) : (
-          <p>
-            Review build · <span lang="en">noindex</span> · Current canonical:{' '}
-            <a href="https://cotitohn.github.io/mauricio-diaz/">v1</a>
-          </p>
-        )
-      }
+      <nav aria-label={copy.footer.portfolio}>
+        <a href={LINKEDIN} rel="me">LinkedIn</a>
+        <a href={GITHUB} rel="me">GitHub</a>
+        <a href={STUDIO_URL}>{copy.footer.portfolio}</a>
+        <a href={abs('/es/')} hreflang="es" lang="es">ES</a>
+        <a href={abs('/en/')} hreflang="en" lang="en">EN</a>
+      </nav>
+      <p>
+        {copy.footer.updated} {facts.generatedAt}.
+        {
+          facts.commitShort && (
+            <>
+              {' '}
+              Build{' '}
+              <a href={`https://github.com/cotitohn/mauricio-diaz-v3/commit/${facts.commitShort}`}>
+                {facts.commitShort}
+              </a>
+            </>
+          )
+        }
+      </p>
+      <p>{copy.footer.monogram}</p>
+      <p>
+        {copy.footer.fonts}:
+        {
+          fontLinks.map((font, index) => (
+            <>
+              {index === 0 ? ' ' : ', '}
+              <a href={font.href}>{font.label}</a>
+            </>
+          ))
+        }{' '}
+        OFL.
+      </p>
+      <p>
+        <a href={`${home}?intro=1`}>{copy.footer.introAgain}</a>
+      </p>
+      <p>
+        {copy.footer.reviewNote}{' '}
+        <a href={CANONICAL_PUBLIC_V1}>v1</a>
+      </p>
+      {copy.footer.translationPending && <p class="translation-pending">{copy.footer.translationPending}</p>}
     </footer>
   </body>
 </html>

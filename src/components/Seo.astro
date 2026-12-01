@@ -1,0 +1,55 @@
+---
+import { abs } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  ogLocale: string;
+  ogImage: string;
+  ogAlt: string;
+  robots?: string;
+  alternates?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogLocale,
+  ogImage,
+  ogAlt,
+  robots = 'noindex, follow',
+  alternates = true,
+} = Astro.props;
+
+const alternateLocale = ogLocale === 'en_US' ? 'es_HN' : 'en_US';
+const links = [
+  { hreflang: 'es', href: abs('/es/') },
+  { hreflang: 'en', href: abs('/en/') },
+  { hreflang: 'x-default', href: abs('/') },
+];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{alternates && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={robots} />
+{
+  alternates &&
+    links.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)
+}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content="profile" />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogAlt} />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:locale:alternate" content={alternateLocale} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />

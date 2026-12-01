@@ -1,15 +1,33 @@
 ---
+import { getEntry } from 'astro:content';
 import RootLayout from '../layouts/RootLayout.astro';
 
+const gateEntry = await getEntry('gate', 'gate');
+if (!gateEntry) throw new Error('Missing gate content');
+const gate = gateEntry.data;
 const base = import.meta.env.BASE_URL;
 ---
 
-<RootLayout>
+<RootLayout gate={gate}>
   <div class="lang-picker">
     <h1>Mauricio Diaz</h1>
+    <p>{gate.choose}</p>
     <ul>
-      <li><a href={`${base}es/`}>Español</a></li>
-      <li><a href={`${base}en/`}>English</a></li>
+      <li>
+        <a href={`${base}es/`} hreflang="es" lang="es">
+          <span>{gate.es.heading}</span>
+          <span class="lang-picker__desc">{gate.es.text}</span>
+        </a>
+      </li>
+      <li>
+        <a href={`${base}en/`} hreflang="en" lang="en">
+          <span>{gate.en.heading}</span>
+          <span class="lang-picker__desc">{gate.en.text}</span>
+        </a>
+      </li>
     </ul>
+    <p class="lang-picker__contact">
+      {gate.contact}: <a href="https://wa.me/50433957261">WhatsApp +504 3395-7261</a>
+    </p>
   </div>
 </RootLayout>

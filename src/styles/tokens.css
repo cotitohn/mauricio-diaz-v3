@@ -14,6 +14,7 @@
   --tipo-titulo: clamp(1.35rem, 2vw, 1.85rem);
   --tipo-cuerpo: clamp(1.0625rem, 0.2vw + 1rem, 1.25rem);
   --tipo-hud: 0.6875rem;
+  --tipo-pequeno: 0.8125rem;
   --medida: 66ch;
   --interlineado: 1.55;
   --tracking-hud: 0.12em;
