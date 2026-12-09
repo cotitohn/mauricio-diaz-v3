@@ -108,7 +108,13 @@ const commitHref = facts.commitShort
   <div class="hud__cell hud__cell--br hud__cell--interactive hud__cell--desktop-only">
     <p class="hud__optic">
       <span class="hud__mono">{copy.header.opticLabel}:</span>
-      <span class="hud__mono" data-hud-optic>{copy.header.opticStatic}</span>
+      <span
+        class="hud__mono"
+        data-hud-optic
+        data-optic-0={copy.header.opticStatic}
+        data-optic-1={copy.header.opticWebgl}
+        data-optic-2={copy.header.opticWebgpu}
+      >{copy.header.opticStatic}</span>
     </p>
     <button
       type="button"

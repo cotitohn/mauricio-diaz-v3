@@ -1,9 +1,10 @@
 /**
  * Post-build manifest of critical resources for intro progress (brief §6.3).
  */
-import { readdirSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -66,14 +67,23 @@ function main() {
     });
   }
 
-  /** Reserved for PR 7 — optional scene chunk (not in total until url is set). */
+  const sceneFiles = readdirSync(astroDir).filter((name) => /^scene-.*\.js$/.test(name) || /^scene\..*\.js$/.test(name));
+  if (!sceneFiles.length) {
+    throw new Error('critical-manifest: missing scene chunk in dist/_astro');
+  }
+  const sceneBytes = sceneFiles.reduce((sum, name) => sum + bytes(join(astroDir, name)), 0);
+  const sceneGzip = sceneFiles.reduce(
+    (sum, name) => sum + gzipSync(readFileSync(join(astroDir, name))).length,
+    0,
+  );
   groups.push({
     id: 'scene',
-    bytes: 0,
+    bytes: sceneBytes,
+    gzipBytes: sceneGzip,
     optional: true,
-    urls: [],
-    note: 'scene chunk deferred to PR 7',
+    urls: sceneFiles.map((name) => `${BASE}/_astro/${name}`),
   });
+  console.log(`critical-manifest: scene chunk ${sceneFiles.join(', ')} bytes=${sceneBytes} gzip=${sceneGzip}`);
 
   const totalBytes = groups.filter((g) => !g.optional).reduce((sum, g) => sum + g.bytes, 0);
 

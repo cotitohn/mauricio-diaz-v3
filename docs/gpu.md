@@ -1,18 +1,41 @@
 # Escena: niveles 0 a 3
 
-Plan. La escena no está construida. No hay mediciones. Los números de este documento son presupuestos del brief (secciones 5 y 11) y el protocolo con el que se van a medir. La dirección de arte de la lente, el haz y el horizonte está en `docs/diseno.md`.
+Plan de niveles, y la arquitectura que ya corre (PR 7, 2026-12-09). El shader final de la lente y el haz es el PR 8. Las motas con compute son el PR 9. La dirección de arte está en `docs/diseno.md`.
 
 ## Biblioteca
 
-Cuando llegue el PR de la escena, la biblioteca por defecto es `three@0.187.0` (MIT). El 1 de diciembre de 2026, el `package.json` de esa versión en el registro expone `./webgpu` y `./tsl`. Se usa `THREE.WebGPURenderer` con TSL, un solo grafo de nodos que compila a WGSL y a GLSL, con caída a WebGL 2.
+Decisión del PR 7: **se queda `three@0.187.0` (MIT), fijado exacto**, con `three/webgpu` y `three/tsl`. No hace falta pasar a WebGPU crudo.
 
-Los nombres de nodos del brief son orientativos. En el PR del shader se contrastan con la documentación de la 0.187.0, no con la memoria de otra versión. El API de TSL cambia entre versiones.
+El 9 de diciembre de 2026, `npm view three version` seguía en `0.187.0` (publicada el 30 de octubre de 2026). El `package.json` de esa versión expone `./webgpu` y `./tsl`. Es la estable vigente, no una versión elegida de memoria.
 
-El código de la escena es un solo chunk, importado de forma dinámica después del LCP y de la intro, con `requestIdleCallback` y, si no existe, `setTimeout`. Solo se pide si el nivel lo permite. En ahorro de datos, no se pide.
+La API de TSL se contrastó con el código y el JSDoc de ese paquete instalado, y con la documentación pública que describe esta versión:
 
-Tope de ese chunk: 350 KB gzip, en escritorio y en móvil. Si la medición lo supera, se sustituye Three.js por WebGPU crudo en WGSL y por un respaldo WebGL 2 propio. Esa sustitución se escribe aquí, con el peso medido, antes de seguir. Es una decisión de arquitectura de las que el brief reserva al modelo potente.
+- Manual [WebGPURenderer](https://threejs.org/manual/pages/webgpurenderer.html): importar `three/webgpu`, `await renderer.init()` si el bucle es propio, `forceWebGL: true` para el backend WebGL 2.
+- [WebGPURenderer](https://threejs.org/docs/pages/WebGPURenderer.html): `forceWebGL`, `alpha`.
+- [NodeMaterial](https://threejs.org/docs/pages/NodeMaterial.html): `colorNode` y `opacityNode`. Aquí el placeholder usa `fragmentNode` con un `vec4`, que en el fuente de 0.187.0 (`NodeMaterial.js`) sustituye la salida del fragmento y pasa por `setupOutput`.
 
-Cero texturas de archivo. El ruido es procedural. Cero modelos 3D. No hay Gaussian splatting.
+Nodos TSL usados en el placeholder, presentes en `three/tsl` de la 0.187.0: `uniform`, `screenUV`, `screenSize`, `float`, `vec2`, `vec3`, `vec4`, `length`, `abs`, `atan` (dos argumentos), `fract`, `sin`, `cos`, `min`, `smoothstep`, `mix`, `step`. El dibujo es un `QuadMesh` con `MeshBasicNodeMaterial`. El ángulo del haz lo mueve un resorte en JavaScript; el shader solo lo lee.
+
+Uniformes del contrato, los mismos que usará el shader final:
+
+| Uniforme | Tipo | Qué es |
+| --- | --- | --- |
+| `scrollProgress` | float 0–1 | Scroll del documento. Mueve y reduce la lente |
+| `pointer` | vec2 −1–1 | Puntero fino respecto al centro. En el placeholder inclina el haz |
+| `beamAngle` | float, radianes | Ángulo ya suavizado, en el sentido del reloj desde arriba |
+| `mobile` | float 0/1 | Viewport estrecho. Lo usa el placeholder para la pose; el PR 8 puede quedárselo o leer el tamaño |
+
+El chunk de escena, medido en el build de este PR (`gzip -9` del archivo emitido `dist/_astro/scene.*.js`):
+
+| Medida | Bytes | KB |
+| --- | ---: | ---: |
+| Chunk de escena, minificado | 817 489 | 798,3 |
+| Chunk de escena, gzip | 219 950 | 214,8 |
+| Tope | 358 400 | 350 |
+
+214,8 KB gzip está por debajo de 350 KB. Por eso no se sustituye Three.js. El chunk es uno solo (`manualChunks` → `scene`) y no entra en el HTML inicial: el shell lo pide con `import()` dinámico. En el mismo build, el JS inicial (intro + shell, gzip) pasó de 3 681 B a 6 029 B, **+2 348 B**, por debajo de los 3 KB de margen de este PR. Sin JS el HTML no contiene `<canvas>`.
+
+Cero texturas de archivo. El ruido del placeholder no existe todavía: el grano, si llega, vive dentro de la luz en el PR 8. Cero modelos 3D. No hay Gaussian splatting.
 
 ## Qué no entra en la escena
 
@@ -49,15 +72,19 @@ Las cantidades de motas y de pasos son las del brief, sección 5.1 y 5.4. Son ob
 
 ## Detección
 
-No bloquea el hilo principal. Solo corre después del LCP, y solo si la intro ya pasó o no iba a mostrarse.
+Implementada en `src/scripts/optic.ts`. No bloquea el hilo principal. Corre después del LCP (`PerformanceObserver`, con tope de 8 s), después de la intro (evento `fanal-intro-done`, o de inmediato si la intro no iba a mostrarse) y en `requestIdleCallback` (respaldo `setTimeout` de 200 ms).
 
-1. Nivel 0 inmediato si no hay JS, si `prefers-reduced-motion: reduce`, si `saveData` o `prefers-reduced-data`, o si el visitante puso «Movimiento [OFF]».
-2. `navigator.gpu` y `requestAdapter()`. Si hay adaptador y no es de respaldo por software (`isFallbackAdapter` en falso), se prueba el nivel 2 o el 3. Si no, se intenta WebGL 2. Si tampoco, nivel 0.
-3. Señales de potencia: `hardwareConcurrency`, `deviceMemory` donde exista, tipo de puntero y tamaño de pantalla. No se usa el user agent.
-4. Calibración de 20 a 30 cuadros reales antes de mostrar la escena. Si el p95 del tiempo de cuadro supera los 22 ms, se baja un nivel. Durante el uso, si el p95 supera los 33 ms durante 2 s, se baja otro nivel. Nunca se sube de nivel en la misma sesión.
-5. El HUD muestra el nivel que quedó: «ÓPTICA: WEBGPU», «WEBGL2» o «ESTÁTICA». Si la celda no puede saberlo, no inventa un nivel.
+1. Nivel 0 inmediato si no hay JS, si `prefers-reduced-motion: reduce`, si `saveData` o `prefers-reduced-data`, o si el visitante puso «Movimiento [OFF]». Esos descartes ganan a `?gpu=`.
+2. `navigator.gpu` y `requestAdapter()`. Si hay adaptador, no es `isFallbackAdapter` y `maxTextureDimension2D` es al menos 2048, se prueba el nivel 2 o el 3. Si no, se intenta WebGL 2. Si tampoco, nivel 0.
+3. Señales de potencia, sin user agent: `hardwareConcurrency`, `deviceMemory` donde exista, puntero fino y viewport de al menos 900 px, y límites del adaptador (`maxTextureDimension2D`, `maxStorageBufferBindingSize`, `maxComputeWorkgroupStorageSize`). El nivel 3 pide escritorio (puntero fino y viewport ancho), al menos 4 núcleos, `deviceMemory` ausente o ≥ 4, y límites de adaptador altos (textura ≥ 4096, storage ≥ 128 MB, workgroup ≥ 16 KB). Un móvil con WebGPU entra por el nivel 2.
+4. Calibración antes de mostrar el canvas: 8 cuadros de calentamiento (la compilación del shader no cuenta) y luego 24 cuadros. Si el p95 supera los 22 ms, se baja un nivel y se vuelve a calibrar. Durante el uso, si el p95 de los últimos 30 cuadros supera los 33 ms durante 2 s, se baja otro nivel. Nunca se sube en la sesión. Apagar el movimiento también baja a 0 y no vuelve a subir aunque se encienda otra vez: el haz CSS del nivel 0 sí puede moverse.
+5. El HUD muestra el nivel que quedó: «ÓPTICA: WEBGPU» (niveles 2 y 3), «WEBGL2» o «ESTÁTICA». En inglés, «OPTICS: WEBGPU», «WEBGL2» o «STATIC». El número fino queda en `data-optic-level` para QA. Si la celda no puede saberlo, el HTML sigue en ESTÁTICA / STATIC.
 
-El nivel 3 pide señal de escritorio (puntero fino y pantalla de escritorio) además del adaptador. Un móvil con WebGPU entra por el nivel 2, y la calibración puede bajarlo.
+`?gpu=0|1|2|3` fija el techo y se salta la subida. Si el hardware no puede sostener el nivel forzado, se baja antes de calibrar y el HUD dice el nivel real. La calibración todavía puede bajar más. `?debug` muestra el nivel numérico y el milisegundo del último cuadro. Los dos parámetros son de la revisión.
+
+La escala interna solo baja, de 1,0 a 0,6, cuando el p95 pasa de 18 ms. No sube en la sesión. El tope de DPR es 2 en escritorio (nivel 3 y 1) y 1,25 en móvil y en el nivel 2. Tras 60 s sin puntero, tecla, rueda ni scroll, el bucle pasa a 30 FPS. Con la pestaña oculta, `setAnimationLoop(null)` y 0 FPS.
+
+`device.lost` y `webglcontextlost` sustituyen el `onDeviceLost` de Three, que por defecto escribe un error en consola. Aquí no hay mensaje en la página: se corta al póster en el mismo turno y se monta el nivel inferior, o se queda el nivel 0.
 
 ## Presupuestos de la escena
 
@@ -103,14 +130,30 @@ En el build de revisión:
 - `?debug` muestra FPS. No existe en el build de producción final: ambos parámetros se quitan al salir de revisión.
 - `?intro=1` repite la intro, para capturarla en 0, 25, 50, 75 y 100.
 
-Cada PR que toque la escena o el rendimiento trae la tabla de abajo rellenada para los niveles que haya tocado. Este PR la deja vacía a propósito.
+Cada PR que toque la escena o el rendimiento trae la tabla de abajo rellenada para los niveles que haya tocado. INP, CLS y Lighthouse de esta página siguen sin medirse aquí: este PR no cambia el texto ni el peso de la primera pintura más allá del shell.
 
 | Fecha | Entorno | Nivel forzado | Nivel resultante | LCP | INP | CLS | FPS o p95 | Peso del chunk | Notas |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-09 | Build de este PR, `gzip -9` | — | — | — | — | — | — | 219 950 B gzip | Chunk `scene.CdFE5Dhh.js`, 817 489 B minificado. JS inicial (intro+shell) 6 029 B gzip, +2 348 B sobre 3 681 B |
+| 2026-12-09 | Playwright Chromium 131 headless, SwiftShader, 1440×900 | 0 | 0 | sin entrada LCP | — | — | — | el chunk no se pide | HUD ESTÁTICA. Sin canvas |
+| 2026-12-09 | El mismo, 1440×900 | 1 | 0 | sin entrada LCP | — | — | p95 22,7 ms | se pidió y se soltó | La calibración bajó a ESTÁTICA. En otra pasada el mismo viewport se quedó en 1 con p95 20,9 ms |
+| 2026-12-09 | El mismo, 1440×900 | 2 | 1 | sin entrada LCP | — | — | p95 20,5 ms | 219 950 B gzip | `navigator.gpu` existe y `requestAdapter()` devuelve null. HUD WEBGL2. El canvas sí pinta el placeholder |
+| 2026-12-09 | El mismo, 390×844 | 0 | 0 | sin entrada LCP | — | — | — | el chunk no se pide | HUD ESTÁTICA. Sin canvas |
+| 2026-12-09 | El mismo, 390×844 | 1 | 1 | sin entrada LCP | — | — | p95 22,0 ms | se pidió | HUD WEBGL2. El umbral de bajada es p95 > 22 ms |
+| 2026-12-09 | El mismo, 390×844 | 2 | 1 | sin entrada LCP | — | — | p95 20,5 ms | se pidió | Sin adaptador WebGPU. HUD WEBGL2 |
+| 2026-12-09 | El mismo, JS desactivado, ambos viewports | — | 0 | — | — | — | — | — | Igual que el póster: h1, WhatsApp +504 3395-7261, HUD ESTÁTICA, sin canvas |
 | — | — | — | — | — | — | — | — | — | Sin escena. PR 1, solo documentos |
 
-Capturas que acompañan esas filas, cuando existan: 390 × 844 y 1440 × 900, en normal, con movimiento reducido y sin JS; más un fotograma de cada nivel.
+Los niveles 2 y 3 no se ejecutaron. En este Chromium headless `navigator.gpu.requestAdapter()` resuelve `null` aunque el proceso arranque con `--enable-unsafe-webgpu` y `--enable-features=Vulkan`. `?gpu=2` y `?gpu=3` caen a WebGL 2 si el contexto existe, y la calibración puede bajarlos a 0. No hay una fila de WebGPU real.
+
+Capturas de viewport en `docs/capturas/pr7/`: `es-1440x900` y `es-390x844` con `?gpu=0`, `?gpu=1` y `?gpu=2`, más las dos sin JS. El archivo `niveles.json` guarda el nivel que quedó, no el que se pidió. La captura de `?gpu=1` a 1440×900 muestra el póster porque el p95 de esa pasada fue 22,7 ms. El placeholder en canvas está en `es-1440x900-gpu2-viewport.png` (nivel resultante 1) y en las dos de móvil con `?gpu=1` y `?gpu=2`. El script de captura fuerza `preserveDrawingBuffer` solo en el navegador de prueba, para que el pantallazo no llegue al buffer ya vaciado; la página publicada no lo pide.
 
 ## Semilla del horizonte
 
-Entre 6 y 12 luces fijas. La semilla se elige en el PR de la escena, se escribe en esta sección y no cambia entre cargas. Hasta ese PR, no hay un número.
+Entre 6 y 12 luces fijas. La semilla se elige en el PR 8, con el horizonte de verdad. Este PR no dibuja horizonte. Hasta ese PR, no hay un número.
+
+## Qué falta
+
+**PR 8, shader de la lente y el haz.** Sustituir el disco de anillos del placeholder por la lente de Fresnel (perfil por distancia, normal, entorno procedural, dispersión por canal), el haz con raymarching (24 / 12 pasos), el horizonte con la semilla fija y el sector reservado cuando la sección activa es Confidencialidad. Los uniformes de arriba no cambian de nombre. El póster de nivel 0 sigue saliendo del SVG de `scripts/lib/fanal-svg.mjs` hasta que una captura de esta escena lo reemplace.
+
+**PR 9, motas.** Compute de 24 000 y 8 000, y en WebGL 2 las 1 500 con movimiento analítico. El resplandor a media resolución entra con el nivel 3, no en este placeholder. Entonces se rellenan FPS, memoria de GPU y la tabla de este documento con un escritorio que tenga WebGPU real. El entorno headless de este PR no basta para dar esas cifras por cerradas.

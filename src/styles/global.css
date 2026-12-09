@@ -74,7 +74,6 @@ a:focus-visible {
 
 .site-main__content {
   position: relative;
-  z-index: 1;
   padding: 0 var(--margen) var(--paso-7);
   width: 100%;
   max-width: calc(var(--medida) + var(--margen) * 2 + 18rem);
@@ -292,11 +291,14 @@ a:focus-visible {
 
 .landing__behind {
   position: relative;
+  z-index: 1;
   padding-top: var(--paso-4);
   margin-bottom: var(--paso-3);
 }
 
 .landing__reading {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: var(--paso-6);

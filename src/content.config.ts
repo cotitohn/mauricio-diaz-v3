@@ -102,6 +102,8 @@ const site = defineCollection({
     header: z.object({
       opticLabel: z.string(),
       opticStatic: z.string(),
+      opticWebgl: z.string(),
+      opticWebgpu: z.string(),
     }),
     hud: z.object({
       motionLabel: z.string(),

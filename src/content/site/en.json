@@ -33,7 +33,9 @@
   ],
   "header": {
     "opticLabel": "Optics",
-    "opticStatic": "STATIC"
+    "opticStatic": "STATIC",
+    "opticWebgl": "WEBGL2",
+    "opticWebgpu": "WEBGPU"
   },
   "hud": {
     "motionLabel": "Motion preference",

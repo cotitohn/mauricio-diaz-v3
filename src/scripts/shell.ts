@@ -1,7 +1,9 @@
 /**
- * Shell: reloj HN, rumbo activo, toggles de movimiento/sonido y navegación Guardia.
- * Objetivo: ≤ 3 KB gzip (medido en el PR).
+ * Shell: reloj HN, rumbo, toggles, navegación Guardia y arranque de la óptica.
+ * three.js no entra en este archivo: la escena va por import() dinámico.
  */
+
+import { bootOptic } from './optic.ts';
 
 const MOTION_KEY = 'fanal-motion';
 const SOUND_KEY = 'fanal-sound';
@@ -255,6 +257,7 @@ function boot() {
     initKeyboard(nav);
   }
   initRumboSheet();
+  bootOptic();
 }
 
 if (document.readyState === 'loading') {

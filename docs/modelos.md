@@ -26,3 +26,4 @@ La excepción no se hereda. Termina con el PR de cierre aprobado o con una cance
 | 2026-12-09 | PR 4, sistema visual estático (tipo, color, layout, nivel 0, OG PNG, capturas) | Composer 2.5 | Modelo económico (§16.4). La revisión de diseño con modelo potente queda para la QA final (PR 12) | https://github.com/cotitohn/mauricio-diaz-v3/pull/6 |
 | 2026-12-09 | PR 5, HUD, navegación Rumbo y transiciones de vista | Composer 2.5 | Modelo económico (§16.5) | https://github.com/cotitohn/mauricio-diaz-v3/pull/7 |
 | 2026-12-09 | PR 6, intro «Encendido del fanal» | Composer 2.5 | Modelo económico (§16.6) | https://github.com/cotitohn/mauricio-diaz-v3/pull/8 |
+| 2026-12-09 | PR 7, arquitectura de escena y detección de nivel | Grok 4.7 (reasoning high) | Excepción §15 punto 2 (arquitectura de la escena). Potente. Fable no está en el entorno de este encargo | pendiente de URL |
