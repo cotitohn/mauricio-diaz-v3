@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,3 +20,11 @@ writeFileSync(join(dist, 'es', 'index.md'), renderPageMd(es, facts));
 writeFileSync(join(dist, 'en', 'index.md'), renderPageMd(en, facts));
 
 console.log('postbuild: wrote index.md twins for /, /es/, /en/');
+
+const manifest = spawnSync(process.execPath, ['scripts/generate-critical-manifest.mjs'], {
+  cwd: root,
+  stdio: 'inherit',
+});
+if (manifest.status !== 0) {
+  process.exit(manifest.status ?? 1);
+}

@@ -9,6 +9,7 @@
     "generate-assets": "node scripts/generate-assets.mjs",
     "capture:pr4": "node scripts/capture-pr4.mjs",
     "capture:pr5": "node scripts/capture-pr5.mjs",
+    "capture:pr6": "node scripts/capture-pr6.mjs",
     "preview": "astro preview",
     "check": "node scripts/prebuild.mjs && astro check"
   },

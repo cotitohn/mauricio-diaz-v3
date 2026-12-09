@@ -48,6 +48,11 @@
     "closeLabel": "Close",
     "keyboardHelp": "← → or J K between sections · Esc closes the sheet"
   },
+  "intro": {
+    "lightingLabel": "LIGHTING UP",
+    "skipLabel": "Skip intro",
+    "announceTemplate": "Loading at {n} percent."
+  },
   "hero": {
     "id": "hero",
     "tagline": "Custom software, consulting, and AI agents for clients in any country.",

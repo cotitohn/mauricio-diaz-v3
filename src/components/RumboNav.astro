@@ -19,6 +19,7 @@ const items = navWithBearings(copy.nav);
   aria-describedby="rumbo-keyboard-help"
   data-rumbo
 >
+  <p id="rumbo-keyboard-help" class="rumbo__help">{copy.rumbo.keyboardHelp}</p>
   <ol class="rumbo__scale">
     {
       items.map((item, index) => (
@@ -40,7 +41,6 @@ const items = navWithBearings(copy.nav);
       ))
     }
   </ol>
-  <p id="rumbo-keyboard-help" class="rumbo__help">{copy.rumbo.keyboardHelp}</p>
 
   <button
     type="button"
