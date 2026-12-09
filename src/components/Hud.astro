@@ -28,7 +28,12 @@ const commitHref = facts.commitShort
   : null;
 ---
 
-<div class="hud" id="hud" data-hud>
+<aside
+  class="hud"
+  id="hud"
+  data-hud
+  aria-label={copy.locale === 'en' ? 'Instrument panel' : 'Panel de instrumentos'}
+>
   <div class="hud__cell hud__cell--tl hud__cell--interactive">
     <a class="hud__link" href={home}>
       <span class="hud__mono">MD</span>
@@ -127,7 +132,7 @@ const commitHref = facts.commitShort
       {copy.hud.soundOff}
     </button>
   </div>
-</div>
+</aside>
 
 <script
   id="hud-nav-data"
