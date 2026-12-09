@@ -67,7 +67,6 @@ a:focus-visible {
 .site-main {
   flex: 1;
   position: relative;
-  isolation: isolate;
   padding: 0 var(--margen) var(--paso-7);
   width: 100%;
   max-width: calc(var(--medida) + var(--margen) * 2 + 18rem);
