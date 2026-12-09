@@ -103,6 +103,19 @@ const site = defineCollection({
       opticLabel: z.string(),
       opticStatic: z.string(),
     }),
+    hud: z.object({
+      motionLabel: z.string(),
+      motionOff: z.string(),
+      soundLabel: z.string(),
+      soundOff: z.string(),
+    }),
+    rumbo: z.object({
+      watchLabel: z.string(),
+      fabLabel: z.string(),
+      sheetTitle: z.string(),
+      closeLabel: z.string(),
+      keyboardHelp: z.string(),
+    }),
   }),
 });
 

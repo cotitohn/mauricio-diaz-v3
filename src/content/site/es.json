@@ -35,6 +35,19 @@
     "opticLabel": "Óptica",
     "opticStatic": "ESTÁTICA"
   },
+  "hud": {
+    "motionLabel": "Preferencia de movimiento",
+    "motionOff": "Movimiento [OFF]",
+    "soundLabel": "Preferencia de sonido",
+    "soundOff": "Sonido [OFF]"
+  },
+  "rumbo": {
+    "watchLabel": "Guardia",
+    "fabLabel": "Rumbo",
+    "sheetTitle": "Rumbo",
+    "closeLabel": "Cerrar",
+    "keyboardHelp": "← → o J K entre secciones · Esc cierra la hoja"
+  },
   "hero": {
     "id": "hero",
     "tagline": "Software a medida, consultoría y agentes de IA para clientes de cualquier país.",
