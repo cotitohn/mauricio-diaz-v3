@@ -25,3 +25,4 @@ La excepción no se hereda. Termina con el PR de cierre aprobado o con una cance
 | 2026-12-01 | PR 3, contenido, i18n, SEO y GEO sin JS | Composer 2.5 | Modelo económico (§15 y §16.3) | https://github.com/cotitohn/mauricio-diaz-v3/pull/3 |
 | 2026-12-09 | PR 4, sistema visual estático (tipo, color, layout, nivel 0, OG PNG, capturas) | Composer 2.5 | Modelo económico (§16.4). La revisión de diseño con modelo potente queda para la QA final (PR 12) | https://github.com/cotitohn/mauricio-diaz-v3/pull/6 |
 | 2026-12-09 | PR 5, HUD, navegación Rumbo y transiciones de vista | Composer 2.5 | Modelo económico (§16.5) | https://github.com/cotitohn/mauricio-diaz-v3/pull/7 |
+| 2026-12-09 | PR 6, intro «Encendido del fanal» | Composer 2.5 | Modelo económico (§16.6) | (este PR) |
