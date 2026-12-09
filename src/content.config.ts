@@ -116,6 +116,11 @@ const site = defineCollection({
       closeLabel: z.string(),
       keyboardHelp: z.string(),
     }),
+    intro: z.object({
+      lightingLabel: z.string(),
+      skipLabel: z.string(),
+      announceTemplate: z.string(),
+    }),
   }),
 });
 

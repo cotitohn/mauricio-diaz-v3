@@ -1,0 +1,84 @@
+---
+const base = import.meta.env.BASE_URL;
+
+interface Props {
+  lightingLabel: string;
+  skipLabel: string;
+  announceTemplate: string;
+}
+
+const { lightingLabel, skipLabel, announceTemplate } = Astro.props;
+
+const config = JSON.stringify({
+  base,
+  lightingLabel,
+  skipLabel,
+  announceTemplate,
+});
+
+const ringRadii = [22, 30, 38, 46, 54, 62, 70, 78, 86];
+const ticks = Array.from({ length: 11 }, (_, i) => i * 10);
+---
+
+<div
+  id="fanal-intro"
+  class="intro"
+  hidden
+  aria-hidden="true"
+  data-intro
+>
+  <div class="intro__stage">
+    <svg
+      class="intro__lens"
+      viewBox="0 0 200 200"
+      width="200"
+      height="200"
+      focusable="false"
+      aria-hidden="true"
+    >
+      {
+        ringRadii.map((r) => (
+          <circle
+            class="intro__ring"
+            data-intro-ring
+            cx="100"
+            cy="100"
+            r={r}
+            fill="none"
+            stroke-width="1.25"
+          />
+        ))
+      }
+      <circle class="intro__core" cx="100" cy="100" r="6" fill="currentColor" opacity="0.35" />
+    </svg>
+    <div class="intro__sweep" aria-hidden="true"></div>
+  </div>
+
+  <div class="intro__bar">
+    <p class="intro__label hud__mono">{lightingLabel}</p>
+    <div class="intro__rule" aria-hidden="true">
+      <div class="intro__rule-track">
+        {
+          ticks.map((mark) => (
+            <span
+              class:list={['intro__tick', mark % 10 === 0 && 'intro__tick--major']}
+              data-intro-tick
+              data-mark={mark}
+              style={`--mark-pct: ${mark}%`}
+            />
+          ))
+        }
+      </div>
+      <div class="intro__rule-fill"></div>
+    </div>
+    <p class="intro__counter hud__mono" aria-hidden="true">000</p>
+  </div>
+
+  <button type="button" class="intro__skip hud__mono">{skipLabel}</button>
+  <p class="intro__sr" role="status" aria-live="polite" data-intro-status></p>
+</div>
+
+<script id="intro-config" type="application/json" set:html={config} />
+<script>
+  import '../scripts/intro.ts';
+</script>

@@ -48,6 +48,11 @@
     "closeLabel": "Cerrar",
     "keyboardHelp": "← → o J K entre secciones · Esc cierra la hoja"
   },
+  "intro": {
+    "lightingLabel": "ENCENDIENDO",
+    "skipLabel": "Saltar intro",
+    "announceTemplate": "Carga al {n} por ciento."
+  },
   "hero": {
     "id": "hero",
     "tagline": "Software a medida, consultoría y agentes de IA para clientes de cualquier país.",

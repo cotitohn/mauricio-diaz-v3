@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Scene from '../components/Scene.astro';
 import Hud from '../components/Hud.astro';
 import RumboNav from '../components/RumboNav.astro';
+import Intro from '../components/Intro.astro';
 import Seo from '../components/Seo.astro';
 import JsonLd from '../components/JsonLd.astro';
 import facts from '../generated/facts.json';
@@ -120,7 +121,12 @@ const fontLinks = [
     </style>
   </head>
   <body>
-    <div class="page-shell">
+    <Intro
+      lightingLabel={copy.intro.lightingLabel}
+      skipLabel={copy.intro.skipLabel}
+      announceTemplate={copy.intro.announceTemplate}
+    />
+    <div class="page-shell" data-page-shell>
     <a class="skip-link" href="#contenido">{copy.skip}</a>
     <Hud copy={copy} home={home} />
     <RumboNav copy={copy} />

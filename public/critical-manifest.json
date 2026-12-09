@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-09T16:10:39.983Z",
+  "base": "/mauricio-diaz-v3",
+  "totalBytes": 96109,
+  "groups": [
+    {
+      "id": "font-hero",
+      "bytes": 49868,
+      "urls": [
+        "/mauricio-diaz-v3/fonts/anybody.woff2"
+      ]
+    },
+    {
+      "id": "css-shell",
+      "bytes": 22498,
+      "urls": [
+        "/mauricio-diaz-v3/_astro/JsonLd.CLUiDcc4.css"
+      ]
+    },
+    {
+      "id": "js-shell",
+      "bytes": 5408,
+      "urls": [
+        "/mauricio-diaz-v3/_astro/BaseLayout.astro_astro_type_script_index_0_lang.CTqPdmo_.js"
+      ]
+    },
+    {
+      "id": "level0",
+      "bytes": 14152,
+      "oneOf": true,
+      "urls": [
+        "/mauricio-diaz-v3/scene/level0-1440.avif",
+        "/mauricio-diaz-v3/scene/level0-1440.webp",
+        "/mauricio-diaz-v3/scene/level0-800.avif",
+        "/mauricio-diaz-v3/scene/level0-800.webp"
+      ]
+    },
+    {
+      "id": "js-intro",
+      "bytes": 4183,
+      "urls": [
+        "/mauricio-diaz-v3/_astro/Intro.astro_astro_type_script_index_0_lang.LJymkrpG.js"
+      ]
+    },
+    {
+      "id": "scene",
+      "bytes": 0,
+      "optional": true,
+      "urls": [],
+      "note": "scene chunk deferred to PR 7"
+    }
+  ]
+}
