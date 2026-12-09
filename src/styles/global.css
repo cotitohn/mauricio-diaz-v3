@@ -540,7 +540,7 @@ a:focus-visible {
 .bitacora__item {
   display: grid;
   gap: 0.35rem var(--paso-3);
-  grid-template-columns: minmax(10rem, 14rem) minmax(8rem, 11rem) 1fr;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 11rem) minmax(0, 1fr);
   margin-bottom: var(--paso-4);
   font-variant-numeric: tabular-nums;
 }
@@ -554,10 +554,13 @@ a:focus-visible {
 .bitacora__repo {
   color: var(--secundario);
   text-transform: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .bitacora__link {
-  max-width: 52ch;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 699px) {

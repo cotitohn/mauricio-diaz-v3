@@ -10,6 +10,7 @@ const baseUrl = 'http://127.0.0.1:4331/mauricio-diaz-v3/es/';
 
 const VIEWPORTS = [
   { name: '390x844', width: 390, height: 844 },
+  { name: '1280x800', width: 1280, height: 800 },
   { name: '1440x900', width: 1440, height: 900 },
 ];
 
