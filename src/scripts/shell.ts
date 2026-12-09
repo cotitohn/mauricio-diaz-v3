@@ -8,6 +8,27 @@ import { bootOptic } from './optic.ts';
 const MOTION_KEY = 'fanal-motion';
 const SOUND_KEY = 'fanal-sound';
 
+type SoundApi = {
+  setSoundEnabled: (on: boolean) => void;
+  onBearingChange: (bearing: string) => void;
+  bindSoundLifecycle: () => void;
+};
+
+let soundApi: SoundApi | null = null;
+let soundLoading: Promise<SoundApi> | null = null;
+
+function loadSound(): Promise<SoundApi> {
+  if (soundApi) return Promise.resolve(soundApi);
+  if (!soundLoading) {
+    soundLoading = import('./sound.ts').then((mod) => {
+      soundApi = mod;
+      mod.bindSoundLifecycle();
+      return mod;
+    });
+  }
+  return soundLoading;
+}
+
 type NavEntry = { sectionId: string; label: string; bearing: string };
 
 function readNav(): NavEntry[] {
@@ -62,6 +83,7 @@ function initToggles() {
       const next = !document.documentElement.classList.contains('motion-off');
       localStorage.setItem(MOTION_KEY, next ? 'off' : 'on');
       applyMotionPref(next);
+      if (!next) bootMicroDesktop();
     });
   });
 
@@ -70,8 +92,22 @@ function initToggles() {
       const next = localStorage.getItem(SOUND_KEY) !== 'on';
       localStorage.setItem(SOUND_KEY, next ? 'on' : 'off');
       applySoundPref(next);
+      if (next) {
+        void loadSound().then((api) => {
+          api.setSoundEnabled(true);
+          const bearing =
+            document.querySelector('[data-hud-bearing] .hud__mono')?.textContent?.match(/\d{3}°/)?.[0] ?? '';
+          api.onBearingChange(bearing);
+        });
+      } else {
+        void soundApi?.setSoundEnabled(false);
+      }
     });
   });
+
+  if (soundOn) {
+    void loadSound().then((api) => api.setSoundEnabled(true));
+  }
 }
 
 function initClock() {
@@ -117,6 +153,7 @@ function setActiveSection(sectionId: string, nav: NavEntry[]) {
     else el.removeAttribute('aria-current');
     el.classList.toggle('is-active', active);
   });
+  void soundApi?.onBearingChange(entry.bearing);
 }
 
 function initSectionObserver(nav: NavEntry[]) {
@@ -129,6 +166,8 @@ function initSectionObserver(nav: NavEntry[]) {
   const ratios = new Map<string, number>();
   const pickActive = () => {
     if (window.scrollY < 48) return sections[0].id;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (maxScroll - window.scrollY < 64) return sections[sections.length - 1].id;
     let best = sections[0].id;
     let bestRatio = -1;
     for (const id of ids) {
@@ -247,6 +286,13 @@ function stashToggleLabels() {
   });
 }
 
+function bootMicroDesktop() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (document.documentElement.classList.contains('motion-off')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  void import('./micro.ts').then((mod) => mod.bootMicro());
+}
+
 function boot() {
   stashToggleLabels();
   initToggles();
@@ -258,6 +304,7 @@ function boot() {
   }
   initRumboSheet();
   bootOptic();
+  bootMicroDesktop();
 }
 
 if (document.readyState === 'loading') {

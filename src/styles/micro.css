@@ -1,0 +1,65 @@
+@media (hover: hover) and (pointer: fine) {
+  html.micro-on .cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 22rem;
+    height: 22rem;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(
+      circle,
+      oklch(0.97 0.035 88 / 0.14) 0%,
+      oklch(0.97 0.035 88 / 0.04) 38%,
+      transparent 72%
+    );
+    mix-blend-mode: soft-light;
+    will-change: transform;
+  }
+
+  html.motion-off .cursor-glow,
+  html:not(.micro-on) .cursor-glow {
+    display: none;
+  }
+
+  .cta-primary {
+    transform: translate(var(--mag-x, 0px), var(--mag-y, 0px));
+    transition:
+      transform var(--d-140) var(--e-salida),
+      filter var(--d-220) var(--e-salida);
+  }
+
+  .site-footer a,
+  .section-nav a,
+  .landing a:not(.cta-primary),
+  .skip-link:focus-visible {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition:
+      color var(--d-220) var(--e-salida),
+      background-size var(--d-220) var(--e-salida);
+  }
+
+  .site-footer a:hover,
+  .site-footer a:focus-visible,
+  .section-nav a:hover,
+  .section-nav a:focus-visible,
+  .landing a:not(.cta-primary):hover,
+  .landing a:not(.cta-primary):focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .stack-layer {
+    border-radius: 2px;
+    transition: outline-color var(--d-220) var(--e-salida);
+  }
+
+  .stack-layer:focus-visible {
+    outline: 2px solid var(--luz);
+    outline-offset: 4px;
+  }
+}

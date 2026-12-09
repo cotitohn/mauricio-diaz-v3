@@ -55,6 +55,8 @@ export default defineConfig({
             if (norm.includes('/node_modules/three/') || norm.includes('/src/scene/')) {
               return 'scene';
             }
+            if (norm.includes('/src/scripts/sound')) return 'sound';
+            if (norm.includes('/src/scripts/micro')) return 'micro';
           },
         },
       },
