@@ -12,6 +12,10 @@
     "capture:pr6": "node scripts/capture-pr6.mjs",
     "capture:pr7": "node scripts/capture-pr7.mjs",
     "capture:pr8": "node scripts/capture-pr8.mjs",
+    "capture:pr12": "node scripts/capture-pr12.mjs",
+    "qa:pr12-checks": "node scripts/qa-pr12-checks.mjs",
+    "lighthouse:pr12": "node scripts/lighthouse-pr12.mjs",
+    "axe:pr12": "node scripts/axe-pr12.mjs",
     "capture:pr10": "node scripts/capture-pr10.mjs",
     "capture:pr11": "node scripts/capture-pr11.mjs",
     "capture:pr9": "node scripts/capture-pr9.mjs",
@@ -25,6 +29,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.7",
+    "@axe-core/playwright": "^4.10.1",
     "playwright": "^1.49.1",
     "sharp": "^0.35.6",
     "tsx": "^4.23.15",

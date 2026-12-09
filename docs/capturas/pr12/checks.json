@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-12-09T18:23:42.027Z",
+  "htmlCount": 4,
+  "noindexMissing": [],
+  "h1Counts": [
+    {
+      "file": "/404.html",
+      "h1": 1
+    },
+    {
+      "file": "/en/index.html",
+      "h1": 1
+    },
+    {
+      "file": "/es/index.html",
+      "h1": 1
+    },
+    {
+      "file": "/index.html",
+      "h1": 1
+    }
+  ],
+  "forbiddenHits": {
+    "/\\bSAP\\b/i": [],
+    "/\\bERP\\b/i": [],
+    "/\\.NET\\b/i": [],
+    "/mailto:/i": []
+  },
+  "waLinkCount": 3,
+  "waLinks": [
+    {
+      "file": "/en/index.html",
+      "line": 5,
+      "text": "</style></head><body><div id=\"fanal-intro\" class=\"intro\" hidden aria-hidden=\"true\" data-intro><div class=\"intro__stage\">"
+    },
+    {
+      "file": "/es/index.html",
+      "line": 5,
+      "text": "</style></head><body><div id=\"fanal-intro\" class=\"intro\" hidden aria-hidden=\"true\" data-intro><div class=\"intro__stage\">"
+    },
+    {
+      "file": "/index.html",
+      "line": 1,
+      "text": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-sc"
+    }
+  ],
+  "phoneDisplayCount": 5,
+  "twins": [
+    {
+      "path": "/index.md",
+      "ok": true,
+      "bytes": 886,
+      "hasName": true
+    },
+    {
+      "path": "/es/index.md",
+      "ok": true,
+      "bytes": 5343,
+      "hasName": true
+    },
+    {
+      "path": "/en/index.md",
+      "ok": true,
+      "bytes": 5220,
+      "hasName": true
+    }
+  ],
+  "curlBots": [
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/es/",
+      "status": 200,
+      "len": 32016,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"7de2-nIA4zSKq6eZK7GcpumCfJE3CjJc\"",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/es/",
+      "status": 200,
+      "len": 32016,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"7de2-nIA4zSKq6eZK7GcpumCfJE3CjJc\"",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/es/",
+      "status": 200,
+      "len": 32016,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"7de2-nIA4zSKq6eZK7GcpumCfJE3CjJc\"",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/es/",
+      "status": 200,
+      "len": 32016,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"7de2-nIA4zSKq6eZK7GcpumCfJE3CjJc\"",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/en/",
+      "status": 200,
+      "len": 31707,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"7c30-gxd3VkvA2aFq/R0TXPlcxkO/qp0\"",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/en/",
+      "status": 200,
+      "len": 31707,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"7c30-gxd3VkvA2aFq/R0TXPlcxkO/qp0\"",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/en/",
+      "status": 200,
+      "len": 31707,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"7c30-gxd3VkvA2aFq/R0TXPlcxkO/qp0\"",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/en/",
+      "status": 200,
+      "len": 31707,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"7c30-gxd3VkvA2aFq/R0TXPlcxkO/qp0\"",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/llms.txt",
+      "status": 200,
+      "len": 2176,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/plain",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"2208-1796839548798\"",
+        "keep-alive": "timeout=5",
+        "last-modified": "Wed, 09 Dec 2026 18:05:48 GMT",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "# Mauricio Diaz\n\nVersión 3 en revisión (noindex). La página pública canónica hoy es https://cotitohn.github.io/mauricio-diaz/.\n\n> Software a medida, consultoría y agentes de IA para clientes de cualquier país.\n\nÚltima actualización: 2026-12-09. Versión en inglés: https://cotitohn.github.io/mauricio-diaz-v3/en/llms.txt\n\nLa página HTML en la raíz es el selector de idioma y no redirige.\n\n## Cuándo re"
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/llms.txt",
+      "status": 200,
+      "len": 2176,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/plain",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"2208-1796839548798\"",
+        "keep-alive": "timeout=5",
+        "last-modified": "Wed, 09 Dec 2026 18:05:48 GMT",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "# Mauricio Diaz\n\nVersión 3 en revisión (noindex). La página pública canónica hoy es https://cotitohn.github.io/mauricio-diaz/.\n\n> Software a medida, consultoría y agentes de IA para clientes de cualquier país.\n\nÚltima actualización: 2026-12-09. Versión en inglés: https://cotitohn.github.io/mauricio-diaz-v3/en/llms.txt\n\nLa página HTML en la raíz es el selector de idioma y no redirige.\n\n## Cuándo re"
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/llms.txt",
+      "status": 200,
+      "len": 2176,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/plain",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"2208-1796839548798\"",
+        "keep-alive": "timeout=5",
+        "last-modified": "Wed, 09 Dec 2026 18:05:48 GMT",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "# Mauricio Diaz\n\nVersión 3 en revisión (noindex). La página pública canónica hoy es https://cotitohn.github.io/mauricio-diaz/.\n\n> Software a medida, consultoría y agentes de IA para clientes de cualquier país.\n\nÚltima actualización: 2026-12-09. Versión en inglés: https://cotitohn.github.io/mauricio-diaz-v3/en/llms.txt\n\nLa página HTML en la raíz es el selector de idioma y no redirige.\n\n## Cuándo re"
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/llms.txt",
+      "status": 200,
+      "len": 2176,
+      "headers": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/plain",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "etag": "W/\"2208-1796839548798\"",
+        "keep-alive": "timeout=5",
+        "last-modified": "Wed, 09 Dec 2026 18:05:48 GMT",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "# Mauricio Diaz\n\nVersión 3 en revisión (noindex). La página pública canónica hoy es https://cotitohn.github.io/mauricio-diaz/.\n\n> Software a medida, consultoría y agentes de IA para clientes de cualquier país.\n\nÚltima actualización: 2026-12-09. Versión en inglés: https://cotitohn.github.io/mauricio-diaz-v3/en/llms.txt\n\nLa página HTML en la raíz es el selector de idioma y no redirige.\n\n## Cuándo re"
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/es/llms.txt",
+      "status": 404,
+      "len": 5182,
+      "headers": {
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/es/llms.txt",
+      "status": 404,
+      "len": 5182,
+      "headers": {
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/es/llms.txt",
+      "status": 404,
+      "len": 5182,
+      "headers": {
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    },
+    {
+      "url": "http://127.0.0.1:4334/mauricio-diaz-v3/es/llms.txt",
+      "status": 404,
+      "len": 5182,
+      "headers": {
+        "connection": "keep-alive",
+        "content-encoding": "gzip",
+        "content-type": "text/html",
+        "date": "Wed, 09 Dec 2026 18:23:41 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "snippet": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"oklch(0.15 0.025 250)\"><meta name=\"color-scheme\" content=\"dark\"><link rel=\"icon\" href=\"/mauricio-diaz-v3/favicon.png\" type=\"image/png\" sizes=\"32x32\"><link rel=\"apple-touch-icon\" href=\"/mauricio-diaz-v3/apple-touch-icon.png\" sizes=\"180x180\""
+    }
+  ],
+  "externalSites": [
+    {
+      "url": "https://cotitohn.github.io/mauricio-diaz/",
+      "status": 200
+    },
+    {
+      "url": "https://cotitohn.github.io/mauricio-diaz-v2/",
+      "status": 200
+    }
+  ],
+  "jsonLdOk": [
+    {
+      "file": "/404.html",
+      "blocks": 1,
+      "valid": true
+    },
+    {
+      "file": "/en/index.html",
+      "blocks": 1,
+      "valid": true
+    },
+    {
+      "file": "/es/index.html",
+      "blocks": 1,
+      "valid": true
+    },
+    {
+      "file": "/index.html",
+      "blocks": 1,
+      "valid": true
+    }
+  ],
+  "hreflang": [
+    {
+      "file": "/404.html",
+      "langs": [
+        "es",
+        "en",
+        "x-default"
+      ]
+    },
+    {
+      "file": "/en/index.html",
+      "langs": [
+        "es",
+        "en",
+        "x-default",
+        "es",
+        "en",
+        "es",
+        "en",
+        "es",
+        "en"
+      ]
+    },
+    {
+      "file": "/es/index.html",
+      "langs": [
+        "es",
+        "en",
+        "x-default",
+        "es",
+        "en",
+        "es",
+        "en",
+        "es",
+        "en"
+      ]
+    },
+    {
+      "file": "/index.html",
+      "langs": [
+        "es",
+        "en",
+        "x-default",
+        "es",
+        "en"
+      ]
+    }
+  ],
+  "criticalManifest": {
+    "generatedAt": "2026-12-09T18:05:49.471Z",
+    "base": "/mauricio-diaz-v3",
+    "totalBytes": 106840,
+    "groups": [
+      {
+        "id": "font-hero",
+        "bytes": 49868,
+        "urls": [
+          "/mauricio-diaz-v3/fonts/anybody.woff2"
+        ]
+      },
+      {
+        "id": "css-shell",
+        "bytes": 26499,
+        "urls": [
+          "/mauricio-diaz-v3/_astro/JsonLd.DF4M3vi-.css"
+        ]
+      },
+      {
+        "id": "js-shell",
+        "bytes": 11374,
+        "urls": [
+          "/mauricio-diaz-v3/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DgvTVgaW.js"
+        ]
+      },
+      {
+        "id": "level0",
+        "bytes": 14152,
+        "oneOf": true,
+        "urls": [
+          "/mauricio-diaz-v3/scene/level0-1440.avif",
+          "/mauricio-diaz-v3/scene/level0-1440.webp",
+          "/mauricio-diaz-v3/scene/level0-800.avif",
+          "/mauricio-diaz-v3/scene/level0-800.webp"
+        ]
+      },
+      {
+        "id": "js-intro",
+        "bytes": 4947,
+        "urls": [
+          "/mauricio-diaz-v3/_astro/Intro.astro_astro_type_script_index_0_lang.PPTSdTMH.js"
+        ]
+      },
+      {
+        "id": "scene",
+        "bytes": 830766,
+        "gzipBytes": 224785,
+        "optional": true,
+        "urls": [
+          "/mauricio-diaz-v3/_astro/scene.iZoFhqQW.js"
+        ]
+      }
+    ]
+  }
+}

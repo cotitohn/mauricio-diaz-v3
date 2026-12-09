@@ -1,0 +1,301 @@
+[
+  {
+    "probe": {
+      "adapter": false
+    }
+  },
+  {
+    "mode": "normal",
+    "viewport": "390x844",
+    "gpu": 0,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-normal-gpu0-viewport.png",
+    "level": "0",
+    "reason": "forzado",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null
+  },
+  {
+    "mode": "reduced-motion",
+    "viewport": "390x844",
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-reduced-motion-viewport.png",
+    "level": "0",
+    "reason": "descartado",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null
+  },
+  {
+    "mode": "no-js",
+    "viewport": "390x844",
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-nojs-viewport.png",
+    "level": "0",
+    "reason": "",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null
+  },
+  {
+    "mode": "normal",
+    "viewport": "1440x900",
+    "gpu": 0,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-normal-gpu0-viewport.png",
+    "level": "0",
+    "reason": "forzado",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null
+  },
+  {
+    "mode": "reduced-motion",
+    "viewport": "1440x900",
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-reduced-motion-viewport.png",
+    "level": "0",
+    "reason": "descartado",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null
+  },
+  {
+    "mode": "no-js",
+    "viewport": "1440x900",
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-nojs-viewport.png",
+    "level": "0",
+    "reason": "",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null
+  },
+  {
+    "type": "gpu",
+    "viewport": "390x844",
+    "forced": 0,
+    "result": 0,
+    "level": "0",
+    "reason": "forzado",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-gpu0-viewport.png"
+  },
+  {
+    "type": "gpu",
+    "viewport": "390x844",
+    "forced": 1,
+    "result": 1,
+    "level": "1",
+    "reason": "forzado",
+    "hud": "WEBGL2",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": true,
+    "lcpMs": null,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-gpu1-viewport.png"
+  },
+  {
+    "type": "gpu",
+    "viewport": "390x844",
+    "forced": 2,
+    "result": 1,
+    "level": "1",
+    "reason": "forzado",
+    "hud": "WEBGL2",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": true,
+    "lcpMs": null,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-gpu2-viewport.png"
+  },
+  {
+    "type": "gpu",
+    "viewport": "390x844",
+    "forced": 3,
+    "result": 1,
+    "level": "1",
+    "reason": "forzado",
+    "hud": "WEBGL2",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": true,
+    "lcpMs": null,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-gpu3-viewport.png"
+  },
+  {
+    "type": "gpu",
+    "viewport": "1440x900",
+    "forced": 0,
+    "result": 0,
+    "level": "0",
+    "reason": "forzado",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-gpu0-viewport.png"
+  },
+  {
+    "type": "confidencialidad",
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-gpu1-confidencialidad-viewport.png"
+  },
+  {
+    "type": "contact-final",
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-gpu1-contacto-final-viewport.png"
+  },
+  {
+    "type": "gpu",
+    "viewport": "1440x900",
+    "forced": 1,
+    "result": 0,
+    "level": "0",
+    "reason": "calibracion",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-gpu1-viewport.png"
+  },
+  {
+    "type": "gpu",
+    "viewport": "1440x900",
+    "forced": 2,
+    "result": 1,
+    "level": "1",
+    "reason": "forzado",
+    "hud": "WEBGL2",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": true,
+    "lcpMs": null,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-gpu2-viewport.png"
+  },
+  {
+    "type": "gpu",
+    "viewport": "1440x900",
+    "forced": 3,
+    "result": 0,
+    "level": "0",
+    "reason": "calibracion",
+    "hud": "ESTÁTICA",
+    "h1": 1,
+    "h1Text": "Mauricio Diaz",
+    "cta": 2,
+    "wa": 2,
+    "canvas": false,
+    "lcpMs": null,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-gpu3-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "390x844",
+    "step": 0,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-intro-0-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "390x844",
+    "step": 25,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-intro-25-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "390x844",
+    "step": 50,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-intro-50-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "390x844",
+    "step": 75,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-intro-75-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "390x844",
+    "step": 100,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-390x844-intro-100-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "1440x900",
+    "step": 0,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-intro-0-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "1440x900",
+    "step": 25,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-intro-25-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "1440x900",
+    "step": 50,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-intro-50-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "1440x900",
+    "step": 75,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-intro-75-viewport.png"
+  },
+  {
+    "type": "intro",
+    "viewport": "1440x900",
+    "step": 100,
+    "file": "/agent/repos/mauricio-diaz-v3/docs/capturas/pr12/es-1440x900-intro-100-viewport.png"
+  },
+  {
+    "type": "visibilitychange",
+    "levelBefore": "1",
+    "documentHidden": false
+  },
+  {
+    "type": "webglcontextlost",
+    "tested": true,
+    "levelBefore": "1",
+    "levelAfter": "0",
+    "posterVisible": true
+  }
+]

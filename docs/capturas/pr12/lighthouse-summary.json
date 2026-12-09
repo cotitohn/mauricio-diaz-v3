@@ -1,0 +1,46 @@
+[
+  {
+    "run": "mobile-con-intro",
+    "opticLevel": "0",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 66,
+    "lcp": "0.8 s",
+    "cls": "0.001",
+    "tbt": "20 ms"
+  },
+  {
+    "run": "mobile-sin-intro",
+    "opticLevel": "0",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 66,
+    "lcp": "0.8 s",
+    "cls": "0.001",
+    "tbt": "0 ms"
+  },
+  {
+    "run": "desktop-con-intro",
+    "opticLevel": "0",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 66,
+    "lcp": "0.2 s",
+    "cls": "0.001",
+    "tbt": "0 ms"
+  },
+  {
+    "run": "desktop-sin-intro",
+    "opticLevel": "0",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 66,
+    "lcp": "0.2 s",
+    "cls": "0.001",
+    "tbt": "0 ms"
+  }
+]
