@@ -67,7 +67,7 @@ a:focus-visible {
 .site-main {
   flex: 1;
   position: relative;
-  z-index: 1;
+  isolation: isolate;
   padding: 0 var(--margen) var(--paso-7);
   width: 100%;
   max-width: calc(var(--medida) + var(--margen) * 2 + 18rem);
@@ -221,17 +221,48 @@ a:focus-visible {
 }
 
 .section-nav {
-  padding: var(--paso-2) var(--margen) var(--paso-3);
+  padding: var(--paso-2) 0 var(--paso-2);
   background: var(--abismo);
+}
+
+.section-nav__scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 var(--margen);
+}
+
+.section-nav__scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .section-nav ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--paso-2) var(--paso-4);
+  flex-wrap: nowrap;
+  gap: var(--paso-3);
   list-style: none;
   margin: 0;
   padding: 0;
+  width: max-content;
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .section-nav {
+    padding: var(--paso-2) var(--margen) var(--paso-3);
+  }
+
+  .section-nav__scroll {
+    overflow: visible;
+    padding: 0;
+  }
+
+  .section-nav ul {
+    flex-wrap: wrap;
+    width: auto;
+    column-gap: var(--paso-5);
+    row-gap: var(--paso-2);
+  }
 }
 
 .section-nav a {
@@ -255,36 +286,37 @@ a:focus-visible {
 .landing__behind {
   position: relative;
   z-index: 1;
-  isolation: isolate;
-  padding-top: clamp(6rem, 18vh, 11rem);
-  margin-bottom: var(--paso-6);
+  padding-top: var(--paso-4);
+  margin-bottom: var(--paso-3);
 }
 
 .landing__reading {
   position: relative;
   z-index: 3;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--paso-6);
-  padding: var(--paso-5) var(--paso-4);
+  padding: var(--paso-3) var(--paso-4) 0;
   margin-left: calc(-1 * var(--paso-4));
   margin-right: calc(-1 * var(--paso-4));
   background: var(--abismo);
-  box-shadow: 0 -24px 48px oklch(0.08 0.02 250 / 0.55);
+  box-shadow: 0 -16px 40px oklch(0.08 0.02 250 / 0.45);
+}
+
+.landing__behind .hero {
+  max-width: min(58ch, 52vw);
 }
 
 @media (min-width: 900px) {
   .landing__behind {
-    padding-top: clamp(5rem, 14vh, 9rem);
-    max-width: min(58ch, 52vw);
+    padding-top: var(--paso-5);
+    margin-bottom: var(--paso-2);
   }
 
   .landing__reading {
     margin-left: 0;
     margin-right: 0;
-    padding-left: 0;
-    padding-right: 0;
+    padding: var(--paso-2) 0 0;
     max-width: var(--medida);
     box-shadow: none;
   }
@@ -296,11 +328,16 @@ a:focus-visible {
 }
 
 .hero {
-  min-height: min(72vh, 40rem);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-bottom: var(--paso-4);
+  padding-bottom: var(--paso-2);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    min-height: min(58vh, 34rem);
+  }
 }
 
 .hero__name {
@@ -369,14 +406,13 @@ a:focus-visible {
 }
 
 .declaration {
-  margin-top: var(--paso-5);
-  max-width: 18ch;
+  margin-top: var(--paso-4);
+  max-width: var(--medida);
 }
 
 @media (min-width: 900px) {
   .declaration {
-    max-width: 14ch;
-    margin-top: var(--paso-6);
+    margin-top: var(--paso-5);
   }
 }
 
@@ -538,27 +574,38 @@ a:focus-visible {
 }
 
 @media (max-width: 899px) {
+  .landing__behind {
+    padding-top: min(34vh, 18rem);
+    margin-bottom: var(--paso-2);
+  }
+
+  .landing__behind .hero {
+    max-width: 100%;
+  }
+
   .hero {
-    min-height: auto;
-    padding-top: 42vh;
-    justify-content: flex-start;
+    justify-content: flex-end;
+    min-height: 0;
+    padding-bottom: var(--paso-3);
   }
 
   .hero__name {
     font-size: clamp(2.75rem, 14vw, 4.5rem);
     line-height: 0.92;
+    text-shadow: 0 1px 24px oklch(0.08 0.02 250 / 0.85);
   }
 
-  .section-nav ul {
-    gap: var(--paso-2);
+  .declaration__text {
+    text-shadow: 0 1px 20px oklch(0.08 0.02 250 / 0.75);
   }
 
   .section-nav a {
     font-size: 0.75rem;
-    padding: var(--paso-1) 0;
+    padding: var(--paso-2) 0;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+    white-space: nowrap;
   }
 
   .facts-row {
@@ -580,11 +627,6 @@ a:focus-visible {
 @media (min-width: 900px) {
   .site-main {
     margin-right: auto;
-  }
-
-  .section-nav ul {
-    column-gap: var(--paso-5);
-    row-gap: var(--paso-2);
   }
 }
 

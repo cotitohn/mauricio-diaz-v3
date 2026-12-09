@@ -72,7 +72,6 @@ const fontLinks = [
     />
   </head>
   <body>
-    <Scene />
     <div class="page-shell">
     <a class="skip-link" href="#contenido">{copy.skip}</a>
     <header class="site-header" id="cabecera">
@@ -92,17 +91,20 @@ const fontLinks = [
       </p>
     </header>
     <nav class="section-nav" aria-label={copy.locale === 'en' ? 'Sections' : 'Secciones'}>
-      <ul>
-        {
-          copy.nav.map((item) => (
-            <li>
-              <a href={item.href}>{item.label}</a>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="section-nav__scroll">
+        <ul>
+          {
+            copy.nav.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </nav>
     <main class="site-main" id="contenido">
+      <Scene />
       <slot />
     </main>
     <footer class="site-footer">
