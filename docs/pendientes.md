@@ -128,7 +128,7 @@ No se publica la v3 en `index, follow`. No se apunta el canónico de la v3 hacia
 
 ## Huecos de este PR, a propósito
 
-- `docs/qa.md` no existe todavía. Lo abre el PR de cierre, con axe, Lighthouse, teclado y la pasada de lector de pantalla.
+- `docs/qa.md` existe desde PR #14 (12a); el cierre 12b añade la tabla §17 y `docs/awwwards.md` completo. La pasada de lector de pantalla sigue pendiente.
 - Las fuentes todavía no están en el repo. La decisión, la licencia y el peso medido están en `docs/diseno.md`. El PR del sistema visual las genera y vuelve a medirlas.
 - El contraste está calculado sobre color plano. Hay que volver a medirlo sobre el píxel peor del haz cuando la escena exista.
 - No hay mediciones de LCP, INP, CLS ni FPS. El protocolo está en `docs/gpu.md`.

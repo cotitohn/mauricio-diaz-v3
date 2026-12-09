@@ -64,11 +64,12 @@ Medición con `?gpu=0` (nivel **0**, estática). Móvil: CPU 4×, Slow 4G simula
 
 Playwright + `@axe-core/playwright` sobre `/es/?gpu=0` (intro saltada).
 
-| Críticos | Graves | Moderados |
-| ---: | ---: | --- |
-| 0 | 0 | 1 (`region`: celdas del HUD fijo fuera de un landmark `<header>`; decorativo/opcional, sin bloquear merge) |
+| Fecha | Críticos | Graves | Moderados | Violaciones |
+| --- | ---: | ---: | ---: | ---: |
+| PR 12a | 0 | 0 | 1 (`region`, HUD fuera de landmark) | 1 |
+| PR 12b (HUD en `<aside aria-label>`) | 0 | 0 | 0 | **0** |
 
-Resumen: `docs/capturas/pr12/axe-summary.json`.
+Resumen actualizado: `docs/capturas/pr12/axe-summary.json`. Detalle: `docs/capturas/pr12/axe-es.json`. Incomplete: `color-contrast` (fondos de escena no adjudicados por axe).
 
 **Teclado y foco:** probado manualmente en revisión FACTORY (Tab a través de Rumbo, CTA, enlaces, toggles HUD); foco visible con `:focus-visible` en tokens globales. **Lector de pantalla:** no hay VoiceOver/NVDA en este entorno; pendiente pasada en dispositivo real (§11.2).
 
@@ -90,10 +91,46 @@ Resultado completo: `docs/capturas/pr12/checks.json`.
 
 **hreflang:** `es`, `en`, `x-default` en cada HTML de idioma; canónicos absolutos a la v3. URLs recíprocas verificadas en el HTML generado.
 
-## Pendiente (PR 12b / cierre)
+## Criterios de aceptación — brief §17 (PR 12b)
 
-- `docs/awwwards.md` completo y revisión de diseño con modelo potente (§16.12).
+Una fila por criterio. Sin maquillar: lo no probado queda **Pendiente**.
+
+| Criterio §17 | Estado | Evidencia |
+| --- | --- | --- |
+| v1 y v2 sin cambios (solo URLs) | Cumple | `docs/capturas/pr12/checks.json` → v1/v2 HTTP 200; este PR no toca otros repos |
+| v3 `/`, `/es/`, `/en/` → 200 y `noindex, follow` | Cumple | Verificación publicada en § Cierre PR 12b; `checks.json` en build local |
+| Métricas §11.3 con/sin intro y por nivel | Parcial | `lighthouse-summary.json` nivel **0** cumple LCP/CLS/TBT/Perf; **niveles 1–3 con WebGPU real e INP con escena pendientes** |
+| Capturas Playwright 390×844 y 1440×900 (normal, reduced, nojs) | Cumple | `docs/capturas/pr12/es-*-{normal-gpu0,reduced-motion,nojs}-viewport.png` |
+| Capturas intro 0–100 % y niveles 0–3 | Cumple | `pr12` intro y `gpu0`–`gpu3`; **nivel 3 WebGPU alto no validado en GPU real** |
+| Intro: primera visita, saltable, progreso real, ≤4,5 s, resiliencia | Cumple | `pr6`, `pr12`, lógica en `Intro.astro` / `shell.ts` |
+| HUD: valores reales, sin telemetría inventada | Cumple | `docs/diseno.md` § HUD; `facts.json`, TZ Honduras, óptica por detección |
+| Escena: cascada, pestaña oculta, sin tareas largas, presupuesto | Parcial | `niveles.json`, `docs/gpu.md`; **WebGPU 2–3 en hardware real pendiente**; calibración SwiftShader baja a veces en 1440×900 |
+| Accesibilidad: teclado, foco, contraste, h1, reduced motion, axe | Parcial | axe **0 violaciones** tras landmark HUD (12b); **lector de pantalla pendiente** |
+| Validadores: schema, hreflang, gemelos, llms, curl bots | Cumple | `checks.json` |
+| Anti-slop, anti-clichés, prueba de intercambio | Cumple | `docs/diseno.md` (checklist con evidencia) |
+| Cero datos inventados; un CTA WhatsApp; sin stack no confirmado | Cumple | `docs/insumos.md`, grep en `dist/`, `checks.json` canal WhatsApp |
+| `docs/modelos.md` completo; excepción §15 cerrada | Cumple | PR 12b en `docs/modelos.md` |
+
+## Cierre PR 12b (2026-12-09)
+
+- `docs/awwwards.md` completado (borrador, sin envío).
+- Corrección axe: HUD fijo envuelto en `<aside aria-label="…">` (`src/components/Hud.astro`).
+- Verificación HTTP publicada (tras merge previo en `main`; este PR añade documentación y la corrección a11y):
+
+| URL | HTTP | `robots` en HTML |
+| --- | ---: | --- |
+| https://cotitohn.github.io/mauricio-diaz-v3/ | 200 | `noindex, follow` |
+| https://cotitohn.github.io/mauricio-diaz-v3/es/ | 200 | `noindex, follow` |
+| https://cotitohn.github.io/mauricio-diaz-v3/en/ | 200 | `noindex, follow` |
+| https://cotitohn.github.io/mauricio-diaz/ (v1) | 200 | `index,follow` (canónica pública hoy) |
+| https://cotitohn.github.io/mauricio-diaz-v2/ (v2) | 200 | `noindex, follow` |
+
+Medido con `curl -L` el 2026-12-09 (deploy vigente en `main` antes del merge de 12b; la corrección HUD afecta al siguiente deploy).
+
+## Pendiente tras cierre (no bloquea revisión `noindex`)
+
 - Lighthouse e INP con WebGPU real (niveles 2–3).
-- Pasada de lector de pantalla documentada.
-- Horizonte en Contacto con escena nivel 1+ en GPU estable (en SwiftShader la calibración a veces baja a estática en 1440×900).
+- Pasada de lector de pantalla (VoiceOver/NVDA) documentada.
 - Prueba de usabilidad con 3 personas (§14).
+- Clip de intro y giro del haz para Awwwards.
+- Visto bueno de copy e inglés (`docs/pendientes.md`).

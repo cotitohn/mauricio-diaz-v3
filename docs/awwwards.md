@@ -1,91 +1,186 @@
 # Awwwards
 
-Borrador. Nada enviado, nada pagado, nadie contactado. Si alguna vez se envía, lo decide y lo hace Mauricio Diaz con su cuenta. Este documento no promete una mención, un premio ni una puntuación.
+Borrador interno. **Nada enviado, nada pagado, nadie contactado.** Si algún día se inscribe, lo decide y lo hace Mauricio Diaz con su cuenta. Este documento no promete mención, premio ni puntuación.
 
-## Salvedad
+## Salvedad (decisión de Mau)
 
-La v3 vive en un subdirectorio de GitHub Pages, https://cotitohn.github.io/mauricio-diaz-v3/, y cada HTML lleva `noindex, follow` mientras Mau no elija la canónica. Un sitio en subdirectorio, con `noindex`, no es lo ideal para una inscripción. Un dominio propio y la elección de una sola página canónica serían previos. Esa decisión es de Mau, y está en `docs/pendientes.md`.
+La v3 vive en un subdirectorio de GitHub Pages, [https://cotitohn.github.io/mauricio-diaz-v3/](https://cotitohn.github.io/mauricio-diaz-v3/), y cada HTML lleva `noindex, follow` hasta que Mau elija una sola página canónica entre v1, v2 y v3. Un sitio en subdirectorio con `noindex` no es lo ideal para una inscripción; un **dominio propio** y quitar el `noindex` serían pasos previos razonables. Esa decisión es de Mau (`docs/pendientes.md`).
 
-## Qué se confirmó en la página oficial
+## Pesos y premios (fuentes públicas)
 
-Leído el 1 de diciembre de 2026 en https://www.awwwards.com/about-evaluation/ y en https://www.awwwards.com/developer-award/.
+Revisado en [about-evaluation](https://www.awwwards.com/about-evaluation/) y [developer-award](https://www.awwwards.com/developer-award/) el 9 de diciembre de 2026. Si la página oficial cambia, **confirmar de nuevo antes de enviar**.
 
-| Dato | Qué dice la página |
-| --- | --- |
-| Diseño | 40 % |
-| Usabilidad | 30 % |
-| Creatividad | 20 % |
-| Contenido | 10 % |
-| Mención honorífica | Sitios con 6,5 o más del jurado. La misma página dice que la puntuación del jurado solo se ve si el sitio gana Sitio del Día |
-| Developer Award | Los Sitio del Día pasan a un jurado de desarrollo. Si la nota supera 7, reciben el premio |
-| Envío | Lo revisa el equipo de Awwwards antes de mandarlo al jurado. Puede tardar, y el voto dura 5 días |
+| Dato | Valor | Nota |
+| --- | --- | --- |
+| Diseño | 40 % | En página oficial al 9 dic. 2026 |
+| Usabilidad | 30 % | Idem |
+| Creatividad | 20 % | Idem |
+| Contenido | 10 % | Idem |
+| Mención honorífica | ≥ 6,5 del jurado | Por confirmar contra la página oficial en el momento del envío |
+| Developer Award | Sitio del Día + nota técnica > 7 | Por confirmar contra la página oficial; jurado técnico aparte |
+| Seis ejes del jurado de desarrollo | Legibilidad SEO, movimiento, a11y, velocidad, responsive, marcado | Resumen del brief §14; **no aparecen enumerados** en el texto recuperado de developer-award el 9 dic. 2026 — confirmar en la guía de desarrolladores antes del envío |
 
-La página del Developer Award, en el texto recuperado ese día, no enumera los seis ejes técnicos. El brief los resume así: legibilidad para buscadores, movimiento, accesibilidad, velocidad, comportamiento responsive y marcado. Se confirman contra la guía de desarrolladores antes de dar este documento por cerrado, en el PR de QA. Hasta entonces quedan como resumen del brief, no como cita verificada.
+## Textos de inscripción (borrador — Mau ajusta tono y redacción)
 
-## Por criterio
+### Descripción corta (español)
 
-Huecos. Se rellenan con evidencia cuando la página exista. No antes.
+<!-- [Mau: revisar tono] -->
+**Fanal** es la web personal de Mauricio Diaz, ingeniero de producto en Honduras: consultoría, software a medida y servicios con agentes de IA. La página es un aparato ficticio de faro: una lente procedural gira con el scroll y señala cada sección. WebGPU con degradación a WebGL 2 y a imagen estática.
+
+### Descripción corta (inglés)
+
+<!-- [Mau: revisar tono; inglés pendiente de revisor humano] -->
+**Fanal** is Mauricio Diaz’s personal site — product engineer in Honduras offering consulting, custom software, and AI agent services. The page is a fictional lighthouse optic: a procedural lens rotates with scroll to highlight each section. WebGPU with graceful fallbacks to WebGL 2 and a static image.
+
+### Descripción larga (español)
+
+<!-- [Mau: revisar tono] -->
+Mauricio Diaz es ingeniero de producto y fundador de CotitoHN. La versión 3 («Fanal») presenta sus tres servicios confirmados — consultoría, desarrollo a medida y agentes de IA con revisión humana — sin inventar casos, cifras ni clientes bajo NDA. La interacción firma es el giro del haz sobre una lente de Fresnel dibujada en tiempo real (Three.js 0.187, `three/webgpu`, TSL). El HUD muestra solo datos reales (hora de Honduras, build, rumbo de sección, nivel gráfico). Hay intro ceremonial saltable, navegación «Rumbo», ES/EN, y un único CTA a WhatsApp +504 3395-7261. Publicada en revisión con `noindex, follow`.
+
+### Descripción larga (inglés)
+
+<!-- [Mau: revisar tono; inglés pendiente de revisor humano] -->
+Mauricio Diaz is a product engineer and founder of CotitoHN. Version 3 (“Fanal”) presents his three confirmed services — consulting, custom development, and AI agents with human review — without inventing case studies, metrics, or NDA-bound clients. The signature interaction is a reading beam over a real-time Fresnel lens (Three.js 0.187, `three/webgpu`, TSL). The HUD shows only real data (Honduras time, build, section bearing, graphics tier). Features a skippable intro, “Bearing” navigation, ES/EN, and a single WhatsApp CTA +504 3395-7261. Live in review with `noindex, follow`.
+
+### Créditos (honestos — Mau redacta la versión final)
+
+<!-- [Mau: ajustar a su gusto] -->
+- **Diseño y dirección de arte:** Mauricio Diaz, con apoyo de agentes de IA y FACTORY (Estudio de producción digital).
+- **Desarrollo:** Mauricio Diaz, con apoyo de agentes de IA y FACTORY.
+- **Contenido factual:** según `docs/insumos.md`; copy provisional pendiente de visto bueno de Mau (`docs/pendientes.md`).
+
+### Tecnologías usadas
+
+- [Astro](https://astro.build/) 7 (salida estática, TypeScript)
+- [Three.js](https://threejs.org/) **0.187.0** — `three/webgpu`, TSL (WGSL/GLSL), compute de motas donde hay WebGPU
+- **Web Audio API** (sonido opcional sintetizado, sin archivos)
+- CSS: scroll-driven animations, View Transitions, nivel 0 con haz CSS
+- Playwright + sharp en build (imágenes OG, nivel 0, capturas QA)
+- **GitHub Pages** — base `/mauricio-diaz-v3/`
+- Sin CDN de terceros, sin analítica, fuentes OFL autohospedadas
+
+## Lista de capturas en el repo
+
+Rutas relativas a la raíz del repositorio. Viewport salvo que el nombre diga `fullpage` o `final`.
+
+### PR 4 — sistema visual estático
+
+- `docs/capturas/pr4/es-1440x900-viewport.png`, `es-1440x900.png`, `es-1440x900-reduced-motion-viewport.png`, `es-1440x900-reduced-motion.png`
+- `docs/capturas/pr4/es-390x844-viewport.png`, `es-390x844.png`, `es-390x844-reduced-motion-viewport.png`, `es-390x844-reduced-motion.png`
+- `docs/capturas/pr4/en-1440x900-viewport.png`, `en-1440x900.png`, `en-1440x900-reduced-motion-viewport.png`, `en-1440x900-reduced-motion.png`
+- `docs/capturas/pr4/en-390x844-viewport.png`, `en-390x844.png`, `en-390x844-reduced-motion-viewport.png`, `en-390x844-reduced-motion.png`
+
+### PR 5 — HUD y Rumbo
+
+- `docs/capturas/pr5/es-1440x900-viewport.png`, `es-1440x900-fullpage.png`, `es-1440x900-reduced-motion-viewport.png`
+- `docs/capturas/pr5/es-390x844-viewport.png`, `es-390x844-reduced-motion-viewport.png`
+- `docs/capturas/pr5/en-1440x900-viewport.png`, `en-1440x900-reduced-motion-viewport.png`
+- `docs/capturas/pr5/en-390x844-viewport.png`, `en-390x844-reduced-motion-viewport.png`
+
+### PR 6 — intro
+
+- `docs/capturas/pr6/es-1440x900-intro-{0,25,50,75,100}-viewport.png`, `es-1440x900-after-intro-viewport.png`, `es-1440x900-intro-0-viewport.png`
+- `docs/capturas/pr6/es-390x844-intro-{0,25,50,75,100}-viewport.png`, `es-390x844-after-intro-viewport.png`
+
+### PR 7–8 — arquitectura y shader (niveles)
+
+- `docs/capturas/pr7/` — gpu0–2, nojs, `niveles.json`
+- `docs/capturas/pr8/` — gpu0–2, confidencialidad, horizonte, `niveles.json`
+
+### PR 9 — motas
+
+- `docs/capturas/pr9/` — gpu0–1 viewport y final, `niveles.json`
+
+### PR 10 — micro-interacciones
+
+- `docs/capturas/pr10/es-1440x900-cta-hover-viewport.png`, `es-1440x900-link-focus-viewport.png`, `es-390x844-page-end-hud-viewport.png`
+
+### PR 11 — bitácora / responsive extra
+
+- `docs/capturas/pr11/es-1280x800-viewport.png`, `es-1440x900-viewport.png`, `es-390x844-viewport.png`
+
+### PR 12 — QA (matriz completa)
+
+- Intro: `docs/capturas/pr12/es-{390x844,1440x900}-intro-{0,25,50,75,100}-viewport.png`
+- Modos: `normal-gpu0`, `reduced-motion`, `nojs` en ambos viewports
+- Niveles: `gpu0`–`gpu3` en ambos viewports
+- Estados: `es-1440x900-gpu1-confidencialidad-viewport.png`, `es-1440x900-gpu1-contacto-final-viewport.png`
+- Métricas: `lighthouse-*.json`, `lighthouse-summary.json`, `niveles.json`, `checks.json`, `axe-summary.json` (PR 12a); post-corrección landmark HUD en PR 12b
+
+### Otros
+
+- `public/` — OG `og-es.png`, `og-en.png`; posters nivel 0 AVIF/WebP
+- **404:** no hay captura dedicada en `docs/capturas/` — pendiente si Mau envía
+- **Foco de teclado:** `docs/capturas/pr10/es-1440x900-link-focus-viewport.png`
+
+### Clip de pantalla
+
+**No grabado.** Falta video corto de la intro y del giro del haz (§14).
+
+## Lista de verificación previa al envío (solo lectura)
+
+Marcar solo cuando Mau decida enviar. Estados honestos al cierre del PR 12b.
 
 ### Diseño (40 %)
 
-Sistema tipográfico y de color: decidido en `docs/diseno.md`. Falta la maqueta en cada punto de quiebre.
-
-| Estado o punto de quiebre | Captura |
-| --- | --- |
-| Hero, 1440 × 900 | Pendiente |
-| Hero, 390 × 844 | Pendiente |
-| Intro al 0, 25, 50, 75 y 100 % | Pendiente |
-| Sector reservado | Pendiente |
-| Cada nivel gráfico, 0 a 3 | Pendiente |
-| 404 | Pendiente |
-| Foco de teclado | Pendiente |
+| Ítem | Estado | Evidencia / nota |
+| --- | --- | --- |
+| Sistema tipográfico y color (tokens) | Cumple | `docs/diseno.md`, `src/styles/tokens.css` |
+| Ritmo y escala en quiebres 390, 844, 900, 1280, 1440 | Cumple | `docs/capturas/pr4`, pr5, pr11, pr12 |
+| Un concepto en HUD, intro, escena, 404, pie | Parcial | 404 sin captura en repo |
+| Intro 0–100 % | Cumple | `docs/capturas/pr6`, `pr12` |
+| Sector reservado y horizonte | Cumple | `pr8`, `pr12` confidencialidad/contacto |
+| Niveles gráficos 0–3 | Parcial | CI sin WebGPU real; nivel 2–3 no medidos en hardware WebGPU |
+| Detalle píxel (foco, tabulares, estados) | Cumple | `pr10` foco/CTA; tokens HUD |
 
 ### Usabilidad (30 %)
 
-Orientarse en unos segundos, intro saltable y solo la primera vez, teclado, un solo CTA, móvil propio, movimiento reducido. Falta la página.
-
-Prueba rápida con 3 personas ajenas: no hecha. Cuando se haga, se anota lo observado, no una nota inventada.
-
-| Persona | Qué se le pidió | Qué ocurrió |
+| Ítem | Estado | Evidencia / nota |
 | --- | --- | --- |
-| — | — | — |
+| Orientación en pocos segundos | Cumple | jerarquía hero + Rumbo; revisión FACTORY |
+| Intro saltable, solo primera visita | Cumple | `docs/qa.md`, capturas intro |
+| Teclado y un CTA WhatsApp | Cumple | `docs/qa.md`, `checks.json` |
+| Móvil propio, movimiento reducido | Cumple | capturas reduced-motion, `prefers-reduced-motion` |
+| Rendimiento móvil laboratorio | Cumple | Lighthouse móvil nivel 0 en `pr12` |
+| **Prueba con 3 personas ajenas** | **Pendiente** | §14 — no realizada |
 
 ### Creatividad (20 %)
 
-La idea es el giro del fanal, con el sector reservado como la forma honesta de decir que hay trabajo que no se publica. Falta ejecutarlo. Ninguna decoración sin ese propósito.
+| Ítem | Estado | Evidencia / nota |
+| --- | --- | --- |
+| Giro del fanal como interacción firma | Cumple | `docs/diseno.md`, escena + capturas |
+| Sector reservado (NDA honesto) | Cumple | shader + copy confidencialidad |
+| Sin decoración sin propósito | Cumple | checklist anti-slop en `docs/diseno.md` |
 
 ### Contenido (10 %)
 
-Copy real, tomado de `docs/insumos.md`. Sin lorem, sin cifras, sin clientes inventados. Los borradores están en `docs/pendientes.md` y no están aprobados. Microetiquetas en español y en inglés: la tabla está en `docs/diseno.md`; el inglés sigue pendiente de revisor.
+| Ítem | Estado | Evidencia / nota |
+| --- | --- | --- |
+| Copy factual sin inventar | Cumple | `docs/insumos.md`, grep en `dist/` |
+| ES/EN micro-etiquetas | Parcial | inglés pendiente revisor humano |
+| Visto bueno Mau bio/FAQ | Pendiente | `docs/pendientes.md` |
 
 ### Premio de desarrollador
 
-HTML semántico, SEO estático, GEO, animación con propiedades baratas y `@supports`, accesibilidad probada, rendimiento medido, responsive real, WebGPU con caída a WebGL 2 y a imagen estática. La evidencia va en el PR de cierre. Hoy no hay evidencia.
+| Ítem | Estado | Evidencia / nota |
+| --- | --- | --- |
+| HTML semántico y marcado | Cumple | `checks.json`, JSON-LD |
+| SEO/GEO estático | Cumple | gemelos, `llms.txt`, curl bots |
+| Animaciones con propiedades baratas + `@supports` | Cumple | `docs/diseno.md`, CSS |
+| Accesibilidad probada | Parcial | axe sin violaciones críticas/graves (12b); **lector de pantalla pendiente** |
+| Rendimiento medido | Parcial | Lighthouse nivel 0; **WebGPU real e INP con escena pendientes** |
+| Responsive real | Cumple | capturas 390–1440 |
+| WebGPU con degradación | Parcial | WebGL 2 y estática probados; **raymarch WebGPU alto (2–3) sin GPU real** |
 
-## Textos de inscripción
+### Antes de pulsar «Enviar» (Mau)
 
-No se redactan todavía. Cuando la página exista, salen de los hechos de `docs/insumos.md`, en español y en inglés, y Mau los corrige. Un borrador anterior a la página inventaría el tono.
-
-| Pieza | Estado |
-| --- | --- |
-| Descripción corta, español | Por redactar |
-| Descripción corta, inglés | Por redactar, y pendiente de revisor |
-| Descripción larga, español | Por redactar |
-| Descripción larga, inglés | Por redactar, y pendiente de revisor |
-| Créditos | El brief pide una línea honesta: diseño y desarrollo de Mauricio Diaz, con apoyo de agentes de IA y de FACTORY, redactada por Mau a su gusto. No se publica una versión de FACTORY como si fuera la suya |
-| Tecnologías | Se listan cuando estén instaladas. La propuesta está en `docs/diseno.md`. No se adelanta un stack que el repo todavía no tiene |
-| Clip de la intro y del giro del haz | No grabado |
-
-## Lista previa al envío
-
-Nada de esto está hecho. No se envía desde este repositorio.
-
-- [ ] Mau decidió enviar, con su cuenta
-- [ ] Hay dominio propio, o Mau acepta inscribir el subdirectorio a sabiendas
-- [ ] La v3 es la canónica elegida y ya no lleva `noindex`, con un plan para la v1 y la v2
-- [ ] `docs/diseno.md` tiene el checklist anti-slop cerrado con capturas
-- [ ] `docs/qa.md` tiene Lighthouse, axe, teclado y lector de pantalla
-- [ ] `docs/gpu.md` tiene mediciones por nivel
-- [ ] Los textos de arriba están escritos y revisados
-- [ ] El clip está grabado
-- [ ] Los seis ejes del jurado de desarrollo se confirmaron en la guía oficial
+- [ ] Decisión explícita de enviar con cuenta propia
+- [ ] Dominio propio o aceptación del subdirectorio GitHub Pages
+- [ ] Canónica elegida: quitar `noindex` y plan para v1/v2
+- [ ] Textos de arriba revisados por Mau (y revisor EN)
+- [ ] Prueba usabilidad 3 personas
+- [ ] Pasada VoiceOver o NVDA documentada
+- [ ] Clip intro + giro del haz
+- [ ] Medición niveles 2–3 en escritorio con WebGPU real
+- [ ] Pesos y reglas Developer Award confirmados en sitio oficial el día del envío
+- [ ] Captura 404 y cualquier estado que falte

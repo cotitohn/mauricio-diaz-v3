@@ -2,41 +2,77 @@
 
 Landing personal de Mauricio Diaz, versión 3 («Fanal»).
 
-URL de publicación: https://cotitohn.github.io/mauricio-diaz-v3/
+**URL de publicación:** [https://cotitohn.github.io/mauricio-diaz-v3/](https://cotitohn.github.io/mauricio-diaz-v3/) — español en [`/es/`](https://cotitohn.github.io/mauricio-diaz-v3/es/), inglés en [`/en/`](https://cotitohn.github.io/mauricio-diaz-v3/en/), raíz como selector de idioma.
 
-El sitio se construye con Astro (salida estática) y se publica en la URL anterior al hacer merge en `main`, con GitHub Actions (`withastro/action` + `actions/deploy-pages`).
+El sitio se construye con Astro (salida estática) y se publica en la URL anterior al hacer merge en `main`, con GitHub Actions (`withastro/action` + `actions/deploy-pages`). Base de Astro: `/mauricio-diaz-v3/`.
 
-Estado: en revisión. Cada HTML se publica con `noindex, follow` hasta que Mauricio Diaz elija una sola página canónica entre la v1, la v2 y la v3. Mientras dure esa fase no se envía sitemap ni IndexNow. El pie y `llms.txt`, cuando existan, señalan como página pública canónica de hoy a https://cotitohn.github.io/mauricio-diaz/
+## Revisión y SEO
 
-La v1 (`cotitohn/mauricio-diaz`, https://cotitohn.github.io/mauricio-diaz/) y la v2 (`cotitohn/mauricio-diaz-v2`, https://cotitohn.github.io/mauricio-diaz-v2/) no se tocan. Tampoco el portafolio `cotitohn/cotitohn.github.io`. Cero commits, cero pull requests y cero issues en esos tres repositorios durante este encargo.
+Estado: **en revisión**. Cada HTML lleva `noindex, follow` hasta que Mauricio Diaz elija una sola página canónica entre la v1, la v2 y la v3. Mientras dure esa fase no se envía sitemap ni IndexNow. El pie y `llms.txt` señalan como página pública canónica de hoy a [https://cotitohn.github.io/mauricio-diaz/](https://cotitohn.github.io/mauricio-diaz/).
 
-Andamiaje actual: selector de idioma en la raíz, homes mínimas en `/es/` y `/en/`, tokens en `src/styles/tokens.css`, fuentes OFL en `public/fonts/`. El contenido completo llega en el PR 3.
+## Repos que no se tocan
 
-| Documento | Qué guarda |
+- **v1:** `cotitohn/mauricio-diaz` — [https://cotitohn.github.io/mauricio-diaz/](https://cotitohn.github.io/mauricio-diaz/)
+- **v2:** `cotitohn/mauricio-diaz-v2` — [https://cotitohn.github.io/mauricio-diaz-v2/](https://cotitohn.github.io/mauricio-diaz-v2/)
+- **Portafolio:** `cotitohn/cotitohn.github.io`
+
+Cero commits, PRs o issues en esos repositorios durante este encargo.
+
+## Pull requests del encargo
+
+| # | Tema |
+| ---: | --- |
+| [#1](https://github.com/cotitohn/mauricio-diaz-v3/pull/1) | Documentos y diseño |
+| [#2](https://github.com/cotitohn/mauricio-diaz-v3/pull/2) | Andamiaje, CI, despliegue, `noindex` |
+| [#3](https://github.com/cotitohn/mauricio-diaz-v3/pull/3) | Contenido, i18n, SEO/GEO sin JS |
+| [#6](https://github.com/cotitohn/mauricio-diaz-v3/pull/6) | Sistema visual estático (PR 4 del plan) |
+| [#7](https://github.com/cotitohn/mauricio-diaz-v3/pull/7) | HUD, Rumbo, transiciones |
+| [#8](https://github.com/cotitohn/mauricio-diaz-v3/pull/8) | Intro «Encendido del fanal» |
+| [#9](https://github.com/cotitohn/mauricio-diaz-v3/pull/9) | Arquitectura de escena y detección de nivel |
+| [#10](https://github.com/cotitohn/mauricio-diaz-v3/pull/10) | Shader lente y haz |
+| [#11](https://github.com/cotitohn/mauricio-diaz-v3/pull/11) | Motas con compute |
+| [#12](https://github.com/cotitohn/mauricio-diaz-v3/pull/12) | Micro-interacciones, cursor, sonido |
+| [#13](https://github.com/cotitohn/mauricio-diaz-v3/pull/13) | Bitácora real del build |
+| [#14](https://github.com/cotitohn/mauricio-diaz-v3/pull/14) | QA y correcciones (PR 12a) |
+| *12b* | **PR de cierre** (`v3/cierre`): `docs/awwwards.md`, criterios §17, README, excepción de modelos, corrección axe HUD |
+
+## Cómo correr en local
+
+Requisitos: Node **≥ 22.23.4**.
+
+```bash
+npm ci
+npm run dev
+```
+
+Abre la URL que indique Astro (con `base` `/mauricio-diaz-v3/`).
+
+Build de producción (incluye `astro check`, assets, gemelos Markdown, verificación PNG):
+
+```bash
+npm run build
+npm run preview
+```
+
+Scripts de captura y QA (Playwright, Lighthouse, axe): ver `package.json` (`capture:pr12`, `lighthouse:pr12`, `axe:pr12`, `qa:pr12-checks`).
+
+## Forzar nivel gráfico (`?gpu=`) — solo revisión
+
+En fase de revisión puedes forzar el nivel de la escena con el query **`?gpu=0|1|2|3`** (0 = estática, 1 = WebGL 2, 2–3 = WebGPU medio/alto). Ejemplo: `https://cotitohn.github.io/mauricio-diaz-v3/es/?gpu=2`.
+
+**Antes de pasar a `index,follow` hay que quitar este override** del build o documentar que no esté enlazado en producción canónica (brief §5.3).
+
+Documentación de niveles y mediciones: `docs/gpu.md`. QA: `docs/qa.md`.
+
+## Documentación
+
+| Archivo | Contenido |
 | --- | --- |
-| `docs/diseno.md` | Concepto, tokens, tipo, interacción firma, anti-clichés |
-| `docs/pendientes.md` | Lo que Mau tiene que confirmar, y la migración SEO |
-| `docs/insumos.md` | Hechos confirmados, con su fuente |
-| `docs/perfiles.md` | `sameAs` y el URL del estudio |
-| `docs/gpu.md` | Niveles 0 a 3, detección, presupuestos, cómo se mide |
-| `docs/modelos.md` | Qué modelo se usó, y por qué |
-| `docs/awwwards.md` | Borrador. Nada enviado |
-
-## Plan de trabajo
-
-Doce pull requests, en este orden. Uno por cambio.
-
-1. **Documentos y decisiones.** Concepto, tokens, prueba de intercambio, anti-clichés. Este paso.
-2. **Andamiaje, CI, despliegue y `noindex`.** Astro, Actions, `404`, URL, aviso de `noindex`, y el recordatorio de que la v1 y la v2 no se tocan. Modelo económico.
-3. **Contenido, i18n, SEO y GEO sin JS.** La página completa, legible sin JS y sin la escena. JSON-LD, `llms.txt`, gemelos Markdown. Modelo económico.
-4. **Sistema visual estático.** Tipografía, color, layout, nivel 0 y responsive. Revisión de diseño con modelo potente; implementación con el económico.
-5. **HUD, navegación «Rumbo» y transiciones de vista.** Datos reales del build. Modelo económico.
-6. **Intro «Encendido del fanal».** Manifiesto de recursos, progreso real, saltar, accesibilidad. Modelo económico, con revisión potente de la coreografía si hace falta.
-7. **Arquitectura de la escena y detección de nivel.** Carga diferida, niveles, ciclo de vida, mediciones en `docs/gpu.md`. Modelo potente.
-8. **Shader de la lente y el haz.** Lente, dispersión, haz, horizonte, sector reservado. Modelo potente.
-9. **Motas con compute y afinado por nivel.** Presupuestos y mediciones. Modelo potente para el compute; el resto, económico.
-10. **Microinteracciones, cursor de escritorio y sonido opcional.** Modelo económico.
-11. **Bitácora real del build.** Lectura de GitHub, con caché. Modelo económico.
-12. **QA y pulido.** Playwright a 390×844 y 1440×900, en normal, con movimiento reducido y sin JS. Lighthouse, axe, `curl` de rastreadores, matriz de navegadores y de niveles, prueba de usabilidad, `docs/awwwards.md`. Revisión potente; correcciones con el modelo económico.
-
-Cada PR que toque la escena o el rendimiento trae capturas y mediciones por nivel.
+| `docs/diseno.md` | Concepto, tokens, anti-clichés |
+| `docs/pendientes.md` | Visto bueno Mau, migración SEO |
+| `docs/insumos.md` | Hechos confirmados |
+| `docs/perfiles.md` | `sameAs`, estudio |
+| `docs/gpu.md` | Niveles 0–3, presupuestos |
+| `docs/modelos.md` | Modelos usados por PR |
+| `docs/awwwards.md` | Borrador Awwwards (sin envío) |
+| `docs/qa.md` | Lighthouse, axe, criterios §17 |

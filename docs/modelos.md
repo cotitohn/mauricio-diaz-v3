@@ -16,6 +16,8 @@ Siguen los encargos chicos y un PR por cambio. Antes de cada lanzamiento potente
 
 La excepción no se hereda. Termina con el PR de cierre aprobado o con una cancelación de Mau. No autoriza una v4, ni un cambio posterior de la v1, de la v2 o de la v3 ya elegida.
 
+**Estado (PR 12b, 2026-12-09):** la excepción de modelos del brief §15 se declara **cerrada** con el merge del PR de cierre. Los trabajos potentes ya ejecutados (diseño, shader/arquitectura, QA medida en 12a) quedan registrados abajo; el cierre 12b es documentación y una corrección menor de accesibilidad con modelo económico.
+
 ## Registro
 
 | Fecha | Tarea | Modelo | Motivo | PR |
@@ -32,3 +34,4 @@ La excepción no se hereda. Termina con el PR de cierre aprobado o con una cance
 | 2026-12-09 | PR 11, bitácora real del build | Composer 2.5 | Modelo económico (§16) | https://github.com/cotitohn/mauricio-diaz-v3/pull/13 |
 | 2026-12-09 | PR 10, micro-interacciones, cursor y sonido opcional | Composer 2.5 | Modelo económico (§16.10) | https://github.com/cotitohn/mauricio-diaz-v3/pull/12 |
 | 2026-12-09 | PR 9, motas con compute | Grok 4.7 (reasoning high) | Excepción §15. Potente. Fable no está en el entorno de este encargo | https://github.com/cotitohn/mauricio-diaz-v3/pull/11 |
+| 2026-12-09 | PR 12b, cierre v3 (awwwards, §17, README, axe HUD) | Composer 2.5 | Modelo económico (§15: solo documentación y corrección a11y menor) | (PR de cierre, rama `v3/cierre`) |
