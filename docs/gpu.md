@@ -1,6 +1,6 @@
 # Escena: niveles 0 a 3
 
-Plan de niveles. La arquitectura corre desde el PR 7 (2026-12-09). El shader de la lente y el haz es el PR 8 (2026-12-09). Las motas con compute siguen siendo el PR 9. La dirección de arte está en `docs/diseno.md`.
+Plan de niveles. La arquitectura corre desde el PR 7 (2026-12-09). El shader de la lente y el haz es el PR 8 (2026-12-09). Las motas con compute y el afinado por nivel son el PR 9 (2026-12-09). La dirección de arte está en `docs/diseno.md`.
 
 ## Biblioteca
 
@@ -27,19 +27,24 @@ Uniformes del contrato, los mismos que usará el shader final:
 | `reserved` | float 0–1 | 1 cuando la sección activa es Confidencialidad. Atenúa un sector del haz y cierra el obturador de la lente. Vive solo en el chunk de escena |
 | `capaActiva` | float | Anillo 1-based encendido por el puntero fino (2, 4, 6 u 8). −1 si ninguno. Solo en el chunk de escena |
 | `fogTime` | float | Deriva lenta de la niebla del raymarch. Solo en el chunk de escena |
+| `moteTime` | float | Tiempo de las motas, en segundos, acotado por el delta del cuadro. Solo en el chunk de escena |
+| `moteDt` | float | Delta del cuadro, acotado a 50 ms. Solo en el chunk de escena |
 
-El chunk de escena del PR 8, medido sobre `dist/_astro/scene.otkEH9au.js`:
+Nodos TSL del compute, contrastados con `three/tsl` de la 0.187.0 (`src/nodes/gpgpu/ComputeNode.js`, `src/nodes/utils/StorageArrayElementNode.js`, `src/nodes/accessors/StorageBufferNode.js`, `src/nodes/accessors/Arrays.js`): `instancedArray(count, 'vec3')` devuelve un `StorageInstancedBufferAttribute`; `positions.element(instanceIndex).assign(...)` escribe el buffer; `Fn(() => { ... })().compute(count)` devuelve un `ComputeNode` y `renderer.compute(node)` lo despacha después de `await renderer.init()`. `positions.toAttribute()` alimenta el `positionNode` del sprite. `instanceIndex` es el índice de la invocación y el de la instancia. `rand(vec2)` corre en WGSL y en GLSL. No se usa `hash` (pide `uint`) ni `mx_noise_float`.
+
+El chunk de escena del PR 9, medido sobre `dist/_astro/scene.iZoFhqQW.js`:
 
 | Medida | Bytes | KB |
 | --- | ---: | ---: |
-| Chunk de escena, minificado | 824 367 | 805,0 |
-| Chunk de escena, gzip −9 | 221 739 | 216,5 |
-| El mismo archivo, gzip por defecto del manifiesto | 222 583 | 217,4 |
+| Chunk de escena, minificado | 830 766 | 811,3 |
+| Chunk de escena, gzip −9 | 223 096 | 217,9 |
+| El mismo archivo, gzip por defecto del manifiesto | 224 785 | 219,5 |
 | Tope | 358 400 | 350 |
-| JS inicial, intro + shell, gzip −9 | 6 008 | 5,9 |
-| JS inicial del PR 7, misma suma | 6 028 | 5,9 |
+| JS inicial, intro + shell, bytes crudos | 15 541 | 15,2 |
+| JS inicial, intro + shell, gzip −9 | 6 145 | 6,0 |
+| JS inicial del PR 8, misma suma gzip −9 | 6 008 | 5,9 |
 
-216,5 KB gzip está por debajo de 350 KB. El chunk sigue siendo uno (`manualChunks` → `scene`) y no entra en el HTML inicial. El JS inicial no crece: intro 2 154 B y shell 3 854 B, gzip −9, y ninguno de esos dos archivos se editó en este PR. Sin JS el HTML no contiene `<canvas>`.
+217,9 KB gzip está por debajo de 350 KB. El chunk sigue siendo uno (`manualChunks` → `scene`) y no entra en el HTML inicial. Intro y shell no se editaron: siguen en 4 947 B y 10 594 B, los mismos crudos que el PR 8. Su gzip −9 suma 6 145 B (2 214 + 3 931), 137 B por encima de 6 008 B, porque el CSS del shell creció 183 B con la franja del pie en móvil y el hash de esa URL cambió dentro de los bundles. El código de la escena no entra en ese JS. Sin JS el HTML no contiene `<canvas>`.
 
 Cero texturas de archivo en el shader. El póster de nivel 0 sigue siendo imagen de página, no un mapa de la GPU. El grano es `rand()` y solo multiplica la luz (haz y núcleo). Cero modelos 3D. No hay Gaussian splatting. La dispersión usa índices 1,44 / 1,52 / 1,60 y se queda con el canal R del primer refract, el G del segundo y el B del tercero. Es el único color saturado.
 
@@ -53,12 +58,12 @@ Cada nivel se prueba y se captura. La coreografía del haz (rumbo, suavizado, po
 
 | Nivel | Nombre | Qué dibuja | Para quién |
 | --- | --- | --- | --- |
-| 3 | WebGPU alto | Raymarching de 24 pasos y un resplandor a media resolución (9 tomas). Las motas de compute (24 000) siguen siendo el PR 9 | Escritorio con GPU discreta o integrada moderna |
-| 2 | WebGPU medio | Raymarching de 12 pasos y el mismo resplandor a mitad de resolución. DPR 1,25. Las motas (8 000) son el PR 9 | Móviles modernos de gama media y alta |
-| 1 | WebGL 2, el mismo renderer | Sin compute y sin raymarch. Haz de gradiente con `rand()` barato. Sin resplandor. Los mismos uniformes de pose | Cuando hay WebGL 2 y no hay WebGPU usable |
-| 0 | Estático | Imagen del fanal generada en el build, y un haz de CSS | Sin JS, movimiento reducido, ahorro de datos, interruptor «Movimiento [OFF]», o GPU que no sostiene un nivel superior |
+| 3 | WebGPU alto | Raymarching de 24 pasos, resplandor a media resolución (9 tomas) y 24 000 motas en compute | Escritorio con GPU discreta o integrada moderna |
+| 2 | WebGPU medio | Raymarching de 12 pasos, el mismo resplandor a mitad de resolución, DPR 1,25 y 8 000 motas en compute | Móviles modernos de gama media y alta |
+| 1 | WebGL 2, el mismo renderer | Sin compute y sin raymarch. Haz de gradiente con `rand()` barato. Sin resplandor. 1 500 motas con movimiento analítico en el vertex | Cuando hay WebGL 2 y no hay WebGPU usable |
+| 0 | Estático | Imagen del fanal generada en el build, y un haz de CSS. Sin motas | Sin JS, movimiento reducido, ahorro de datos, interruptor «Movimiento [OFF]», o GPU que no sostiene un nivel superior |
 
-Las cantidades de motas y de pasos son las del brief, sección 5.1 y 5.4. Son objetivos, no una medición de que ya corran a ese costo.
+Las cantidades son las del brief, secciones 5.1 y 5.4. El nivel 1 se cronometró en este entorno. Los niveles 2 y 3 están en el chunk y no se ejecutaron: este Chromium no da adaptador WebGPU.
 
 ### Nivel 0, en detalle
 
@@ -71,7 +76,7 @@ Las cantidades de motas y de pasos son las del brief, sección 5.1 y 5.4. Son ob
 ### Ciclo de vida, en todos los niveles con canvas
 
 - Un solo `<canvas>` fijo, `aria-hidden="true"`, `pointer-events: none`, después del contenido en el DOM, con `z-index: 0` (la misma capa que `.scene`, por debajo del texto en `z-index: 1`). Sin JS, el canvas no existe y la página no depende de él.
-- La lente no cruza el h1. En 1440×900 el centro está al 91 % del ancho y al 36 % del alto, con radio 0,112 de la altura (unos 101 px): el trazo de la «o» termina unos 125 px antes del círculo. En 390×844 el centro está al 70 % del ancho y al 9 % del alto, radio 0,058, en la banda entre el HUD y el nombre (39 px de aire). El canvas sigue en `z-index: 0` y `pointer-events: none`. No se baja la opacidad: el contraste del nombre se midió contra el fondo real y queda en torno a 16:1, porque el haz a plena intensidad no es el fondo de las letras.
+- La lente no cruza el h1 ni la declaración. En el hero de 1440×900 el centro está al 73 % del ancho y al 64 % del alto, con radio 0,22 de la altura (198 px): el disco va de x 853 a 1249 y de y 378 a 774. El haz del hero apunta hacia arriba y su alcance (`radio × 1,45`) termina en y ≈ 289; el nombre acaba en y 230. La prueba de cajas de glifo no marca solape, y no hay píxeles cálidos del haz por encima del disco. El borde derecho de la declaración queda en x 822; el disco empieza en x 853. En 390×844 el centro del hero está al 70 % del ancho y al 9,2 % del alto, radio 0,055, en la banda entre el HUD y el nombre. Al final de la página móvil el centro baja al 42 % del ancho y al 87 % del alto, radio 0,038, dentro de una franja del pie que deja ver el horizonte. El canvas sigue en `z-index: 0` y `pointer-events: none`. El contraste del nombre y de la declaración, medido sobre la unión de las cajas de glifo, queda en 16,0:1 en el hero con la escena (nivel 1) y en 15,7:1 / 16,3:1 con el póster (nivel 0).
 - `visibilitychange`: pestaña oculta, pausa total, 0 FPS.
 - Tras 60 s sin interacción, el render baja a 30 FPS. La deriva lenta del haz basta.
 - `ResizeObserver`, con DPR máximo de 2 en escritorio y de 1,25 en móvil. La escala de resolución interna baja de 1,0 a 0,6 según el tiempo de cuadro.
@@ -161,13 +166,25 @@ Cada PR que toque la escena o el rendimiento trae la tabla de abajo rellenada pa
 | 2026-12-09 | El mismo, 1440×900, final (Contacto) | 1 | 1 | — | — | — | p95 20,4 ms | se pidió | Scroll 0,946. Nueve luces encendidas en el margen derecho, sobre la línea de mar. Rumbo 324° |
 | 2026-12-09 | El mismo, 390×844, final (Contacto) | 1 | 1 | — | — | — | p95 21,1 ms | se pidió | Scroll 0,897. En móvil la línea de mar solo se dibuja dentro del disco, para no cruzar el texto |
 | 2026-12-09 | El mismo, JS desactivado, ambos viewports | — | 0 | — | — | — | — | — | h1 y declaración enteros, `noindex, follow`, sin canvas, un solo número de WhatsApp |
+| 2026-12-09 | PR 9. `gzip -9` y manifiesto | — | — | — | — | — | — | 223 096 B | `scene.iZoFhqQW.js`, 830 766 B. Manifiesto 224 785 B. JS inicial crudo 4 947 + 10 594, igual que el PR 8. Gzip −9 del JS inicial 6 145 B |
+| 2026-12-09 | Playwright Chromium 131 headless, SwiftShader, 1440×900, hero | 0 | 0 | sin entrada LCP | — | — | — | el chunk no se pide | HUD ESTÁTICA. Sin canvas. Contraste del h1 15,7:1, de la declaración 16,3:1 |
+| 2026-12-09 | El mismo, 1440×900, hero | 1 | 1 | sin entrada LCP | — | — | p95 20,2 ms | se pidió | HUD WEBGL2. 4 draw calls. 1 500 motas. March 0. `info.memory` 10 401 606 B. Estimación 10 368 000 B (DPR 1 de este host). Contraste 16,0:1. Sin solape de glifos |
+| 2026-12-09 | El mismo, 1440×900, final (`scrollHeight`) | 1 | 1 | — | — | — | p95 20,9 ms | se pidió | 4 draw calls. 1 500 motas. `info.memory` 3 766 086 B. Estimación 10 368 000 B. La lente de fin (centro 1267, 306, radio 65) queda bajo el pie opaco: 0 px por encima de luma 30 en esa caja. En la banda del horizonte hay 286 px, máximo 244 en (1087, 739) |
+| 2026-12-09 | El mismo, 390×844, hero | 0 | 0 | sin entrada LCP | — | — | — | el chunk no se pide | HUD ESTÁTICA. Sin canvas. Contraste del h1 15,2:1, de la declaración 16,2:1 |
+| 2026-12-09 | El mismo, 390×844, hero | 1 | 1 | sin entrada LCP | — | — | p95 20,5 ms | se pidió | HUD WEBGL2. 4 draw calls. 1 500 motas. Estimación 2 633 280 B (DPR 1). `info.memory` 980 838 B. Contraste 16,0:1. Sin solape |
+| 2026-12-09 | El mismo, 390×844, final (`scrollHeight`) | 1 | 1 | — | — | — | p95 19,3 ms | se pidió | 4 draw calls. 1 500 motas. Lente en (164, 734), radio 32, dentro de la franja del pie. El horizonte y sus luces se leen en esa franja. El texto del pie queda en la parte opaca |
+| 2026-12-09 | El mismo, JS desactivado, ambos viewports | — | 0 | — | — | — | — | — | h1 «Mauricio Diaz», declaración entera, `noindex, follow`, sin canvas, dos enlaces `wa.me` del mismo número |
 | — | — | — | — | — | — | — | — | — | Sin escena. PR 1, solo documentos |
 
-Los niveles 2 y 3 no se ejecutaron. En este Chromium headless `navigator.gpu.requestAdapter()` resuelve `null` aunque el proceso arranque con `--enable-unsafe-webgpu` y `--enable-features=Vulkan`. `?gpu=2` cae a WebGL 2. Si el primer renderer se creó sin `forceWebGL`, la calibración de escritorio se iba a unos 24 ms y bajaba a estática; el PR 8 lo desmonta y vuelve a montar el renderer de WebGL 2 antes de calibrar. No hay una fila de WebGPU real, así que el raymarch (12 y 24 pasos) y la pasada de resplandor a media resolución están en el chunk y no se cronometraron.
+Los niveles 2 y 3 no se ejecutaron. La sonda de este Chromium 131 headless da `navigator.gpu` presente y `requestAdapter()` en `null`, también con `--enable-unsafe-webgpu`, `--enable-features=Vulkan` y `--use-angle=vulkan`. No hay captura `?gpu=2`. El raymarch de 12 y 24 pasos, el resplandor a media resolución y el compute de 8 000 y 24 000 motas están en el chunk y no se cronometraron: no hay p95, FPS, draw calls ni `info.memory` de WebGPU. El backend WebGL de three 0.187 implementa `renderer.compute` con transform feedback; el brief deja el nivel 1 sin compute, y el nivel 1 no reserva el buffer.
 
-En SwiftShader el p95 del nivel 1 se mueve entre unos 20 y 22 ms. El corte de calibración es 22 ms, así que una carga puede bajar a estática sin que el shader haya cambiado. Las capturas guardadas de `?gpu=1` y `?gpu=2` son las que se quedaron en WEBGL2.
+En SwiftShader el p95 del nivel 1, ya con las 1 500 motas, queda entre 19,3 y 20,9 ms. El corte de calibración es 22 ms. Draw calls medidos: 4, por debajo de 50. En los niveles 2 y 3 el cuadro sumaría la fuente emisiva a mitad de resolución, el desenfoque de 9 tomas, la belleza y el sprite de motas; eso no se contó aquí.
 
-Capturas de viewport en `docs/capturas/pr8/`: `es-1440x900` y `es-390x844` con `?gpu=0`, `?gpu=1` y `?gpu=2`, más Confidencialidad y el final de la página en los dos viewports. `niveles.json` guarda el nivel que quedó. El script de captura fuerza `preserveDrawingBuffer` solo en el navegador de prueba. La página publicada no lo pide. Draw calls medidos en nivel 1: 2 (el quad y la pasada de salida del renderer). El presupuesto es menos de 50. En los niveles 2 y 3 el cuadro sería la fuente emisiva a mitad de resolución, el desenfoque de 9 tomas y la belleza.
+Tareas largas en el mismo host, después de que arranca la escena (el observador descarta las anteriores a `sceneStarted`, guarda hasta 8 duraciones por encima de 50 ms): en 1440×900, `67, 4067, 168, 179, 193, 168, 145, 138` ms en el hero y una serie parecida en el final; en 390×844, `68, 1191, 65, 55, 61, 65, 61, 65` y `66, 1210, 64, 61, 61, 59, 62, 61`. Son la compilación del shader en SwiftShader, una vez, durante el montaje y la calibración, antes de mostrar el canvas. El p95 de los cuadros ya estables se queda cerca de 20 ms. El presupuesto de «ninguna tarea larga de más de 50 ms tras la intro» no se cumple en este host. No se midió en una GPU real.
+
+Memoria de GPU. La estimación es un piso: color `ancho × alto × 4 × 2`, más dos targets del resplandor a mitad de resolución si el nivel es ≥ 2, más `motas × 12` bytes si hay compute. En este headless el DPR es 1, y la cifra medida es 10 368 000 B en 1440×900 y 2 633 280 B en 390×844 (nivel 1, sin buffer). Con el tope de DPR del código, escritorio 1440×900 nivel 3 a DPR 2: 41 472 000 B de color + 10 368 000 B de resplandor + 288 000 B de las 24 000 motas = 52 128 000 B. Móvil 390×844 nivel 2 a DPR 1,25 (488×1055): 4 118 720 + 1 030 656 + 96 000 = 5 245 376 B. Los dos quedan bajo 400 MB y bajo 150 MB. `renderer.info.memory.total` en nivel 1 leyó 10 401 606 B en el hero de escritorio y bajó a 3 766 086 B en el fotograma del final; la estimación no bajó. Para el presupuesto se usa la estimación.
+
+Capturas de viewport en `docs/capturas/pr9/`: `es-1440x900` y `es-390x844` con `?gpu=0` y `?gpu=1`, hero y final de página. No hay `?gpu=2`. `niveles.json` guarda el nivel que quedó. El script fuerza `preserveDrawingBuffer` solo en el navegador de prueba. La página publicada no lo pide.
 
 ## Semilla del horizonte
 
@@ -185,10 +202,27 @@ Nueve luces. Semilla 1847, fija en `src/scene/layout.ts`. No hay etiquetas ni n�
 | 0,910 | 0,8488 | 0,814 | 0,895 |
 | 0,928 | 0,7197 | 1,280 | 0,94 |
 
-En escritorio la línea de mar está en y = 0,78 y solo en el margen derecho (x > 0,74), con una banda de reflejo corta. En móvil la línea y las luces se dibujan solo dentro del disco: una línea a todo el ancho cruzaba el nombre.
+En escritorio la línea de mar está en y = 0,78 y solo en el margen derecho (x > 0,74), con una banda de reflejo corta. En móvil, con el scroll por debajo de 0,78, la línea sigue dentro del disco para no cruzar el nombre. Entre 0,78 y 0,92 la línea pasa a y = 0,86 y se abre de x ≈ 0,08 a 0,66, lejos del botón Rumbo. Las x guardadas (0,78–0,928) se remapean a 0,18–0,66. El pie, solo bajo 900 px, deja transparentes sus últimos 10,5 rem y añade ese mismo alto de padding, también sin JS, para que la franja no empuje el texto al montar el canvas. El texto del pie se queda en la parte opaca.
 
 ## Qué falta
 
 **PR 8, hecho.** Lente de Fresnel en TSL (nueve anillos, perfil y normal por radio, entorno procedural, dispersión por canal, Fresnel de borde, grano solo en la luz), haz de gradiente en nivel 1 y raymarch de 12/24 pasos en niveles 2 y 3, horizonte con la semilla de arriba, obturador cuando la sección es Confidencialidad, y una sola pasada de resplandor a media resolución en los niveles 2 y 3. Los uniformes de pose no cambiaron de nombre.
 
-**PR 9, motas.** Compute de 24 000 y 8 000, y en WebGL 2 las 1 500 con movimiento analítico. El resplandor ya está escrito para los niveles 2 y 3; no se ha medido en una GPU real. Entonces se rellenan FPS, memoria de GPU y la tabla de este documento con un escritorio que tenga WebGPU. Este entorno headless no basta para dar esas cifras por cerradas.
+**PR 9, hecho.** Motas y la pose de la lente. El shader de color, los anillos, la dispersión y el raymarch no se reescribieron: el cono del haz se leyó en `coneIntensity` y las motas lo usan tal cual. La detección de nivel no se tocó.
+
+## Motas
+
+Un `Sprite` con `count` (three 0.187 no dibuja `Points` de más de 1 px en WebGPU). Cámara ortográfica (−1, 1, 1, −1). El `positionNode` es el centro del sprite en espacio de modelo; las esquinas salen de `positionGeometry`. Se dibuja después del quad de belleza, con `autoClear` en falso, para no borrar la lente. Mezcla aditiva y alfa premultiplicado: el fragmento devuelve `vec4(WARM, intensidad)` y `setupOutput` premultiplica.
+
+| Nivel | Cantidad | Movimiento | Buffer |
+| --- | ---: | --- | --- |
+| 3 | 24 000 | Compute, cada cuadro | `instancedArray`, 24 000 × 12 B = 288 000 B |
+| 2 | 8 000 | Compute, cada cuadro | 8 000 × 12 B = 96 000 B |
+| 1 | 1 500 | Analítico en el vertex, sin `renderer.compute` | ninguno |
+| 0 | 0 | — | — |
+
+24 000 y 8 000 son múltiplos del workgroup por defecto (64). El compute de arranque siembra un disco con `rand(instanceIndex)`. El de cada cuadro suma el rotacional 2D de un ruido de valor (celosía de `rand`, interpolación smoothstep, épsilon 0,18): `xy += curl(xy × 2,4 + tiempo) × moteDt × 0,45`, y lo deja dentro del radio 0,92. El nivel 1 usa la forma cerrada `ángulo = semilla × τ + moteTime × giro` y `radio = √semilla × 0,88` más un cabeceo, también dentro de 0,92. Las partículas viven en un disco unidad y se escalan con el alcance actual, así llenan el haz cuando la lente se reduce.
+
+El brillo del fragmento es `moteIntensity`: el mismo cono que el haz (smoothstep de 0,015 a 0,2 rad, caída desde `radio × 0,12` hasta el alcance) por un disco suave en el `uv` del sprite. Por debajo de 0,04 se descarta. Fuera del haz no se ven.
+
+**Sigue sin poder medirse aquí.** FPS, p95, draw calls y memoria de los niveles 2 y 3 en un escritorio con WebGPU. El resplandor y el compute de 8 000 y 24 000 motas están escritos y no cronometrados.

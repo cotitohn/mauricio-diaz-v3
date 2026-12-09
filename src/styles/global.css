@@ -591,6 +591,16 @@ a:focus-visible {
 }
 
 @media (max-width: 899px) {
+  .site-footer {
+    background: linear-gradient(
+      to bottom,
+      var(--abismo) 0,
+      var(--abismo) calc(100% - 10.5rem),
+      transparent calc(100% - 10.5rem)
+    );
+    padding-bottom: calc(var(--paso-5) + 10.5rem);
+  }
+
   .landing__behind {
     display: flex;
     flex-direction: column;

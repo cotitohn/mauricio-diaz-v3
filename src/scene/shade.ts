@@ -140,12 +140,21 @@ function frame(u) {
   };
 }
 
-function gradientBeam(ctx, u) {
+function coneIntensity(ctx) {
   const delta = angDist(ctx.phi, ctx.beamAng);
   const cone = oneMinus(smoothstep(float(0.015), float(0.2), delta));
   const fall = oneMinus(smoothstep(ctx.rad.mul(0.12), ctx.reach, ctx.d));
+  return cone.mul(fall).mul(mix(float(1), float(0.08), ctx.shutter));
+}
+
+function gradientBeam(ctx) {
   const cheap = rand(screenUV.mul(vec2(380, 240))).mul(0.16).add(0.84);
-  return cone.mul(fall).mul(cheap).mul(mix(float(1), float(0.08), ctx.shutter));
+  return coneIntensity(ctx).mul(cheap);
+}
+
+/** Brillo del cono en el fragmento actual. Las motas lo usan tal cual. */
+export function moteIntensity(u) {
+  return coneIntensity(frame(u));
 }
 
 function marchedBeam(ctx, u, steps) {
@@ -170,11 +179,29 @@ function marchedBeam(ctx, u, steps) {
   return saturate(accum.div(float(steps)).mul(3.4)).mul(mix(float(1), float(0.08), ctx.shutter));
 }
 
-function horizon(ctx) {
-  const y = mix(float(0.78), ctx.cy.add(ctx.rad.mul(0.42)), ctx.mobile);
-  const band = oneMinus(smoothstep(float(0.02), float(0.055), abs(ctx.uv.y.sub(y))));
+function seaPlacement(ctx) {
+  const endMix = smoothstep(float(0.78), float(0.92), ctx.sp);
+  const yMob = mix(ctx.cy.add(ctx.rad.mul(0.42)), float(0.86), endMix);
+  const y = mix(float(0.78), yMob, ctx.mobile);
+  const gate = oneMinus(smoothstep(float(0.02), float(0.055), abs(ctx.uv.y.sub(y))));
   const right = smoothstep(float(0.74), float(0.8), ctx.uv.x);
-  const mask = mix(band.mul(right), ctx.inside, ctx.mobile);
+  const span = smoothstep(float(0.08), float(0.16), ctx.uv.x).mul(
+    oneMinus(smoothstep(float(0.66), float(0.78), ctx.uv.x)),
+  );
+  const mob = mix(ctx.inside, gate.mul(span).add(ctx.inside), endMix);
+  return { y, endMix, mask: mix(gate.mul(right), mob, ctx.mobile) };
+}
+
+function seaLightX(light, ctx, endMix) {
+  const t = (light.x - 0.78) / (0.928 - 0.78);
+  const xMob = 0.18 + t * 0.48;
+  return mix(float(light.x), mix(float(light.x), float(xMob), endMix), ctx.mobile);
+}
+
+function horizon(ctx) {
+  const sea = seaPlacement(ctx);
+  const y = sea.y;
+  const mask = sea.mask;
   const rgb = vec3(0).toVar();
   const alpha = float(0).toVar();
   If(mask.greaterThan(0.03), () => {
@@ -184,15 +211,16 @@ function horizon(ctx) {
     let color = vec3(0.42, 0.46, 0.5).mul(line.mul(0.5).add(band.mul(0.1)));
     let cover = line.mul(0.65).add(band.mul(0.18));
     for (const light of HORIZON_LIGHTS) {
+      const lx = seaLightX(light, ctx, sea.endMix);
       const ly = y.sub(float(light.lift).mul(0.018));
-      const dist = length(vec2(ctx.uv.x.sub(light.x).mul(ctx.aspect), ctx.uv.y.sub(ly)));
+      const dist = length(vec2(ctx.uv.x.sub(lx).mul(ctx.aspect), ctx.uv.y.sub(ly)));
       const dotLight = oneMinus(smoothstep(float(0), float(0.008 * light.gain), dist));
       const lit = smoothstep(float(light.on - 0.04), float(light.on), ctx.sp);
       const mirror = oneMinus(
         smoothstep(
           float(0),
           float(0.016),
-          length(vec2(ctx.uv.x.sub(light.x).mul(ctx.aspect), ctx.uv.y.sub(y.add(0.012)))),
+          length(vec2(ctx.uv.x.sub(lx).mul(ctx.aspect), ctx.uv.y.sub(y.add(0.012)))),
         ),
       );
       color = color.add(WARM.mul(dotLight.mul(lit).mul(light.gain)));
@@ -240,7 +268,7 @@ function lensColor(ctx) {
 export function createBeauty(u, marchSteps, glowTexture) {
   return Fn(() => {
     const ctx = frame(u);
-    const beam = marchSteps > 0 ? marchedBeam(ctx, u, marchSteps) : gradientBeam(ctx, u);
+    const beam = marchSteps > 0 ? marchedBeam(ctx, u, marchSteps) : gradientBeam(ctx);
     const sea = horizon(ctx);
     const lens = vec3(0).toVar();
     If(ctx.d.lessThan(ctx.rad.mul(1.02)), () => {
@@ -266,17 +294,17 @@ export function createBeauty(u, marchSteps, glowTexture) {
 export function createEmissive(u) {
   return Fn(() => {
     const ctx = frame(u);
-    const beam = gradientBeam(ctx, u);
+    const beam = gradientBeam(ctx);
     const rim = ctx.inside.mul(0.35).mul(mix(float(1), float(0.05), ctx.shutter));
-    const y = mix(float(0.78), ctx.cy, ctx.mobile);
+    const sea = seaPlacement(ctx);
+    const y = sea.y;
     const sparks = float(0).toVar();
-    const band = oneMinus(smoothstep(float(0.02), float(0.05), abs(ctx.uv.y.sub(y))));
-    const right = smoothstep(float(0.74), float(0.8), ctx.uv.x);
-    const mask = mix(band.mul(right), ctx.inside, ctx.mobile);
+    const mask = sea.mask;
     If(mask.greaterThan(0.03), () => {
       for (const light of HORIZON_LIGHTS) {
+        const lx = seaLightX(light, ctx, sea.endMix);
         const ly = y.sub(float(light.lift).mul(0.02));
-        const dist = length(vec2(ctx.uv.x.sub(light.x).mul(ctx.aspect), ctx.uv.y.sub(ly)));
+        const dist = length(vec2(ctx.uv.x.sub(lx).mul(ctx.aspect), ctx.uv.y.sub(ly)));
         const dotLight = oneMinus(smoothstep(float(0), float(0.012), dist));
         const lit = smoothstep(float(light.on - 0.045), float(light.on), ctx.sp);
         sparks.addAssign(dotLight.mul(lit).mul(light.gain));
