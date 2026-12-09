@@ -1,41 +1,27 @@
 // @ts-nocheck
 /**
- * Escena provisional (PR 7). Un quad a pantalla, TSL de three@0.187.0.
- * Uniformes que hereda el shader final: scrollProgress, pointer, beamAngle.
+ * Escena de la lente (PR 8). Un quad a pantalla, TSL de three@0.187.0.
+ * El ciclo de vida y la detección no cambian: este módulo solo dibuja.
  *
- * API contrastada con el paquete instalado y con la documentación de esa
- * versión (manual WebGPURenderer, NodeMaterial, JSDoc de TSL.js):
- * WebGPURenderer({ forceWebGL, alpha, canvas }), init(), setAnimationLoop(),
- * onDeviceLost, backend.isWebGPUBackend, QuadMesh, fragmentNode,
- * uniform, screenUV, screenSize, vec2/vec3/vec4, float, length, abs, atan,
- * fract, sin, cos, min, smoothstep, mix, step.
+ * Uniformes del contrato: scrollProgress, pointer, beamAngle, mobile.
+ * reserved y capaActiva los añade el shader (sector y anillo de capa).
+ *
+ * Niveles 2 y 3: el haz hace raymarching (12 o 24) y una sola pasada de
+ * resplandor a media resolución. Nivel 1: haz de gradiente, sin ese pase.
  */
 
 import {
   MeshBasicNodeMaterial,
+  NoToneMapping,
   QuadMesh,
+  RenderTarget,
+  UnsignedByteType,
   Vector2,
   WebGPURenderer,
 } from 'three/webgpu';
-import {
-  abs,
-  atan,
-  cos,
-  float,
-  fract,
-  length,
-  min,
-  mix,
-  screenSize,
-  screenUV,
-  sin,
-  smoothstep,
-  step,
-  uniform,
-  vec2,
-  vec3,
-  vec4,
-} from 'three/tsl';
+import { uniform } from 'three/tsl';
+import { lensPose, STACK_RINGS } from './layout.ts';
+import { createBeauty, createBlur, createEmissive, marchStepsFor } from './shade.ts';
 import { createSpring, setTarget, stepSpring, wrapAngle } from './spring.ts';
 
 export async function startScene(options) {
@@ -56,6 +42,26 @@ export async function startScene(options) {
   const pointer = uniform(pointerValue).setName('pointer');
   const beamAngle = uniform(0).setName('beamAngle');
   const mobile = uniform(0).setName('mobile');
+  const reserved = uniform(0).setName('reserved');
+  const capaActiva = uniform(-1).setName('capaActiva');
+  const fogTime = uniform(0).setName('fogTime');
+  const uniforms = {
+    scrollProgress,
+    pointer,
+    beamAngle,
+    mobile,
+    reserved,
+    capaActiva,
+    fogTime,
+  };
+  let reservedValue = 0;
+  let capaValue = -1;
+  let capaTarget = -1;
+  let sectionId = '';
+  let glowSource = null;
+  let glowBlur = null;
+  let emissiveQuad = null;
+  let blurQuad = null;
   let resolutionScale = 1;
   let lastInteract = performance.now();
   let frameSamples = [];
@@ -87,6 +93,7 @@ export async function startScene(options) {
 
   const nav = readNav();
   let activeDeg = nav[0]?.deg ?? 0;
+  sectionId = nav[0]?.sectionId ?? '';
   setTarget(spring, (activeDeg * Math.PI) / 180);
   const ratios = new Map();
   const sections = nav
@@ -111,13 +118,46 @@ export async function startScene(options) {
         ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
       }
       const next = pick();
-      if (!next || next.deg === activeDeg) return;
+      if (!next) return;
+      sectionId = next.sectionId;
+      if (next.deg === activeDeg) return;
       activeDeg = next.deg;
       setTarget(spring, (activeDeg * Math.PI) / 180);
     },
     { rootMargin: '-30% 0px -50% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] },
   );
   sections.forEach((section) => observer.observe(section));
+  window.addEventListener(
+    'scroll',
+    () => {
+      const next = pick();
+      if (!next) return;
+      sectionId = next.sectionId;
+      if (next.deg === activeDeg) return;
+      activeDeg = next.deg;
+      setTarget(spring, (activeDeg * Math.PI) / 180);
+    },
+    { passive: true },
+  );
+
+  if (finePointer) {
+    for (const [id, ring] of Object.entries(STACK_RINGS)) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      el.addEventListener('pointerenter', () => {
+        capaTarget = ring;
+      });
+      el.addEventListener('pointerleave', () => {
+        if (capaTarget === ring) capaTarget = -1;
+      });
+      el.addEventListener('focusin', () => {
+        capaTarget = ring;
+      });
+      el.addEventListener('focusout', () => {
+        if (capaTarget === ring) capaTarget = -1;
+      });
+    }
+  }
 
   function dprCap(current) {
     const narrow = matchMedia('(max-width: 899px)').matches;
@@ -151,6 +191,16 @@ export async function startScene(options) {
       renderer.setAnimationLoop(null);
       await renderer.dispose();
     }
+    glowSource?.dispose();
+    glowBlur?.dispose();
+    material?.dispose();
+    emissiveQuad?.material?.dispose();
+    blurQuad?.material?.dispose();
+    glowSource = null;
+    glowBlur = null;
+    emissiveQuad = null;
+    blurQuad = null;
+    material = null;
     renderer = null;
     quad = null;
     loop = null;
@@ -186,17 +236,43 @@ export async function startScene(options) {
     const webgpu = next.backend?.isWebGPUBackend === true;
     if (current >= 2 && !webgpu) {
       publish(1, 'hardware');
+      intentional = true;
+      await next.dispose();
+      intentional = false;
+      renderer = null;
+      canvas.remove();
+      canvas = null;
+      return mount(1);
     }
     applySize();
-    material = new MeshBasicNodeMaterial();
-    material.transparent = true;
-    material.depthTest = false;
-    material.depthWrite = false;
-    material.fragmentNode = shade(scrollProgress, pointer, beamAngle, mobile);
+    next.toneMapping = NoToneMapping;
+    next.setClearColor(0x000000, 0);
+    const steps = marchStepsFor(level);
+    if (level >= 2) {
+      const targetOptions = { type: UnsignedByteType, depthBuffer: false, stencilBuffer: false };
+      glowSource = new RenderTarget(2, 2, targetOptions);
+      glowBlur = new RenderTarget(2, 2, targetOptions);
+      emissiveQuad = new QuadMesh(makeMaterial(createEmissive(uniforms)));
+      blurQuad = new QuadMesh(makeMaterial(createBlur(glowSource.texture)));
+    }
+    material = makeMaterial(createBeauty(uniforms, steps, level >= 2 ? glowBlur.texture : null));
     quad = new QuadMesh(material);
     resizeObserver?.disconnect();
     resizeObserver = new ResizeObserver(() => applySize());
     resizeObserver.observe(document.documentElement);
+  }
+
+  const glowSize = new Vector2();
+
+  function resizeGlow() {
+    if (!glowSource || !glowBlur || !renderer) return;
+    renderer.getDrawingBufferSize(glowSize);
+    const w = Math.max(1, glowSize.x >> 1);
+    const h = Math.max(1, glowSize.y >> 1);
+    if (glowSource.width !== w || glowSource.height !== h) {
+      glowSource.setSize(w, h);
+      glowBlur.setSize(w, h);
+    }
   }
 
   function renderFrame(dt) {
@@ -205,7 +281,34 @@ export async function startScene(options) {
     scrollProgress.value = progress;
     stepSpring(spring, dt);
     beamAngle.value = wrapAngle(spring.angle);
+    const reservedTarget = sectionId === 'confidencialidad' ? 1 : 0;
+    reservedValue += (reservedTarget - reservedValue) * (1 - Math.exp(-Math.min(dt, 0.05) * 7));
+    if (Math.abs(reservedValue - reservedTarget) < 0.001) reservedValue = reservedTarget;
+    reserved.value = reservedValue;
+    capaValue += (capaTarget - capaValue) * (1 - Math.exp(-Math.min(dt, 0.05) * 10));
+    if (Math.abs(capaValue - capaTarget) < 0.02) capaValue = capaTarget;
+    capaActiva.value = capaValue;
+    fogTime.value += dt * 0.12;
+    const narrow = matchMedia('(max-width: 899px)').matches;
+    const pose = lensPose(progress, narrow);
+    host.dataset.scroll = progress.toFixed(3);
+    host.dataset.lensX = pose.x.toFixed(4);
+    host.dataset.lensY = pose.y.toFixed(4);
+    host.dataset.lensR = pose.r.toFixed(4);
+    host.dataset.beam = Number(beamAngle.value).toFixed(4);
+    host.dataset.reserved = reservedValue.toFixed(3);
+    host.dataset.section = sectionId;
+    host.dataset.opticMarch = String(marchStepsFor(level));
+    if (glowSource && glowBlur && emissiveQuad && blurQuad) {
+      resizeGlow();
+      renderer.setRenderTarget(glowSource);
+      emissiveQuad.render(renderer);
+      renderer.setRenderTarget(glowBlur);
+      blurQuad.render(renderer);
+      renderer.setRenderTarget(null);
+    }
     quad.render(renderer);
+    host.dataset.opticDraws = String(renderer.info.render.drawCalls);
   }
 
   async function sampleFrames(count) {
@@ -342,39 +445,15 @@ export async function startScene(options) {
   };
 }
 
-function shade(scrollProgress, pointer, beamAngle, mobile) {
-  const warm = vec3(0.9997, 0.9079, 0.709);
-  const bone = vec3(0.8239, 0.8062, 0.7386);
-  const glass = vec3(0.012, 0.028, 0.05);
-  const aspect = screenSize.x.div(screenSize.y.max(1));
-  const sp = scrollProgress;
-  // Escritorio: columna derecha, a la derecha del h1 (termina ~46% del ancho).
-  // Móvil (≤899, y por tanto ≤640): banda vacía entre el HUD y el h1, hacia la derecha.
-  const cx = mix(mix(float(0.78), float(0.84), sp), float(0.72), mobile);
-  const cy = mix(mix(float(0.42), float(0.36), sp), float(0.125), mobile);
-  const rad = mix(mix(float(0.15), float(0.09), sp), float(0.055), mobile);
-  const uv = screenUV;
-  const p = vec2(uv.x.sub(cx).mul(aspect), uv.y.sub(cy));
-  const d = length(p);
-  const aimed = beamAngle.add(pointer.x.mul(0.08));
-  const dirx = sin(aimed);
-  const diry = cos(aimed).mul(-1);
-  const ang = atan(p.y, p.x);
-  const beamAng = atan(diry, dirx);
-  const raw = abs(ang.sub(beamAng));
-  const delta = min(raw, float(6.28318530718).sub(raw));
-  const inside = smoothstep(rad, rad.mul(0.9), d);
-  const fringe = abs(fract(d.div(rad.max(0.001)).mul(9)).sub(0.5));
-  const ring = smoothstep(float(0.4), float(0.08), fringe).mul(step(d, rad.mul(1.02)));
-  const reach = mix(rad.mul(1.6), rad.mul(0.5), mobile);
-  const beam = smoothstep(float(0.46), float(0.02), delta).mul(smoothstep(reach, float(0), d));
-  const core = smoothstep(rad.mul(0.16), float(0), d);
-  const rgb = glass.mul(inside)
-    .add(bone.mul(ring.mul(0.9)))
-    .add(warm.mul(beam.mul(0.85)))
-    .add(warm.mul(core.mul(0.45)));
-  const alpha = min(float(1), inside.mul(0.78).add(ring.mul(0.85)).add(beam.mul(0.9)).add(core));
-  return vec4(rgb, alpha);
+function makeMaterial(fragmentNode) {
+  const mat = new MeshBasicNodeMaterial();
+  mat.transparent = true;
+  mat.depthTest = false;
+  mat.depthWrite = false;
+  mat.toneMapped = false;
+  mat.fog = false;
+  mat.fragmentNode = fragmentNode;
+  return mat;
 }
 
 function readNav() {

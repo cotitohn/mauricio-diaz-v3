@@ -143,7 +143,7 @@ El post-proceso es como máximo una pasada de resplandor a media resolución. Si
 
 ### Dónde está la lente
 
-- En el hero de escritorio la lente es grande y su centro cae un poco a la derecha del eje (cerca del 62 % del ancho y del 46 % del alto). El nombre queda a la izquierda, en la columna de lectura. El núcleo brillante no tapa los trazos del `h1`. Puede cruzar el margen o el contrapunzón; no puede dejar una letra encima del haz a plena intensidad.
+- En el hero de escritorio la lente es grande y su centro cae un poco a la derecha del eje (cerca del 62 % del ancho y del 46 % del alto). El nombre queda a la izquierda, en la columna de lectura. El núcleo brillante no tapa los trazos del `h1`. Puede cruzar el margen o el contrapunzón; no puede dejar una letra encima del haz a plena intensidad. En el PR 8 el centro de escritorio quedó al 91 % del ancho y el radio a 0,112 de la altura: al 62 % el disco cruzaba la «o» de Mauricio. En 390 px el disco queda en la banda entre el HUD y el nombre.
 - Al bajar, la lente se reduce y se aparta hacia el lado para dejar la columna.
 - En móvil ocupa el tercio superior del hero y después se reduce. El haz recorre la lente, no toda la pantalla.
 - El canvas es fijo, va entre dos capas de texto, `aria-hidden="true"`, sin eventos de puntero, y después del contenido en el DOM. La frase de apertura y el nombre pueden pasar por detrás de la lente, con un parallax de CSS. El cuerpo de lectura va por delante, sobre noche sólida.
@@ -154,7 +154,7 @@ El post-proceso es como máximo una pasada de resplandor a media resolución. Si
 - El ángulo se suaviza con un resorte crítico, sin rebote, con tope de velocidad para que no se sienta nervioso.
 - El cruce entre secciones dura de 700 a 1 200 ms según la distancia angular. Nunca gira más de una vuelta.
 - Con `prefers-reduced-motion`, sin JS, con ahorro de datos o con «Movimiento [OFF]», el haz no viaja. Hay una pose fija por sección.
-- Al enfocar o pasar el puntero por una capa del stack, se enciende el anillo que le corresponde. Los cuatro anillos de contenido son cuatro de los nueve (se propone el 2, el 4, el 6 y el 8: móvil, web, datos, infraestructura). El centro y el borde siguen siendo estructura de la lente. Se confirma al verlo en el PR del shader; si la lectura falla, se cambian los índices, no se añade otra geometría.
+- Al enfocar o pasar el puntero por una capa del stack, se enciende el anillo que le corresponde. Los cuatro anillos de contenido son cuatro de los nueve. El PR 8 los confirma: anillo 2 móvil, 4 web, 6 datos, 8 infraestructura. El centro y el borde siguen siendo estructura de la lente. Si la lectura falla, se cambian los índices, no se añade otra geometría.
 
 ### Las cuatro capas, en orden de entrega
 
