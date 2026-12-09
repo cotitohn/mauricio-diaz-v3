@@ -221,16 +221,16 @@ En móvil el orden es: lente en el tercio superior, después el nombre, la líne
 
 ## HUD
 
-Marco de texto. Cuatro esquinas en escritorio. Sin bisel, sin cristal, sin scanlines. Martian Mono, mayúsculas, interletrado de 0,12 em, `font-variant-numeric: tabular-nums`. Todo valor es un dato real o un estado de control.
+Marco de texto. Cuatro esquinas en escritorio. Sin bisel, sin cristal, sin scanlines. Martian Mono, mayúsculas, interletrado de 0,12 em, `font-variant-numeric: tabular-nums`. Todo valor es un dato real o un estado de control. Código: `src/components/Hud.astro`, `src/styles/hud.css`, `src/scripts/shell.ts`.
 
 | Posición | Qué dice | Origen real |
 | --- | --- | --- |
-| Arriba izquierda | «MD» y «Ingeniero de producto», enlace al inicio | Nombre y título confirmados, `docs/insumos.md` |
-| Arriba centro | «RUMBO 000°» y el nombre de la sección activa | Estado del scroll. Etiqueta de interfaz, no un dato del mundo |
-| Arriba derecha | «ES / EN» y «Movimiento [ON/OFF]» | El idioma de la página y la preferencia del visitante. Sin bandera |
-| Abajo izquierda | «HN 15:37:12 UTC-6» | `Intl.DateTimeFormat` con `timeZone: "America/Tegucigalpa"`, cada segundo, solo con la pestaña visible. En el HTML estático, la hora del build con la etiqueta «BUILD». Sin JS no hay reloj en vivo |
-| Abajo centro | «BUILD 2026-12-01» y los 7 primeros caracteres del commit, enlazados al commit público | Variables del build: fecha en UTC-6 y `git rev-parse --short HEAD`. Si faltan, la celda no se renderiza |
-| Abajo derecha | «ÓPTICA: WEBGPU», «WEBGL2» o «ESTÁTICA», y «Sonido [OFF/ON]» | El nivel que de verdad se eligió (`docs/gpu.md`) y la preferencia de sonido del visitante |
+| Arriba izquierda | «MD» y «Ingeniero de producto», enlace al inicio | `copy.jobTitle` y nombre en `docs/insumos.md`; enlace a `/es/` o `/en/` (`Hud.astro`) |
+| Arriba centro | «RUMBO 000°» y el nombre de la sección activa | Grados en `src/lib/bearings.ts`; activo vía `IntersectionObserver` en `src/scripts/shell.ts` |
+| Arriba derecha | «ES / EN» y «Movimiento [ON/OFF]» | Enlaces `/es/` y `/en/`; `localStorage` `fanal-motion` + clase `html.motion-off`. Sin bandera |
+| Abajo izquierda | «HN 15:37:12 UTC-6» | `shell.ts` + `America/Tegucigalpa`, 1 s, pestaña visible. Sin JS: `BUILD` + `facts.buildTimeHn` (`prebuild.mjs`) |
+| Abajo centro | «BUILD 2026-12-01» y commit corto enlazado | `facts.generatedAt` y `facts.commitShort` en `prebuild.mjs`. Sin commit, solo fecha |
+| Abajo derecha | «ÓPTICA: ESTÁTICA» y «Sonido [OFF/ON]» | `copy.header.opticStatic` (nivel 0); sonido en `localStorage` `fanal-sound`, sin audio cargado en PR 5 |
 
 No hay FPS en producción. Solo con `?debug`, y solo en el build de revisión. No hay latencia, ni agentes activos, ni contador de visitas, ni telemetría inventada.
 

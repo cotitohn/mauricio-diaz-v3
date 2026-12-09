@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import Scene from '../components/Scene.astro';
+import Hud from '../components/Hud.astro';
+import RumboNav from '../components/RumboNav.astro';
 import Seo from '../components/Seo.astro';
 import JsonLd from '../components/JsonLd.astro';
 import facts from '../generated/facts.json';
@@ -8,7 +10,6 @@ import type { CollectionEntry } from 'astro:content';
 import {
   GITHUB,
   LINKEDIN,
-  PERSON_NAME,
   STUDIO_URL,
   CANONICAL_PUBLIC_V1,
   abs,
@@ -70,39 +71,59 @@ const fontLinks = [
       knowsAbout={copy.knowsAbout}
       faq={copy.faq.items}
     />
+    <style is:global>
+      @view-transition {
+        navigation: auto;
+      }
+
+      .scene {
+        view-transition-name: fanal-optic;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html:not(.motion-off) ::view-transition-old(fanal-optic),
+        html:not(.motion-off) ::view-transition-new(fanal-optic) {
+          animation-duration: 380ms;
+          animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        html:not(.motion-off) ::view-transition-old(fanal-optic) {
+          animation-name: fanal-optic-out;
+        }
+
+        html:not(.motion-off) ::view-transition-new(fanal-optic) {
+          animation-name: fanal-optic-in;
+        }
+      }
+
+      @keyframes fanal-optic-out {
+        from {
+          filter: blur(0);
+          transform: scale(1);
+        }
+        to {
+          filter: blur(6px);
+          transform: scale(1.02);
+        }
+      }
+
+      @keyframes fanal-optic-in {
+        from {
+          filter: blur(6px);
+          transform: scale(1.02);
+        }
+        to {
+          filter: blur(0);
+          transform: scale(1);
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="page-shell">
     <a class="skip-link" href="#contenido">{copy.skip}</a>
-    <header class="site-header" id="cabecera">
-      <div class="site-header__name">
-        <a href={home}>
-          <abbr title={PERSON_NAME} class="monogram-abbr">MD</abbr>
-          <span class="site-header__role">{copy.jobTitle}</span>
-        </a>
-      </div>
-      <nav class="site-header__lang" aria-label={copy.footer.langLabel}>
-        <a href={abs('/es/')} hreflang="es" lang="es" aria-current={copy.locale === 'es' ? 'page' : undefined}>ES</a>
-        <a href={abs('/en/')} hreflang="en" lang="en" aria-current={copy.locale === 'en' ? 'page' : undefined}>EN</a>
-      </nav>
-      <p class="site-header__optic" aria-label={copy.header.opticLabel}>
-        <span class="site-header__optic-label">{copy.header.opticLabel}</span>
-        <span class="site-header__optic-value">{copy.header.opticStatic}</span>
-      </p>
-    </header>
-    <nav class="section-nav" aria-label={copy.locale === 'en' ? 'Sections' : 'Secciones'}>
-      <div class="section-nav__scroll">
-        <ul>
-          {
-            copy.nav.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </nav>
+    <Hud copy={copy} home={home} />
+    <RumboNav copy={copy} />
     <main class="site-main" id="contenido">
       <Scene />
       <div class="site-main__content">
@@ -110,6 +131,45 @@ const fontLinks = [
       </div>
     </main>
     <footer class="site-footer">
+      <div class="hud-mobile-footer">
+        <p class="hud-mobile-footer__row">
+          <a href={home} class="hud__mono">MD</a>
+          <span class="hud-mobile-footer__sep" aria-hidden="true">·</span>
+          <span>{copy.jobTitle}</span>
+        </p>
+        <p class="hud-mobile-footer__row">
+          <a href={abs('/es/')} hreflang="es" lang="es">ES</a>
+          <span aria-hidden="true">/</span>
+          <a href={abs('/en/')} hreflang="en" lang="en">EN</a>
+          <span class="hud-mobile-footer__sep" aria-hidden="true">·</span>
+          <span class="hud__mono">{copy.header.opticLabel}: {copy.header.opticStatic}</span>
+        </p>
+        {
+          facts.generatedAt && (
+            <p class="hud-mobile-footer__row hud__mono">
+              BUILD {facts.generatedAt}
+              {
+                facts.commitShort && (
+                  <>
+                    {' '}
+                    <a href={`https://github.com/cotitohn/mauricio-diaz-v3/commit/${facts.commitShort}`}>
+                      {facts.commitShort}
+                    </a>
+                  </>
+                )
+              }
+            </p>
+          )
+        }
+        <p class="hud-mobile-footer__row hud__mono hud-mobile-footer__toggles">
+          <button type="button" class="hud__toggle" data-motion-toggle aria-label={copy.hud.motionLabel}>
+            {copy.hud.motionOff}
+          </button>
+          <button type="button" class="hud__toggle" data-sound-toggle aria-label={copy.hud.soundLabel}>
+            {copy.hud.soundOff}
+          </button>
+        </p>
+      </div>
       <nav aria-label={copy.footer.portfolio}>
         <a href={LINKEDIN} rel="me">LinkedIn</a>
         <a href={GITHUB} rel="me">GitHub</a>
@@ -154,5 +214,8 @@ const fontLinks = [
       {copy.footer.translationPending && <p class="translation-pending">{copy.footer.translationPending}</p>}
     </footer>
     </div>
+    <script>
+      import '../scripts/shell.ts';
+    </script>
   </body>
 </html>

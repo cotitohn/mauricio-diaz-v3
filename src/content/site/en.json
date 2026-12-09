@@ -35,6 +35,19 @@
     "opticLabel": "Optics",
     "opticStatic": "STATIC"
   },
+  "hud": {
+    "motionLabel": "Motion preference",
+    "motionOff": "Motion [OFF]",
+    "soundLabel": "Sound preference",
+    "soundOff": "Sound [OFF]"
+  },
+  "rumbo": {
+    "watchLabel": "Watch",
+    "fabLabel": "Bearing",
+    "sheetTitle": "Bearing",
+    "closeLabel": "Close",
+    "keyboardHelp": "← → or J K between sections · Esc closes the sheet"
+  },
   "hero": {
     "id": "hero",
     "tagline": "Custom software, consulting, and AI agents for clients in any country.",

@@ -1,0 +1,81 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { navWithBearings } from '../lib/bearings';
+
+type SiteCopy = CollectionEntry<'site'>['data'];
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const items = navWithBearings(copy.nav);
+---
+
+<nav
+  class="rumbo"
+  id="guardia"
+  aria-label={copy.rumbo.watchLabel}
+  data-rumbo
+>
+  <p class="rumbo__help hud__mono">{copy.rumbo.keyboardHelp}</p>
+  <ol class="rumbo__scale">
+    {
+      items.map((item, index) => (
+        <li class="rumbo__mark" style={`--mark-index: ${index}`}>
+          <a
+            href={item.href}
+            class="rumbo__link"
+            data-rumbo-link
+            data-section-id={item.sectionId}
+            data-bearing={item.bearing}
+            aria-label={item.label}
+            aria-current={index === 0 ? 'location' : undefined}
+          >
+            <span class="rumbo__tick" aria-hidden="true" />
+            <span class="rumbo__bearing hud__mono">{item.bearing}</span>
+            <span class="rumbo__label">{item.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  <button
+    type="button"
+    class="rumbo__fab hud__mono"
+    data-rumbo-open
+    aria-expanded="false"
+    aria-controls="rumbo-sheet"
+  >
+    {copy.rumbo.fabLabel}
+  </button>
+
+  <div class="rumbo__sheet" id="rumbo-sheet" data-rumbo-sheet hidden>
+    <div class="rumbo__sheet-head">
+      <p class="hud__mono">{copy.rumbo.sheetTitle}</p>
+      <button type="button" class="rumbo__close hud__mono" data-rumbo-close>
+        {copy.rumbo.closeLabel}
+      </button>
+    </div>
+    <ul class="rumbo__sheet-list">
+      {
+        items.map((item, index) => (
+          <li>
+            <a
+              href={item.href}
+              class="rumbo__sheet-link"
+              data-rumbo-sheet-link
+              data-section-id={item.sectionId}
+              aria-current={index === 0 ? 'location' : undefined}
+            >
+              <span class="hud__mono">{item.bearing}</span>
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="rumbo__backdrop" data-rumbo-backdrop hidden />
+</nav>

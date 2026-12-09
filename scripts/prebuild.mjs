@@ -29,9 +29,17 @@ async function main() {
     day: '2-digit',
   });
   const generatedAt = formatter.format(new Date());
+  const buildTimeHn = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'America/Tegucigalpa',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(new Date());
 
   const facts = {
     generatedAt,
+    buildTimeHn,
     version: pkg.version,
     commitShort: commitShort(),
   };

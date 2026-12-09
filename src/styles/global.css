@@ -1,6 +1,7 @@
 @import './tokens.css';
 @import './fonts.css';
 @import './scene.css';
+@import './hud.css';
 
 *,
 *::before,
@@ -30,8 +31,6 @@ body {
   flex-direction: column;
 }
 
-.page-shell > .site-header,
-.page-shell > .section-nav,
 .page-shell > .site-footer {
   position: relative;
   z-index: 4;
