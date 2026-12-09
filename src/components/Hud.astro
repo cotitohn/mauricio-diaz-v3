@@ -35,7 +35,27 @@ const commitHref = facts.commitShort
     </a>
   </div>
 
-  <div class="hud__cell hud__cell--tc hud__cell--interactive" aria-live="polite" aria-atomic="true">
+  <div
+    class="hud__cell hud__cell--mobile-strip hud__cell--interactive"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <div class="hud__mobile-strip">
+      <p class="hud__bearing hud__bearing--inline" data-hud-bearing>
+        <span class="hud__mono">{prefix} {first.bearing}</span>
+        <span class="hud__section" data-hud-section>{first.label}</span>
+      </p>
+      <p class="hud__clock" data-hud-clock>
+        <span class="hud__mono">{buildLabel}</span>
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="hud__cell hud__cell--tc hud__cell--desktop-bearing hud__cell--interactive"
+    aria-live="polite"
+    aria-atomic="true"
+  >
     <p class="hud__bearing" data-hud-bearing>
       <span class="hud__mono">{prefix} {first.bearing}</span>
       <span class="hud__section" data-hud-section>{first.label}</span>

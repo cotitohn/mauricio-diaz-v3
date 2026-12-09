@@ -311,11 +311,28 @@ a:focus-visible {
   .landing__behind {
     padding-top: var(--paso-5);
     margin-bottom: var(--paso-2);
+    min-height: calc(100svh - var(--hud-band-top) - var(--hud-band-bottom) - var(--paso-4));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
   }
 
   .landing__reading {
     padding: var(--paso-2) 0 0;
     max-width: var(--medida);
+  }
+
+  .landing__behind .hero {
+    min-height: 0;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .landing__behind .declaration {
+    flex: 0 0 auto;
+    max-width: min(58ch, 52vw);
+    padding-bottom: var(--paso-2);
   }
 }
 
@@ -333,7 +350,7 @@ a:focus-visible {
 
 @media (min-width: 900px) {
   .hero {
-    min-height: min(58vh, 34rem);
+    min-height: min(48vh, 28rem);
   }
 }
 

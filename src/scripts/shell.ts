@@ -19,7 +19,10 @@ function readNav(): NavEntry[] {
 }
 
 function bearingPrefixFromDom(): string {
-  const text = document.querySelector('[data-hud-bearing] .hud__mono')?.textContent ?? '';
+  const text =
+    document.querySelector('[data-hud-bearing] .hud__mono')?.textContent ??
+    document.querySelector('.hud__bearing .hud__mono')?.textContent ??
+    '';
   const match = text.match(/^([A-ZÁÉÍÓÚÑ]+)\s/);
   return match?.[1] ?? 'RUMBO';
 }
@@ -70,8 +73,8 @@ function initToggles() {
 }
 
 function initClock() {
-  const node = document.querySelector('[data-hud-clock]');
-  if (!node) return;
+  const nodes = document.querySelectorAll('[data-hud-clock]');
+  if (!nodes.length) return;
   const fmt = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'America/Tegucigalpa',
     hour: '2-digit',
@@ -82,8 +85,11 @@ function initClock() {
 
   const tick = () => {
     if (document.hidden) return;
-    const span = node.querySelector('.hud__mono') ?? node;
-    span.textContent = `HN ${fmt.format(new Date())} UTC-6`;
+    const label = `HN ${fmt.format(new Date())} UTC-6`;
+    nodes.forEach((node) => {
+      const span = node.querySelector('.hud__mono') ?? node;
+      span.textContent = label;
+    });
   };
 
   tick();
@@ -95,10 +101,12 @@ function setActiveSection(sectionId: string, nav: NavEntry[]) {
   const entry = nav.find((n) => n.sectionId === sectionId) ?? nav[0];
   if (!entry) return;
   const prefix = bearingPrefixFromDom();
-  const bearingEl = document.querySelector('[data-hud-bearing] .hud__mono');
-  const sectionEl = document.querySelector('[data-hud-section]');
-  if (bearingEl) bearingEl.textContent = `${prefix} ${entry.bearing}`;
-  if (sectionEl) sectionEl.textContent = entry.label;
+  document.querySelectorAll('[data-hud-bearing] .hud__mono').forEach((bearingEl) => {
+    bearingEl.textContent = `${prefix} ${entry.bearing}`;
+  });
+  document.querySelectorAll('[data-hud-section]').forEach((sectionEl) => {
+    sectionEl.textContent = entry.label;
+  });
 
   document.querySelectorAll('[data-rumbo-link], [data-rumbo-sheet-link]').forEach((link) => {
     const el = link as HTMLAnchorElement;
