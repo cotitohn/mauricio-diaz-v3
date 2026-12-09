@@ -1,0 +1,94 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scene__poster,
+.scene__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@media (min-width: 900px) {
+  .scene__img {
+    object-position: 62% 46%;
+  }
+}
+
+.scene__beam {
+  --beam-origin-x: 50%;
+  --beam-origin-y: 22%;
+  --beam-angle: -12deg;
+  position: absolute;
+  left: var(--beam-origin-x);
+  top: var(--beam-origin-y);
+  width: 140vmax;
+  height: 140vmax;
+  margin-left: -70vmax;
+  margin-top: -70vmax;
+  transform: rotate(var(--beam-angle));
+  transform-origin: center center;
+  opacity: 0.42;
+  background: conic-gradient(
+    from -8deg at 50% 50%,
+    transparent 0deg,
+    oklch(0.97 0.035 88 / 0.45) 6deg,
+    oklch(0.97 0.035 88 / 0.12) 14deg,
+    transparent 22deg,
+    transparent 360deg
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 35% at 50% 50%,
+    black 0%,
+    black 35%,
+    transparent 72%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 35% at 50% 50%,
+    black 0%,
+    black 35%,
+    transparent 72%
+  );
+  mix-blend-mode: soft-light;
+}
+
+@media (min-width: 900px) {
+  .scene__beam {
+    --beam-origin-x: 62%;
+    --beam-origin-y: 46%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+  .scene__beam {
+      --beam-angle: -12deg;
+      animation: fanal-beam-sweep linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+@keyframes fanal-beam-sweep {
+  0% {
+    transform: rotate(-28deg);
+  }
+  100% {
+    transform: rotate(52deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__beam {
+    animation: none;
+    transform: rotate(var(--beam-angle));
+  }
+}

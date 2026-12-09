@@ -1,0 +1,42 @@
+---
+const base = import.meta.env.BASE_URL;
+const posterDesktop = {
+  w: 1440,
+  h: 900,
+  avif: `${base}scene/level0-1440.avif`,
+  webp: `${base}scene/level0-1440.webp`,
+};
+const posterMobile = {
+  w: 800,
+  h: 1734,
+  avif: `${base}scene/level0-800.avif`,
+  webp: `${base}scene/level0-800.webp`,
+};
+---
+
+<div class="scene" aria-hidden="true">
+  <picture class="scene__poster">
+    <source
+      media="(min-width: 900px)"
+      type="image/avif"
+      srcset={posterDesktop.avif}
+    />
+    <source
+      media="(min-width: 900px)"
+      type="image/webp"
+      srcset={posterDesktop.webp}
+    />
+    <source type="image/avif" srcset={posterMobile.avif} />
+    <source type="image/webp" srcset={posterMobile.webp} />
+    <img
+      class="scene__img"
+      src={posterDesktop.webp}
+      width={posterDesktop.w}
+      height={posterDesktop.h}
+      alt=""
+      decoding="async"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="scene__beam" />
+</div>

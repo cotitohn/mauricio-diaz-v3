@@ -34,7 +34,8 @@ Las cantidades de motas y de pasos son las del brief, sección 5.1 y 5.4. Son ob
 ### Nivel 0, en detalle
 
 - Imágenes AVIF y WebP, a 1440 y a 800 px de ancho. La de móvil, 70 KB o menos.
-- Se generan en CI desde la propia escena (Playwright, con WebGPU o WebGL 2 del CI). Si el CI no tiene GPU, se versiona una captura aprobada a mano y se dice en este documento cuál es y por qué.
+- **PR 4 (2026-12-09):** Mientras no existe la escena WebGPU, `scripts/generate-assets.mjs` rasteriza un SVG procedural determinista (`scripts/lib/fanal-svg.mjs`) con sharp a `public/scene/level0-1440.{avif,webp}` (1440×900) y `level0-800.{avif,webp}` (800×1734). Los pesos se registran en `public/scene/manifest.json` en cada build. Esto se **reemplazará por una captura de la escena real** en el PR 12 (o antes, si la escena está lista).
+- A partir del PR 12, la generación objetivo sigue siendo CI desde la propia escena (Playwright, con WebGPU o WebGL 2 del CI). Si el CI no tiene GPU, se versiona una captura aprobada a mano y se dice en esta sección cuál es y por qué.
 - El haz de CSS es un `conic-gradient` con máscara. Gira con `transform: rotate`. Donde haya soporte, `animation-timeline: scroll()`. Sin soporte, la pose es la de la sección, fija.
 - Este fotograma es también el que ven los rastreadores y la vista previa de Open Graph. La imagen OG es 1200×630, por idioma, y muestra el fanal, no el papel de la v1 ni la superficie de la v2.
 
