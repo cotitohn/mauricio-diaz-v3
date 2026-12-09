@@ -48,6 +48,10 @@ async function capture(browser, reducedMotion) {
       });
       await page.goto(`${baseUrl}${locale}/`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(600);
+      const viewportFile = join(outDir, `${locale}-${vp.name}${suffix}-viewport.png`);
+      await page.screenshot({ path: viewportFile, fullPage: false });
+      console.log(`captured ${viewportFile}`);
+
       const file = join(outDir, `${locale}-${vp.name}${suffix}.png`);
       await page.screenshot({ path: file, fullPage: true });
       await page.close();

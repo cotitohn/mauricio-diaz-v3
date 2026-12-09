@@ -67,6 +67,14 @@ a:focus-visible {
 .site-main {
   flex: 1;
   position: relative;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.site-main__content {
+  position: relative;
+  z-index: 1;
   padding: 0 var(--margen) var(--paso-7);
   width: 100%;
   max-width: calc(var(--medida) + var(--margen) * 2 + 18rem);
@@ -284,22 +292,16 @@ a:focus-visible {
 
 .landing__behind {
   position: relative;
-  z-index: 1;
   padding-top: var(--paso-4);
   margin-bottom: var(--paso-3);
 }
 
 .landing__reading {
-  position: relative;
-  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: var(--paso-6);
-  padding: var(--paso-3) var(--paso-4) 0;
-  margin-left: calc(-1 * var(--paso-4));
-  margin-right: calc(-1 * var(--paso-4));
+  padding: var(--paso-3) 0 0;
   background: var(--abismo);
-  box-shadow: 0 -16px 40px oklch(0.08 0.02 250 / 0.45);
 }
 
 .landing__behind .hero {
@@ -313,11 +315,8 @@ a:focus-visible {
   }
 
   .landing__reading {
-    margin-left: 0;
-    margin-right: 0;
     padding: var(--paso-2) 0 0;
     max-width: var(--medida);
-    box-shadow: none;
   }
 }
 
@@ -595,11 +594,6 @@ a:focus-visible {
   .hero__name {
     font-size: clamp(2.75rem, 14vw, 4.5rem);
     line-height: 0.92;
-    text-shadow: 0 1px 24px oklch(0.08 0.02 250 / 0.85);
-  }
-
-  .declaration__text {
-    text-shadow: 0 1px 20px oklch(0.08 0.02 250 / 0.75);
   }
 
   .section-nav a {
@@ -628,7 +622,7 @@ a:focus-visible {
 }
 
 @media (min-width: 900px) {
-  .site-main {
+  .site-main__content {
     margin-right: auto;
   }
 }

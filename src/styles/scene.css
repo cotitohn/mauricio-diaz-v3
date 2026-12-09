@@ -1,13 +1,9 @@
 .scene {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
-}
-
-.page-shell > .scene {
-  z-index: 2;
 }
 
 .scene__poster,
@@ -22,7 +18,8 @@
 
 @media (max-width: 899px) {
   .scene__img {
-    object-position: 50% 12%;
+    object-fit: cover;
+    object-position: 50% 0%;
   }
 }
 
@@ -78,7 +75,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
-  .scene__beam {
+    .scene__beam {
       --beam-angle: -12deg;
       animation: fanal-beam-sweep linear both;
       animation-timeline: scroll(root);

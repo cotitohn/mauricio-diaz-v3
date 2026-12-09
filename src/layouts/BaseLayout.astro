@@ -103,9 +103,11 @@ const fontLinks = [
         </ul>
       </div>
     </nav>
-    <Scene />
     <main class="site-main" id="contenido">
-      <slot />
+      <Scene />
+      <div class="site-main__content">
+        <slot />
+      </div>
     </main>
     <footer class="site-footer">
       <nav aria-label={copy.footer.portfolio}>
