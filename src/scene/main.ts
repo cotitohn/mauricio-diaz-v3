@@ -348,9 +348,11 @@ function shade(scrollProgress, pointer, beamAngle, mobile) {
   const glass = vec3(0.012, 0.028, 0.05);
   const aspect = screenSize.x.div(screenSize.y.max(1));
   const sp = scrollProgress;
-  const cx = mix(mix(float(0.62), float(0.8), sp), float(0.5), mobile);
-  const cy = mix(mix(float(0.46), float(0.32), sp), mix(float(0.17), float(0.1), sp), mobile);
-  const rad = mix(mix(float(0.22), float(0.11), sp), mix(float(0.2), float(0.11), sp), mobile);
+  // Escritorio: columna derecha, a la derecha del h1 (termina ~46% del ancho).
+  // Móvil (≤899, y por tanto ≤640): banda vacía entre el HUD y el h1, hacia la derecha.
+  const cx = mix(mix(float(0.78), float(0.84), sp), float(0.72), mobile);
+  const cy = mix(mix(float(0.42), float(0.36), sp), float(0.125), mobile);
+  const rad = mix(mix(float(0.15), float(0.09), sp), float(0.055), mobile);
   const uv = screenUV;
   const p = vec2(uv.x.sub(cx).mul(aspect), uv.y.sub(cy));
   const d = length(p);
@@ -364,7 +366,7 @@ function shade(scrollProgress, pointer, beamAngle, mobile) {
   const inside = smoothstep(rad, rad.mul(0.9), d);
   const fringe = abs(fract(d.div(rad.max(0.001)).mul(9)).sub(0.5));
   const ring = smoothstep(float(0.4), float(0.08), fringe).mul(step(d, rad.mul(1.02)));
-  const reach = mix(rad.mul(2.5), rad.mul(1.2), mobile);
+  const reach = mix(rad.mul(1.6), rad.mul(0.5), mobile);
   const beam = smoothstep(float(0.46), float(0.02), delta).mul(smoothstep(reach, float(0), d));
   const core = smoothstep(rad.mul(0.16), float(0), d);
   const rgb = glass.mul(inside)

@@ -29,11 +29,11 @@ El chunk de escena, medido en el build de este PR (`gzip -9` del archivo emitido
 
 | Medida | Bytes | KB |
 | --- | ---: | ---: |
-| Chunk de escena, minificado | 817 489 | 798,3 |
-| Chunk de escena, gzip | 219 950 | 214,8 |
+| Chunk de escena, minificado | 817 470 | 798,3 |
+| Chunk de escena, gzip | 219 940 | 214,8 |
 | Tope | 358 400 | 350 |
 
-214,8 KB gzip está por debajo de 350 KB. Por eso no se sustituye Three.js. El chunk es uno solo (`manualChunks` → `scene`) y no entra en el HTML inicial: el shell lo pide con `import()` dinámico. En el mismo build, el JS inicial (intro + shell, gzip) pasó de 3 681 B a 6 029 B, **+2 348 B**, por debajo de los 3 KB de margen de este PR. Sin JS el HTML no contiene `<canvas>`.
+214,8 KB gzip está por debajo de 350 KB. Por eso no se sustituye Three.js. El chunk es uno solo (`manualChunks` → `scene`) y no entra en el HTML inicial: el shell lo pide con `import()` dinámico. En el mismo build, el JS inicial (intro + shell, gzip) pasó de 3 681 B a 6 028 B, **+2 347 B**, por debajo de los 3 KB de margen de este PR. Sin JS el HTML no contiene `<canvas>`.
 
 Cero texturas de archivo. El ruido del placeholder no existe todavía: el grano, si llega, vive dentro de la luz en el PR 8. Cero modelos 3D. No hay Gaussian splatting.
 
@@ -64,7 +64,8 @@ Las cantidades de motas y de pasos son las del brief, sección 5.1 y 5.4. Son ob
 
 ### Ciclo de vida, en todos los niveles con canvas
 
-- Un solo `<canvas>` fijo, `aria-hidden="true"`, `pointer-events: none`, después del contenido en el DOM. Sin JS, el canvas no existe y la página no depende de él.
+- Un solo `<canvas>` fijo, `aria-hidden="true"`, `pointer-events: none`, después del contenido en el DOM, con `z-index: 0` (la misma capa que `.scene`, por debajo del texto en `z-index: 1`). Sin JS, el canvas no existe y la página no depende de él.
+- El disco del placeholder no cruza el h1. En escritorio queda en la columna derecha (centro ≈ 78% del ancho). En viewports de 640 px o menos —el uniforme `mobile` ya cubre todo lo que es más estrecho que 900 px— el disco se coloca en la banda vacía entre el HUD y el h1, hacia la derecha y con radio corto, fuera del nombre y de la declaración. No se baja la opacidad del canvas: el fondo del h1 sigue siendo el abismo y el contraste del nombre no cambia.
 - `visibilitychange`: pestaña oculta, pausa total, 0 FPS.
 - Tras 60 s sin interacción, el render baja a 30 FPS. La deriva lenta del haz basta.
 - `ResizeObserver`, con DPR máximo de 2 en escritorio y de 1,25 en móvil. La escala de resolución interna baja de 1,0 a 0,6 según el tiempo de cuadro.
@@ -134,19 +135,19 @@ Cada PR que toque la escena o el rendimiento trae la tabla de abajo rellenada pa
 
 | Fecha | Entorno | Nivel forzado | Nivel resultante | LCP | INP | CLS | FPS o p95 | Peso del chunk | Notas |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-09 | Build de este PR, `gzip -9` | — | — | — | — | — | — | 219 950 B gzip | Chunk `scene.CdFE5Dhh.js`, 817 489 B minificado. JS inicial (intro+shell) 6 029 B gzip, +2 348 B sobre 3 681 B |
+| 2026-12-09 | Build de este PR, `gzip -9` | — | — | — | — | — | — | 219 940 B gzip | Chunk `scene.DcXjnanB.js`, 817 470 B minificado. JS inicial (intro+shell) 6 028 B gzip, +2 347 B sobre 3 681 B |
 | 2026-12-09 | Playwright Chromium 131 headless, SwiftShader, 1440×900 | 0 | 0 | sin entrada LCP | — | — | — | el chunk no se pide | HUD ESTÁTICA. Sin canvas |
-| 2026-12-09 | El mismo, 1440×900 | 1 | 0 | sin entrada LCP | — | — | p95 22,7 ms | se pidió y se soltó | La calibración bajó a ESTÁTICA. En otra pasada el mismo viewport se quedó en 1 con p95 20,9 ms |
-| 2026-12-09 | El mismo, 1440×900 | 2 | 1 | sin entrada LCP | — | — | p95 20,5 ms | 219 950 B gzip | `navigator.gpu` existe y `requestAdapter()` devuelve null. HUD WEBGL2. El canvas sí pinta el placeholder |
+| 2026-12-09 | El mismo, 1440×900 | 1 | 1 | sin entrada LCP | — | — | p95 21,6 ms | se pidió | HUD WEBGL2. El disco queda en la columna derecha, fuera del h1 |
+| 2026-12-09 | El mismo, 1440×900 | 2 | 1 | sin entrada LCP | — | — | p95 21,9 ms | 219 940 B gzip | Sin adaptador WebGPU. HUD WEBGL2. Misma pose que `?gpu=1` |
 | 2026-12-09 | El mismo, 390×844 | 0 | 0 | sin entrada LCP | — | — | — | el chunk no se pide | HUD ESTÁTICA. Sin canvas |
-| 2026-12-09 | El mismo, 390×844 | 1 | 1 | sin entrada LCP | — | — | p95 22,0 ms | se pidió | HUD WEBGL2. El umbral de bajada es p95 > 22 ms |
-| 2026-12-09 | El mismo, 390×844 | 2 | 1 | sin entrada LCP | — | — | p95 20,5 ms | se pidió | Sin adaptador WebGPU. HUD WEBGL2 |
+| 2026-12-09 | El mismo, 390×844 | 1 | 1 | sin entrada LCP | — | — | p95 20,2 ms | se pidió | HUD WEBGL2. El disco queda encima del h1, en la banda vacía |
+| 2026-12-09 | El mismo, 390×844 | 2 | 1 | sin entrada LCP | — | — | p95 21,3 ms | se pidió | Sin adaptador WebGPU. HUD WEBGL2. Misma pose |
 | 2026-12-09 | El mismo, JS desactivado, ambos viewports | — | 0 | — | — | — | — | — | Igual que el póster: h1, WhatsApp +504 3395-7261, HUD ESTÁTICA, sin canvas |
 | — | — | — | — | — | — | — | — | — | Sin escena. PR 1, solo documentos |
 
 Los niveles 2 y 3 no se ejecutaron. En este Chromium headless `navigator.gpu.requestAdapter()` resuelve `null` aunque el proceso arranque con `--enable-unsafe-webgpu` y `--enable-features=Vulkan`. `?gpu=2` y `?gpu=3` caen a WebGL 2 si el contexto existe, y la calibración puede bajarlos a 0. No hay una fila de WebGPU real.
 
-Capturas de viewport en `docs/capturas/pr7/`: `es-1440x900` y `es-390x844` con `?gpu=0`, `?gpu=1` y `?gpu=2`, más las dos sin JS. El archivo `niveles.json` guarda el nivel que quedó, no el que se pidió. La captura de `?gpu=1` a 1440×900 muestra el póster porque el p95 de esa pasada fue 22,7 ms. El placeholder en canvas está en `es-1440x900-gpu2-viewport.png` (nivel resultante 1) y en las dos de móvil con `?gpu=1` y `?gpu=2`. El script de captura fuerza `preserveDrawingBuffer` solo en el navegador de prueba, para que el pantallazo no llegue al buffer ya vaciado; la página publicada no lo pide.
+Capturas de viewport en `docs/capturas/pr7/`: `es-1440x900` y `es-390x844` con `?gpu=0`, `?gpu=1` y `?gpu=2`, más las dos sin JS. El archivo `niveles.json` guarda el nivel que quedó, no el que se pidió. En 1440×900, `?gpu=1` y `?gpu=2` quedaron en WEBGL2 (p95 21,6 ms y 21,9 ms) y el disco está en la columna derecha. En 390×844 los dos quedan en WEBGL2 y el disco está en la banda sobre el nombre. El script de captura fuerza `preserveDrawingBuffer` solo en el navegador de prueba, para que el pantallazo no llegue al buffer ya vaciado; la página publicada no lo pide. Una pasada previa en 1440×900 cruzó 22 ms y bajó a ESTÁTICA; las capturas guardadas son las que se quedaron en el nivel 1.
 
 ## Semilla del horizonte
 
