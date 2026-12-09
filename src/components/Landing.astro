@@ -16,38 +16,44 @@ const monogramLabel =
 ---
 
 <article class="landing">
-  <header class="hero" id={copy.hero.id}>
-    <h1 class="hero__name">Mauricio Diaz</h1>
-    <p class="hero__title">{copy.jobTitle}</p>
-    <p class="hero__tagline">{copy.hero.tagline}</p>
-    <p class="hero__studio">
-      {
-        copy.locale === 'es'
-          ? 'Mauricio Diaz es ingeniero de producto y fundador de CotitoHN Autonomous Digital Studio, en Honduras.'
-          : 'Mauricio Diaz is a product engineer and founder of CotitoHN Autonomous Digital Studio, in Honduras.'
-      }
-    </p>
-    <a class="cta-primary" href={whatsapp}>
-      {copy.hero.cta}
-      <span class="cta-primary__phone">{PHONE_DISPLAY}</span>
-    </a>
-    <p class="hero__seeking">{copy.hero.seeking}</p>
-    <img
-      class="monogram"
-      src={`${import.meta.env.BASE_URL}monogram.svg`}
-      width="96"
-      height="96"
-      alt={monogramLabel}
-    />
-  </header>
+  <div class="landing__behind">
+    <header class="hero" id={copy.hero.id}>
+      <h1 class="hero__name">Mauricio Diaz</h1>
+    </header>
 
-  <section
-    class="declaration"
-    id={copy.declaration.id}
-    aria-labelledby="declaracion-title"
-  >
-    <h2 class="declaration__text" id="declaracion-title">{copy.declaration.text}</h2>
-  </section>
+    <section
+      class="declaration"
+      id={copy.declaration.id}
+      aria-labelledby="declaracion-title"
+    >
+      <h2 class="declaration__text" id="declaracion-title">{copy.declaration.text}</h2>
+    </section>
+  </div>
+
+  <div class="landing__reading">
+    <div class="hero__detail">
+      <p class="hero__title">{copy.jobTitle}</p>
+      <p class="hero__tagline">{copy.hero.tagline}</p>
+      <p class="hero__studio">
+        {
+          copy.locale === 'es'
+            ? 'Mauricio Diaz es ingeniero de producto y fundador de CotitoHN Autonomous Digital Studio, en Honduras.'
+            : 'Mauricio Diaz is a product engineer and founder of CotitoHN Autonomous Digital Studio, in Honduras.'
+        }
+      </p>
+      <a class="cta-primary" href={whatsapp}>
+        {copy.hero.cta}
+        <span class="cta-primary__phone">{PHONE_DISPLAY}</span>
+      </a>
+      <p class="hero__seeking">{copy.hero.seeking}</p>
+      <img
+        class="monogram"
+        src={`${import.meta.env.BASE_URL}monogram.svg`}
+        width="96"
+        height="96"
+        alt={monogramLabel}
+      />
+    </div>
 
   <section
     class="solves"
@@ -154,4 +160,5 @@ const monogramLabel =
       {copy.contact.messageLabel}: «{copy.hero.waMessage}»
     </p>
   </section>
+  </div>
 </article>

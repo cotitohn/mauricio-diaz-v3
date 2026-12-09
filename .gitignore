@@ -5,3 +5,9 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Raster assets produced by scripts/generate-assets.mjs (rebuilt in CI and npm run build)
+/public/scene/
+/public/og-*.png
+/public/favicon.png
+/public/apple-touch-icon.png

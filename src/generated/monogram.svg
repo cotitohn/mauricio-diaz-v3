@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
-  <title id="title">Monograma MD de Mauricio Diaz</title>
-  <desc id="desc">Monograma v3 sobre fondo abismo</desc>
-  <rect width="96" height="96" fill="oklch(0.15 0.025 250)"/>
-  <circle cx="48" cy="48" r="44" fill="none" stroke="oklch(0.68 0.025 240)" stroke-width="0.75" opacity="0.6"/>
-  <text x="48" y="58" text-anchor="middle" font-family="Anybody, sans-serif" font-size="28" font-weight="700" fill="oklch(0.97 0.035 88)">MD</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img">
+  <rect width="96" height="96" fill="#080d12"/>
+  <circle cx="48" cy="48" r="40" fill="none" stroke="#9aabb8" stroke-width="2.5" opacity="0.85"/>
+  <circle cx="48" cy="48" r="34" fill="#f5f0e4" opacity="0.12"/>
+  <text x="48" y="58" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="800" fill="#f5f0e4">MD</text>
 </svg>

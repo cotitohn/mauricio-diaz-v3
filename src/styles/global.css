@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './fonts.css';
+@import './scene.css';
 
 *,
 *::before,
@@ -19,6 +20,21 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
+  position: relative;
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-shell > .site-header,
+.page-shell > .section-nav,
+.page-shell > .site-footer {
+  position: relative;
+  z-index: 4;
 }
 
 a {
@@ -37,7 +53,7 @@ a:focus-visible {
 }
 
 .site-header {
-  padding: var(--paso-4) var(--margen);
+  padding: var(--paso-3) var(--margen);
 }
 
 .site-header > a {
@@ -49,8 +65,19 @@ a:focus-visible {
 }
 
 .site-main {
-  padding: var(--paso-6) var(--margen);
-  max-width: calc(var(--medida) + var(--margen) * 2);
+  flex: 1;
+  position: relative;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.site-main__content {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--margen) var(--paso-7);
+  width: 100%;
+  max-width: calc(var(--medida) + var(--margen) * 2 + 18rem);
 }
 
 .site-footer {
@@ -136,7 +163,7 @@ a:focus-visible {
   position: absolute;
   left: var(--margen);
   top: 0;
-  z-index: 1;
+  z-index: 10;
   padding: var(--paso-2) var(--paso-3);
   background: var(--superficie);
   color: var(--hueso);
@@ -155,8 +182,8 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--paso-3) var(--paso-5);
-  border-bottom: 1px solid oklch(0.22 0.025 250);
+  gap: var(--paso-2) var(--paso-4);
+  background: var(--abismo);
 }
 
 .site-header__name a {
@@ -201,17 +228,48 @@ a:focus-visible {
 }
 
 .section-nav {
-  padding: var(--paso-3) var(--margen);
-  border-bottom: 1px solid oklch(0.22 0.025 250);
+  padding: var(--paso-2) 0 var(--paso-2);
+  background: var(--abismo);
+}
+
+.section-nav__scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 var(--margen);
+}
+
+.section-nav__scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .section-nav ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--paso-2) var(--paso-4);
+  flex-wrap: nowrap;
+  gap: var(--paso-3);
   list-style: none;
   margin: 0;
   padding: 0;
+  width: max-content;
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .section-nav {
+    padding: var(--paso-2) var(--margen) var(--paso-3);
+  }
+
+  .section-nav__scroll {
+    overflow: visible;
+    padding: 0;
+  }
+
+  .section-nav ul {
+    flex-wrap: wrap;
+    width: auto;
+    column-gap: var(--paso-5);
+    row-gap: var(--paso-2);
+  }
 }
 
 .section-nav a {
@@ -229,7 +287,55 @@ a:focus-visible {
   max-width: var(--medida);
   display: flex;
   flex-direction: column;
+  gap: 0;
+}
+
+.landing__behind {
+  position: relative;
+  padding-top: var(--paso-4);
+  margin-bottom: var(--paso-3);
+}
+
+.landing__reading {
+  display: flex;
+  flex-direction: column;
   gap: var(--paso-6);
+  padding: var(--paso-3) 0 0;
+  background: var(--abismo);
+}
+
+.landing__behind .hero {
+  max-width: min(58ch, 52vw);
+}
+
+@media (min-width: 900px) {
+  .landing__behind {
+    padding-top: var(--paso-5);
+    margin-bottom: var(--paso-2);
+  }
+
+  .landing__reading {
+    padding: var(--paso-2) 0 0;
+    max-width: var(--medida);
+  }
+}
+
+.hero__detail {
+  margin-bottom: var(--paso-6);
+  padding-bottom: var(--paso-4);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: var(--paso-2);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    min-height: min(58vh, 34rem);
+  }
 }
 
 .hero__name {
@@ -266,10 +372,14 @@ a:focus-visible {
   gap: 0.2rem;
   margin-top: var(--paso-3);
   padding: var(--paso-3) var(--paso-4);
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: var(--radio-placa);
   background: var(--luz);
   color: var(--abismo);
   font-weight: 600;
   text-decoration: none;
+  justify-content: center;
 }
 
 .cta-primary:hover,
@@ -287,7 +397,21 @@ a:focus-visible {
 }
 
 .monogram {
-  margin-top: var(--paso-5);
+  margin-top: var(--paso-4);
+  width: 72px;
+  height: 72px;
+  opacity: 0.88;
+}
+
+.declaration {
+  margin-top: var(--paso-4);
+  max-width: var(--medida);
+}
+
+@media (min-width: 900px) {
+  .declaration {
+    margin-top: var(--paso-5);
+  }
 }
 
 .declaration__text {
@@ -314,6 +438,11 @@ a:focus-visible {
 .solve-block {
   margin-bottom: var(--paso-5);
   max-width: 100%;
+  padding-bottom: var(--paso-4);
+}
+
+.solve-block:not(:last-child) {
+  border-bottom: 1px solid oklch(0.2 0.025 250);
 }
 
 .solve-block--wide {
@@ -396,11 +525,25 @@ a:focus-visible {
   color: var(--secundario);
 }
 
+.site-footer {
+  background: var(--abismo);
+}
+
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--paso-3);
   margin-bottom: var(--paso-4);
+}
+
+.site-footer nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-footer a[href*='github.com/cotitohn/mauricio-diaz-v3/commit/'] {
+  font-variant-numeric: tabular-nums;
 }
 
 .site-footer p {
@@ -421,4 +564,73 @@ a:focus-visible {
 .lang-picker__contact {
   color: var(--secundario);
   font-size: var(--tipo-pequeno);
+}
+
+.updated,
+.site-footer p {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 899px) {
+  .landing__behind {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: min(36vh, 20rem);
+    padding-top: 0;
+    margin-bottom: var(--paso-2);
+  }
+
+  .landing__behind .hero {
+    max-width: 100%;
+  }
+
+  .hero {
+    justify-content: flex-end;
+    min-height: 0;
+    padding-bottom: var(--paso-2);
+  }
+
+  .hero__name {
+    font-size: clamp(2.75rem, 14vw, 4.5rem);
+    line-height: 0.92;
+  }
+
+  .section-nav a {
+    font-size: 0.75rem;
+    padding: var(--paso-2) 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .facts-row {
+    grid-template-columns: 1fr;
+    gap: var(--paso-1);
+  }
+
+  .site-header__optic {
+    width: 100%;
+    margin: var(--paso-2) 0 0;
+  }
+
+  .solve-block--mid,
+  .solve-block--narrow {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  .site-main__content {
+    margin-right: auto;
+  }
+}
+
+.gate-page {
+  position: relative;
+  z-index: 3;
+  min-height: 60vh;
+  background: var(--abismo);
+  padding-top: var(--paso-6);
 }
