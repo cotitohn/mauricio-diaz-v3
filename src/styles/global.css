@@ -307,6 +307,10 @@ a:focus-visible {
   background: var(--abismo);
 }
 
+.landing [id] {
+  scroll-margin-top: calc(var(--hud-band-top) + var(--paso-3));
+}
+
 .landing__behind .hero {
   max-width: min(58ch, 52vw);
 }
@@ -325,6 +329,21 @@ a:focus-visible {
   .landing__reading {
     padding: var(--paso-2) 0 0;
     max-width: var(--medida);
+    background: linear-gradient(
+      90deg,
+      oklch(0.15 0.025 250 / 0.94) 0%,
+      oklch(0.15 0.025 250 / 0.78) 62%,
+      oklch(0.15 0.025 250 / 0.35) 84%,
+      oklch(0.15 0.025 250 / 0) 100%
+    );
+  }
+
+  .site-footer {
+    background: transparent;
+  }
+
+  .contact {
+    padding-bottom: var(--paso-5);
   }
 
   .landing__behind .hero {
@@ -545,6 +564,29 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+@media (min-width: 700px) {
+  .bitacora__item {
+    grid-template-columns: minmax(9.5rem, 11.5rem) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+  }
+
+  .bitacora__date {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .bitacora__repo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .bitacora__link {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
 .bitacora__date,
 .bitacora__repo {
   font-size: var(--tipo-pequeno);
@@ -632,6 +674,18 @@ a:focus-visible {
 .updated,
 .site-footer p {
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 899px), (hover: none) {
+  .site-footer nav a,
+  .hud-mobile-footer a,
+  .facts-row dd a,
+  .bitacora__link,
+  .landing a:not(.cta-primary) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
 }
 
 @media (max-width: 899px) {

@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:4334/mauricio-diaz-v3/es/?gpu=0",
+  "critical": [],
+  "serious": [],
+  "moderate": [
+    "region"
+  ],
+  "violationCount": 1,
+  "incomplete": [
+    "color-contrast"
+  ]
+}
