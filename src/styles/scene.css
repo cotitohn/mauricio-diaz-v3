@@ -14,6 +14,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  transition: opacity var(--d-700) var(--e-lampara);
 }
 
 @media (max-width: 899px) {
@@ -64,6 +65,7 @@
     transparent 72%
   );
   mix-blend-mode: soft-light;
+  transition: opacity var(--d-700) var(--e-lampara);
 }
 
 @media (min-width: 900px) {
@@ -94,8 +96,89 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene__beam {
+  .scene__beam,
+  .scene__live,
+  .scene__poster,
+  .scene__img {
     animation: none;
-    transform: rotate(var(--beam-angle));
+    transition: none;
   }
+}
+
+html.motion-off .scene__beam {
+  animation: none !important;
+}
+
+html.motion-off .scene__live,
+html.motion-off .scene__poster,
+html.motion-off .scene__img {
+  transition: none;
+}
+
+.scene__live {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--d-700) var(--e-lampara);
+}
+
+.scene__live.is-on {
+  opacity: 1;
+}
+
+.scene--live .scene__poster,
+.scene--live .scene__img,
+.scene--live .scene__beam {
+  opacity: 0;
+}
+
+.scene--cut .scene__poster,
+.scene--cut .scene__img,
+.scene--cut .scene__beam,
+.scene__live.is-cut {
+  transition: none;
+}
+
+.scene__live.is-cut {
+  opacity: 0;
+}
+
+.scene-debug {
+  position: fixed;
+  z-index: 6;
+  left: var(--margen);
+  bottom: var(--paso-4);
+  margin: 0;
+  color: var(--hud);
+  font-family: 'Martian Mono', monospace;
+  font-size: var(--tipo-hud);
+  letter-spacing: var(--tracking-hud);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    html:not(.motion-off) .landing__behind {
+      animation: fanal-behind-parallax linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes fanal-behind-parallax {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -10vh, 0);
+  }
+}
+
+html.motion-off .landing__behind {
+  animation: none;
 }

@@ -36,6 +36,11 @@ function isBot(): boolean {
   return BOT.test(navigator.userAgent);
 }
 
+function markIntroDone() {
+  document.documentElement.dataset.intro = 'done';
+  window.dispatchEvent(new Event('fanal-intro-done'));
+}
+
 function shouldSkipIntro(): boolean {
   if (forceIntro) return false;
   if (localStorage.getItem(INTRO_KEY) === '1') return true;
@@ -88,14 +93,17 @@ function groupLoaded(g: ManifestGroup): number {
   return 0;
 }
 
-function realProgress(manifest: Manifest): number {
+function realProgress(manifest: Manifest, includeScene: boolean): number {
   let loaded = 0;
+  let total = 0;
   for (const g of manifest.groups) {
-    if (g.optional) continue;
+    const count = g.id === 'scene' ? includeScene && g.bytes > 0 : !g.optional;
+    if (!count) continue;
+    total += g.bytes;
     loaded += groupLoaded(g);
   }
-  if (manifest.totalBytes <= 0) return 100;
-  return Math.min(100, (loaded / manifest.totalBytes) * 100);
+  if (total <= 0) return 100;
+  return Math.min(100, (loaded / total) * 100);
 }
 
 function padCounter(n: number): string {
@@ -104,6 +112,33 @@ function padCounter(n: number): string {
 
 function ringCount(progress: number): number {
   return Math.min(9, Math.max(0, Math.floor(progress / 11.12) + (progress > 0 ? 1 : 0)));
+}
+
+function connectionSlow(): boolean {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (!connection) return false;
+  if (connection.saveData) return true;
+  const kind = connection.effectiveType;
+  return kind === 'slow-2g' || kind === '2g' || kind === '3g';
+}
+
+/** El chunk de escena entra en el progreso solo en nivel 2–3 y conexión no lenta. */
+async function sceneChunkWanted(): Promise<boolean> {
+  const gpu = new URLSearchParams(location.search).get('gpu');
+  if (gpu === '0' || gpu === '1') return false;
+  if (shouldSkipIntro()) return false;
+  if (connectionSlow()) return false;
+  const navGpu = (navigator as Navigator & { gpu?: { requestAdapter?: () => Promise<{ isFallbackAdapter?: boolean } | null> } }).gpu;
+  if (!navGpu?.requestAdapter) return false;
+  try {
+    const adapter = await Promise.race([
+      navGpu.requestAdapter(),
+      new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 400)),
+    ]);
+    return Boolean(adapter && !adapter.isFallbackAdapter);
+  } catch {
+    return false;
+  }
 }
 
 async function loadManifest(cfg: IntroConfig): Promise<Manifest | null> {
@@ -130,11 +165,13 @@ function runIntro() {
   const shell = document.querySelector<HTMLElement>('[data-page-shell]');
   const cfg = readConfig();
   if (!overlay || !cfg) {
+    markIntroDone();
     enableHeroEnter();
     return;
   }
 
   if (shouldSkipIntro()) {
+    markIntroDone();
     enableHeroEnter();
     return;
   }
@@ -185,6 +222,7 @@ function runIntro() {
     shell?.removeAttribute('inert');
     document.documentElement.classList.remove('intro-active');
     markDone();
+    markIntroDone();
     enableHeroEnter();
     window.setTimeout(() => {
       overlay.setAttribute('hidden', '');
@@ -217,6 +255,7 @@ function runIntro() {
   const skip = () => {
     if (!skipArmed && !forceIntro) return;
     markDone();
+    markIntroDone();
     shell?.removeAttribute('inert');
     document.documentElement.classList.remove('intro-active');
     overlay.remove();
@@ -264,7 +303,14 @@ function runIntro() {
     if (!finishing) finish();
   }, safetyMs);
 
-  void loadManifest(cfg).then((manifest) => {
+  void Promise.all([loadManifest(cfg), sceneChunkWanted()]).then(([manifest, includeScene]) => {
+    if (includeScene && manifest) {
+      const scene = manifest.groups.find((group) => group.id === 'scene');
+      const url = scene?.urls[0];
+      if (url && scene && scene.bytes > 0) {
+        fetch(url, { credentials: 'same-origin' }).catch(() => undefined);
+      }
+    }
     const tick = (now: number) => {
       if (finishing) return;
       if (freezeAt !== null) {
@@ -275,7 +321,7 @@ function runIntro() {
         return;
       }
 
-      if (manifest) target = realProgress(manifest);
+      if (manifest) target = realProgress(manifest, includeScene);
       else target = Math.min(100, ((now - startedAt) / minVisible) * 100);
 
       const delta = Math.min(12, target - display);

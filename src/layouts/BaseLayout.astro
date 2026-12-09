@@ -148,7 +148,15 @@ const fontLinks = [
           <span aria-hidden="true">/</span>
           <a href={abs('/en/')} hreflang="en" lang="en">EN</a>
           <span class="hud-mobile-footer__sep" aria-hidden="true">·</span>
-          <span class="hud__mono">{copy.header.opticLabel}: {copy.header.opticStatic}</span>
+          <span class="hud__mono">
+            {copy.header.opticLabel}:{' '}
+            <span
+              data-hud-optic
+              data-optic-0={copy.header.opticStatic}
+              data-optic-1={copy.header.opticWebgl}
+              data-optic-2={copy.header.opticWebgpu}
+            >{copy.header.opticStatic}</span>
+          </span>
         </p>
         {
           facts.generatedAt && (

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T16:10:39.983Z",
+  "generatedAt": "2026-12-09T16:44:09.309Z",
   "base": "/mauricio-diaz-v3",
-  "totalBytes": 96109,
+  "totalBytes": 103296,
   "groups": [
     {
       "id": "font-hero",
@@ -12,16 +12,16 @@
     },
     {
       "id": "css-shell",
-      "bytes": 22498,
+      "bytes": 23735,
       "urls": [
-        "/mauricio-diaz-v3/_astro/JsonLd.CLUiDcc4.css"
+        "/mauricio-diaz-v3/_astro/JsonLd.51HNZzDt.css"
       ]
     },
     {
       "id": "js-shell",
-      "bytes": 5408,
+      "bytes": 10594,
       "urls": [
-        "/mauricio-diaz-v3/_astro/BaseLayout.astro_astro_type_script_index_0_lang.CTqPdmo_.js"
+        "/mauricio-diaz-v3/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DamW1sW0.js"
       ]
     },
     {
@@ -37,17 +37,19 @@
     },
     {
       "id": "js-intro",
-      "bytes": 4183,
+      "bytes": 4947,
       "urls": [
-        "/mauricio-diaz-v3/_astro/Intro.astro_astro_type_script_index_0_lang.LJymkrpG.js"
+        "/mauricio-diaz-v3/_astro/Intro.astro_astro_type_script_index_0_lang.PPTSdTMH.js"
       ]
     },
     {
       "id": "scene",
-      "bytes": 0,
+      "bytes": 817470,
+      "gzipBytes": 219940,
       "optional": true,
-      "urls": [],
-      "note": "scene chunk deferred to PR 7"
+      "urls": [
+        "/mauricio-diaz-v3/_astro/scene.DcXjnanB.js"
+      ]
     }
   ]
 }

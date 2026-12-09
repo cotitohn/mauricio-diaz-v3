@@ -46,4 +46,18 @@ export default defineConfig({
       },
     }),
   ],
+  vite: {
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            const norm = id.replaceAll('\\', '/');
+            if (norm.includes('/node_modules/three/') || norm.includes('/src/scene/')) {
+              return 'scene';
+            }
+          },
+        },
+      },
+    },
+  },
 });
