@@ -574,7 +574,11 @@ a:focus-visible {
 
 @media (max-width: 899px) {
   .landing__behind {
-    padding-top: min(34vh, 18rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: min(36vh, 20rem);
+    padding-top: 0;
     margin-bottom: var(--paso-2);
   }
 
@@ -585,7 +589,7 @@ a:focus-visible {
   .hero {
     justify-content: flex-end;
     min-height: 0;
-    padding-bottom: var(--paso-3);
+    padding-bottom: var(--paso-2);
   }
 
   .hero__name {
