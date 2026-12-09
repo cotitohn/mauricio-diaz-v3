@@ -34,7 +34,7 @@ Cero commits, PRs o issues en esos repositorios durante este encargo.
 | [#12](https://github.com/cotitohn/mauricio-diaz-v3/pull/12) | Micro-interacciones, cursor, sonido |
 | [#13](https://github.com/cotitohn/mauricio-diaz-v3/pull/13) | Bitácora real del build |
 | [#14](https://github.com/cotitohn/mauricio-diaz-v3/pull/14) | QA y correcciones (PR 12a) |
-| *12b* | **PR de cierre** (`v3/cierre`): `docs/awwwards.md`, criterios §17, README, excepción de modelos, corrección axe HUD |
+| [#15](https://github.com/cotitohn/mauricio-diaz-v3/pull/15) | **PR de cierre 12b** (`cursor/v3-cierre-c26e`): `docs/awwwards.md`, criterios §17, excepción modelos, corrección axe HUD |
 
 ## Cómo correr en local
 
