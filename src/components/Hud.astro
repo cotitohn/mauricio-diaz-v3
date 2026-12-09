@@ -2,17 +2,18 @@
 import facts from '../generated/facts.json';
 import type { CollectionEntry } from 'astro:content';
 import { abs } from '../lib/site';
-import { bearingPrefix, navWithBearings } from '../lib/bearings';
+import { bearingPrefix, navWithBearings, type NavItem } from '../lib/bearings';
 
 type SiteCopy = CollectionEntry<'site'>['data'];
 
 interface Props {
   copy: SiteCopy;
   home: string;
+  nav: NavItem[];
 }
 
-const { copy, home } = Astro.props;
-const nav = navWithBearings(copy.nav);
+const { copy, home, nav: navItems } = Astro.props;
+const nav = navWithBearings(navItems);
 const first = nav[0];
 const prefix = bearingPrefix(copy.locale);
 const buildLabel = `BUILD ${facts.buildTimeHn ?? ''} UTC-6`.trim();

@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { monogramSvg } from './lib/fanal-svg.mjs';
+import { updateBitacoraCache } from './fetch-bitacora.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const generatedDir = join(root, 'src', 'generated');
@@ -53,6 +54,8 @@ async function main() {
   await writeFile(join(publicDir, 'favicon.svg'), mark);
 
   console.log(`prebuild date=${generatedAt} commit=${facts.commitShort ?? 'none'}`);
+
+  await updateBitacoraCache();
 }
 
 await main();

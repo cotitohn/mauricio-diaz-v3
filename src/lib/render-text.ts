@@ -11,6 +11,7 @@ import {
   wa,
   fill,
 } from './site';
+import { formatBitacoraDate, hasBitacoraEntries, type BitacoraFile } from './bitacora';
 
 type SiteCopy = CollectionEntry<'site'>['data'];
 type GateCopy = CollectionEntry<'gate'>['data'];
@@ -28,7 +29,11 @@ function linkTerms(locale: 'es' | 'en'): Set<string> {
   return new Set(['LinkedIn', 'GitHub', 'Studio portfolio']);
 }
 
-export function renderPageMd(copy: SiteCopy, facts: BuildFacts): string {
+export function renderPageMd(
+  copy: SiteCopy,
+  facts: BuildFacts,
+  bitacora?: BitacoraFile | null,
+): string {
   const other = copy.locale === 'es' ? 'en' : 'es';
   const lines: string[] = [
     `# ${PERSON_NAME}`,
@@ -65,11 +70,20 @@ export function renderPageMd(copy: SiteCopy, facts: BuildFacts): string {
   }
 
   lines.push(`## ${copy.education.heading}`, '', copy.education.text, '');
+  lines.push(`## ${copy.confidentiality.heading}`, '', copy.confidentiality.text, '');
+
+  if (hasBitacoraEntries(bitacora)) {
+    lines.push(`## ${copy.bitacora.heading}`, '', copy.bitacora.disclaimer, '');
+    for (const entry of bitacora!.entries) {
+      const when = formatBitacoraDate(entry.committedAt, copy.locale);
+      lines.push(
+        `- ${when} · [${entry.repo}](${entry.url}): ${entry.message}`,
+      );
+    }
+    lines.push('');
+  }
+
   lines.push(
-    `## ${copy.confidentiality.heading}`,
-    '',
-    copy.confidentiality.text,
-    '',
     `## ${copy.faq.heading}`,
     '',
     fill(copy.faq.lede, { date: facts.generatedAt }),
@@ -228,12 +242,16 @@ export function renderLlms(copy: SiteCopy, facts: BuildFacts): string {
   return `${lines.join('\n')}\n`;
 }
 
-export function renderLlmsFull(copy: SiteCopy, facts: BuildFacts): string {
+export function renderLlmsFull(
+  copy: SiteCopy,
+  facts: BuildFacts,
+  bitacora?: BitacoraFile | null,
+): string {
   const intro =
     copy.locale === 'es'
       ? `Este archivo repite el contenido visible de ${abs('/es/')} en Markdown.`
       : `This file repeats the visible content of ${abs('/en/')} in Markdown.`;
-  return `${renderLlms(copy, facts)}\n${intro}\n\n${renderPageMd(copy, facts)}`;
+  return `${renderLlms(copy, facts)}\n${intro}\n\n${renderPageMd(copy, facts, bitacora)}`;
 }
 
 export { linkTerms };

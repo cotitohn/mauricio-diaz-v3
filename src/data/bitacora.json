@@ -1,0 +1,19 @@
+{
+  "fetchedAt": "2026-12-09",
+  "entries": [
+    {
+      "repo": "cotitohn/demos-locales",
+      "sha": "f1fedf851d6172fb421db44d158d53127fa30c63",
+      "url": "https://github.com/cotitohn/demos-locales/commit/f1fedf851d6172fb421db44d158d53127fa30c63",
+      "message": "Rediseña las demos de barbería y taller. (#3)",
+      "committedAt": "2026-12-01T19:10:42Z"
+    },
+    {
+      "repo": "cotitohn/cotitohn.github.io",
+      "sha": "1b765d356e4e6011923431495796ee5a8f79f57c",
+      "url": "https://github.com/cotitohn/cotitohn.github.io/commit/1b765d356e4e6011923431495796ee5a8f79f57c",
+      "message": "Portafolio: enlace a la landing de Mauricio y robots.txt raíz (#2)",
+      "committedAt": "2026-12-01T20:16:37Z"
+    }
+  ]
+}

@@ -69,6 +69,12 @@ const site = defineCollection({
       heading: z.string(),
       text: z.string(),
     }),
+    bitacora: z.object({
+      id: z.string(),
+      heading: z.string(),
+      navLabel: z.string(),
+      disclaimer: z.string(),
+    }),
     faq: z.object({
       id: z.string(),
       heading: z.string(),

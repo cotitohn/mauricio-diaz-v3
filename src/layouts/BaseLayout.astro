@@ -15,14 +15,20 @@ import {
   CANONICAL_PUBLIC_V1,
   abs,
 } from '../lib/site';
+import type { NavItem } from '../lib/bearings';
+import { effectiveNav } from '../lib/nav';
+import bitacoraFile from '../data/bitacora.json';
+import type { BitacoraFile } from '../lib/bitacora';
 
 type SiteCopy = CollectionEntry<'site'>['data'];
 
 interface Props {
   copy: SiteCopy;
+  nav?: NavItem[];
 }
 
-const { copy } = Astro.props;
+const { copy, nav: navOverride } = Astro.props;
+const nav = navOverride ?? effectiveNav(copy, bitacoraFile as BitacoraFile);
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = copy.locale === 'en' ? abs('/og-en.png') : abs('/og-es.png');
@@ -128,8 +134,8 @@ const fontLinks = [
     />
     <div class="page-shell" data-page-shell>
     <a class="skip-link" href="#contenido">{copy.skip}</a>
-    <Hud copy={copy} home={home} />
-    <RumboNav copy={copy} />
+    <Hud copy={copy} home={home} nav={nav} />
+    <RumboNav copy={copy} nav={nav} />
     <main class="site-main" id="contenido">
       <Scene />
       <div class="site-main__content">

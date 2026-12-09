@@ -1,14 +1,18 @@
 ---
 import facts from '../generated/facts.json';
+import bitacoraFile from '../data/bitacora.json';
 import type { CollectionEntry } from 'astro:content';
 import { PHONE_DISPLAY, fill, wa } from '../lib/site';
 import { linkTerms } from '../lib/render-text';
+import { formatBitacoraDate, hasBitacoraEntries, type BitacoraFile } from '../lib/bitacora';
 
 interface Props {
   copy: CollectionEntry<'site'>['data'];
 }
 
 const { copy } = Astro.props;
+const bitacora = bitacoraFile as BitacoraFile;
+const bitacoraEntries = hasBitacoraEntries(bitacora) ? bitacora.entries : [];
 const whatsapp = wa(copy.hero.waMessage);
 const links = linkTerms(copy.locale);
 const monogramLabel =
@@ -113,6 +117,35 @@ const monogramLabel =
     <h2 id="confidentiality-title">{copy.confidentiality.heading}</h2>
     <p>{copy.confidentiality.text}</p>
   </section>
+
+  {
+    bitacoraEntries.length > 0 && (
+      <section
+        class="bitacora"
+        id={copy.bitacora.id}
+        aria-labelledby="bitacora-title"
+      >
+        <h2 id="bitacora-title">{copy.bitacora.heading}</h2>
+        <p class="bitacora__disclaimer lede">{copy.bitacora.disclaimer}</p>
+        <ol class="bitacora__list">
+          {bitacoraEntries.map((entry) => (
+            <li class="bitacora__item">
+              <time
+                class="bitacora__date hud__mono"
+                datetime={entry.committedAt}
+              >
+                {formatBitacoraDate(entry.committedAt, copy.locale)}
+              </time>
+              <span class="bitacora__repo hud__mono">{entry.repo}</span>
+              <a class="bitacora__link" href={entry.url}>
+                {entry.message}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
 
   <section class="faq" id={copy.faq.id} aria-labelledby="faq-title">
     <h2 id="faq-title">{copy.faq.heading}</h2>
