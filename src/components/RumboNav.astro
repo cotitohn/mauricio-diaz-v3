@@ -1,15 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { navWithBearings } from '../lib/bearings';
+import { navWithBearings, type NavItem } from '../lib/bearings';
 
 type SiteCopy = CollectionEntry<'site'>['data'];
 
 interface Props {
   copy: SiteCopy;
+  nav: NavItem[];
 }
 
-const { copy } = Astro.props;
-const items = navWithBearings(copy.nav);
+const { copy, nav: navItems } = Astro.props;
+const items = navWithBearings(navItems);
 ---
 
 <nav

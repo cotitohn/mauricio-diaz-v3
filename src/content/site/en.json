@@ -138,6 +138,12 @@
     "heading": "Confidentiality",
     "text": "There is no case study section, no client names, no testimonials, and no metrics. Mauricio Diaz’s commissioned work lives in private repositories under confidentiality agreements."
   },
+  "bitacora": {
+    "id": "bitacora",
+    "heading": "Build log",
+    "navLabel": "Log",
+    "disclaimer": "Mauricio Diaz’s own public repositories on GitHub. They are not client work."
+  },
   "faq": {
     "id": "faq",
     "heading": "Frequently asked questions",

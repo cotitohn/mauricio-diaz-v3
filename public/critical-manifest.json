@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T17:51:29.239Z",
+  "generatedAt": "2026-12-09T17:58:14.379Z",
   "base": "/mauricio-diaz-v3",
-  "totalBytes": 105503,
+  "totalBytes": 106063,
   "groups": [
     {
       "id": "font-hero",
@@ -12,9 +12,9 @@
     },
     {
       "id": "css-shell",
-      "bytes": 25162,
+      "bytes": 25722,
       "urls": [
-        "/mauricio-diaz-v3/_astro/JsonLd.BdOUVNbu.css"
+        "/mauricio-diaz-v3/_astro/JsonLd.Bvo4L2Ph.css"
       ]
     },
     {

@@ -448,6 +448,7 @@ a:focus-visible {
 .stack h2,
 .education h2,
 .confidentiality h2,
+.bitacora h2,
 .faq h2,
 .facts h2,
 .contact h2 {
@@ -524,6 +525,48 @@ a:focus-visible {
 
 .facts-row dd {
   margin: 0;
+}
+
+.bitacora__disclaimer {
+  max-width: var(--medida);
+}
+
+.bitacora__list {
+  list-style: none;
+  margin: var(--paso-4) 0 0;
+  padding: 0;
+}
+
+.bitacora__item {
+  display: grid;
+  gap: 0.35rem var(--paso-3);
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 11rem) minmax(0, 1fr);
+  margin-bottom: var(--paso-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.bitacora__date,
+.bitacora__repo {
+  font-size: var(--tipo-pequeno);
+  letter-spacing: var(--tracking-hud);
+}
+
+.bitacora__repo {
+  color: var(--secundario);
+  text-transform: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bitacora__link {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 699px) {
+  .bitacora__item {
+    grid-template-columns: 1fr;
+  }
 }
 
 .faq-item {

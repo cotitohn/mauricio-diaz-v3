@@ -14,10 +14,16 @@ const facts = readJson('src/generated/facts.json');
 const es = readJson('src/content/site/es.json');
 const en = readJson('src/content/site/en.json');
 const gate = readJson('src/content/gate.json');
+let bitacora = null;
+try {
+  bitacora = readJson('src/data/bitacora.json');
+} catch {
+  bitacora = { fetchedAt: null, entries: [] };
+}
 
 writeFileSync(join(dist, 'index.md'), renderRootMd(gate, facts));
-writeFileSync(join(dist, 'es', 'index.md'), renderPageMd(es, facts));
-writeFileSync(join(dist, 'en', 'index.md'), renderPageMd(en, facts));
+writeFileSync(join(dist, 'es', 'index.md'), renderPageMd(es, facts, bitacora));
+writeFileSync(join(dist, 'en', 'index.md'), renderPageMd(en, facts, bitacora));
 
 console.log('postbuild: wrote index.md twins for /, /es/, /en/');
 

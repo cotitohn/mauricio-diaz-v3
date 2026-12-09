@@ -138,6 +138,12 @@
     "heading": "Confidencialidad",
     "text": "No hay sección de casos, ni clientes, ni testimonios, ni métricas. El trabajo de encargo de Mauricio Diaz vive en repositorios privados bajo acuerdos de confidencialidad."
   },
+  "bitacora": {
+    "id": "bitacora",
+    "heading": "Bitácora",
+    "navLabel": "Bitácora",
+    "disclaimer": "Repositorios públicos propios de Mauricio Diaz en GitHub. No son casos de clientes."
+  },
   "faq": {
     "id": "faq",
     "heading": "Preguntas frecuentes",
