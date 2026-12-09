@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T17:18:28.567Z",
+  "generatedAt": "2026-12-09T17:39:35.415Z",
   "base": "/mauricio-diaz-v3",
-  "totalBytes": 103296,
+  "totalBytes": 103479,
   "groups": [
     {
       "id": "font-hero",
@@ -12,16 +12,16 @@
     },
     {
       "id": "css-shell",
-      "bytes": 23735,
+      "bytes": 23918,
       "urls": [
-        "/mauricio-diaz-v3/_astro/JsonLd.51HNZzDt.css"
+        "/mauricio-diaz-v3/_astro/JsonLd.DTat8P8x.css"
       ]
     },
     {
       "id": "js-shell",
       "bytes": 10594,
       "urls": [
-        "/mauricio-diaz-v3/_astro/BaseLayout.astro_astro_type_script_index_0_lang.C9TTVucp.js"
+        "/mauricio-diaz-v3/_astro/BaseLayout.astro_astro_type_script_index_0_lang.8Q0NlZu1.js"
       ]
     },
     {
@@ -44,11 +44,11 @@
     },
     {
       "id": "scene",
-      "bytes": 824367,
-      "gzipBytes": 222583,
+      "bytes": 830766,
+      "gzipBytes": 224785,
       "optional": true,
       "urls": [
-        "/mauricio-diaz-v3/_astro/scene.otkEH9au.js"
+        "/mauricio-diaz-v3/_astro/scene.iZoFhqQW.js"
       ]
     }
   ]

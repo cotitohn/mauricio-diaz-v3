@@ -12,6 +12,7 @@
     "capture:pr6": "node scripts/capture-pr6.mjs",
     "capture:pr7": "node scripts/capture-pr7.mjs",
     "capture:pr8": "node scripts/capture-pr8.mjs",
+    "capture:pr9": "node scripts/capture-pr9.mjs",
     "preview": "astro preview",
     "check": "node scripts/prebuild.mjs && astro check"
   },

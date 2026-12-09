@@ -7,9 +7,17 @@
  */
 
 export const LENS = {
-  desktop: { x0: 0.91, x1: 0.94, y0: 0.36, y1: 0.3, r0: 0.112, r1: 0.07 },
-  mobile: { x0: 0.7, x1: 0.8, y0: 0.092, y1: 0.06, r0: 0.058, r1: 0.034 },
+  // Escritorio: el disco vive en el hueco a la derecha de «Diaz» y de la
+  // declaración. El centro queda bajo la «o» para que el haz, que en el
+  // hero apunta hacia arriba, se apague antes de las letras.
+  desktop: { x0: 0.73, x1: 0.88, y0: 0.64, y1: 0.34, r0: 0.22, r1: 0.072 },
+  // Móvil: en el hero, la banda entre el HUD y el nombre. Al final, una
+  // lente chica sobre la franja del horizonte.
+  mobile: { x0: 0.7, x1: 0.42, y0: 0.092, y1: 0.87, r0: 0.055, r1: 0.038 },
 } as const;
+
+/** Motas por nivel. 0 no dibuja motas. */
+export const MOTE_COUNT = { 1: 1500, 2: 8000, 3: 24000 } as const;
 
 export function lensPose(scroll: number, mobile: boolean): { x: number; y: number; r: number } {
   const a = mobile ? LENS.mobile : LENS.desktop;

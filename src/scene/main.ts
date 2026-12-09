@@ -6,8 +6,9 @@
  * Uniformes del contrato: scrollProgress, pointer, beamAngle, mobile.
  * reserved y capaActiva los añade el shader (sector y anillo de capa).
  *
- * Niveles 2 y 3: el haz hace raymarching (12 o 24) y una sola pasada de
- * resplandor a media resolución. Nivel 1: haz de gradiente, sin ese pase.
+ * Niveles 2 y 3: el haz hace raymarching (12 o 24), una sola pasada de
+ * resplandor a media resolución, y motas por compute. Nivel 1: haz de
+ * gradiente y motas analíticas, sin ese pase y sin compute.
  */
 
 import {
@@ -21,6 +22,7 @@ import {
 } from 'three/webgpu';
 import { uniform } from 'three/tsl';
 import { lensPose, STACK_RINGS } from './layout.ts';
+import { createMoteField } from './motes.ts';
 import { createBeauty, createBlur, createEmissive, marchStepsFor } from './shade.ts';
 import { createSpring, setTarget, stepSpring, wrapAngle } from './spring.ts';
 
@@ -45,6 +47,8 @@ export async function startScene(options) {
   const reserved = uniform(0).setName('reserved');
   const capaActiva = uniform(-1).setName('capaActiva');
   const fogTime = uniform(0).setName('fogTime');
+  const moteTime = uniform(0).setName('moteTime');
+  const moteDt = uniform(0.016).setName('moteDt');
   const uniforms = {
     scrollProgress,
     pointer,
@@ -53,6 +57,8 @@ export async function startScene(options) {
     reserved,
     capaActiva,
     fogTime,
+    moteTime,
+    moteDt,
   };
   let reservedValue = 0;
   let capaValue = -1;
@@ -62,12 +68,30 @@ export async function startScene(options) {
   let glowBlur = null;
   let emissiveQuad = null;
   let blurQuad = null;
+  let moteField = null;
   let resolutionScale = 1;
   let lastInteract = performance.now();
   let frameSamples = [];
   let overSince = null;
   let shown = false;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const longTasks = [];
+  const sceneStarted = performance.now();
+  let longObserver = null;
+  if (typeof PerformanceObserver !== 'undefined') {
+    try {
+      longObserver = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (entry.startTime < sceneStarted || entry.duration <= 50) continue;
+          if (longTasks.length < 8) longTasks.push(Math.round(entry.duration));
+        }
+        host.dataset.opticLong = longTasks.join(',');
+      });
+      longObserver.observe({ type: 'longtask', buffered: true });
+    } catch {
+      longObserver = null;
+    }
+  }
 
   let material = null;
 
@@ -196,10 +220,12 @@ export async function startScene(options) {
     material?.dispose();
     emissiveQuad?.material?.dispose();
     blurQuad?.material?.dispose();
+    moteField?.dispose();
     glowSource = null;
     glowBlur = null;
     emissiveQuad = null;
     blurQuad = null;
+    moteField = null;
     material = null;
     renderer = null;
     quad = null;
@@ -257,6 +283,8 @@ export async function startScene(options) {
     }
     material = makeMaterial(createBeauty(uniforms, steps, level >= 2 ? glowBlur.texture : null));
     quad = new QuadMesh(material);
+    moteField = createMoteField(uniforms, level);
+    if (moteField.initNode) renderer.compute(moteField.initNode);
     resizeObserver?.disconnect();
     resizeObserver = new ResizeObserver(() => applySize());
     resizeObserver.observe(document.documentElement);
@@ -289,6 +317,9 @@ export async function startScene(options) {
     if (Math.abs(capaValue - capaTarget) < 0.02) capaValue = capaTarget;
     capaActiva.value = capaValue;
     fogTime.value += dt * 0.12;
+    const step = Math.min(0.05, dt);
+    moteDt.value = step;
+    moteTime.value += step;
     const narrow = matchMedia('(max-width: 899px)').matches;
     const pose = lensPose(progress, narrow);
     host.dataset.scroll = progress.toFixed(3);
@@ -299,6 +330,8 @@ export async function startScene(options) {
     host.dataset.reserved = reservedValue.toFixed(3);
     host.dataset.section = sectionId;
     host.dataset.opticMarch = String(marchStepsFor(level));
+    host.dataset.opticMotes = String(moteField?.count ?? 0);
+    if (moteField?.updateNode) renderer.compute(moteField.updateNode);
     if (glowSource && glowBlur && emissiveQuad && blurQuad) {
       resizeGlow();
       renderer.setRenderTarget(glowSource);
@@ -308,7 +341,16 @@ export async function startScene(options) {
       renderer.setRenderTarget(null);
     }
     quad.render(renderer);
+    if (moteField) {
+      const clear = renderer.autoClear;
+      renderer.autoClear = false;
+      moteField.render(renderer);
+      renderer.autoClear = clear;
+    }
     host.dataset.opticDraws = String(renderer.info.render.drawCalls);
+    const memory = renderer.info.memory?.total;
+    if (typeof memory === 'number') host.dataset.opticMemory = String(memory);
+    host.dataset.opticEstimate = String(estimateGpuBytes(level, moteField?.bytes ?? 0));
   }
 
   async function sampleFrames(count) {
@@ -488,4 +530,15 @@ function nextFrame() {
   return new Promise((resolve) => {
     requestAnimationFrame(() => resolve());
   });
+}
+
+function estimateGpuBytes(current, moteBytes) {
+  const narrow = matchMedia('(max-width: 899px)').matches;
+  const cap = current === 2 || narrow ? 1.25 : 2;
+  const pr = Math.min(window.devicePixelRatio || 1, cap);
+  const w = Math.max(1, Math.round(window.innerWidth * pr));
+  const h = Math.max(1, Math.round(window.innerHeight * pr));
+  const color = w * h * 4 * 2;
+  const glow = current >= 2 ? Math.ceil(w / 2) * Math.ceil(h / 2) * 4 * 2 : 0;
+  return color + glow + moteBytes;
 }

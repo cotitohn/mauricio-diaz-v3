@@ -28,3 +28,4 @@ La excepción no se hereda. Termina con el PR de cierre aprobado o con una cance
 | 2026-12-09 | PR 6, intro «Encendido del fanal» | Composer 2.5 | Modelo económico (§16.6) | https://github.com/cotitohn/mauricio-diaz-v3/pull/8 |
 | 2026-12-09 | PR 7, arquitectura de escena y detección de nivel | Grok 4.7 (reasoning high) | Excepción §15 punto 2 (arquitectura de la escena). Potente. Fable no está en el entorno de este encargo | https://github.com/cotitohn/mauricio-diaz-v3/pull/9 |
 | 2026-12-09 | PR 8, shader de lente y haz | Grok 4.7 (reasoning high) | Excepción §15. Potente. Fable no está en el entorno de este encargo | https://github.com/cotitohn/mauricio-diaz-v3/pull/10 |
+| 2026-12-09 | PR 9, motas con compute | Grok 4.7 (reasoning high) | Excepción §15. Potente. Fable no está en el entorno de este encargo | |
