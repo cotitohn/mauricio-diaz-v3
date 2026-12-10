@@ -15,11 +15,11 @@ const facts = JSON.parse(
   readFileSync(new URL('./src/generated/facts.json', import.meta.url), 'utf8'),
 );
 const ORIGIN = 'https://cotitohn.github.io/mauricio-diaz-v3';
-const PAGES = [`${ORIGIN}/`, `${ORIGIN}/es/`, `${ORIGIN}/en/`];
+const PAGES = [`${ORIGIN}/es/`, `${ORIGIN}/en/`];
 const ALTERNATES = [
   { lang: 'es', url: `${ORIGIN}/es/` },
   { lang: 'en', url: `${ORIGIN}/en/` },
-  { lang: 'x-default', url: `${ORIGIN}/` },
+  { lang: 'x-default', url: `${ORIGIN}/es/` },
 ];
 
 export default defineConfig({

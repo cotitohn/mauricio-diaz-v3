@@ -1,6 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
 import {
-  CANONICAL_PUBLIC_V1,
   GITHUB,
   LINKEDIN,
   PERSON_NAME,
@@ -189,15 +188,15 @@ function avoid(locale: 'es' | 'en'): string[] {
 export function renderLlms(copy: SiteCopy, facts: BuildFacts): string {
   const locale = copy.locale;
   const other = locale === 'es' ? abs('/en/llms.txt') : abs('/llms.txt');
-  const revision =
+  const siteIntro =
     locale === 'es'
-      ? `Versión 3 en revisión (noindex). La página pública canónica hoy es ${CANONICAL_PUBLIC_V1}.`
-      : `Version 3 in review (noindex). The public canonical page today is ${CANONICAL_PUBLIC_V1}.`;
+      ? `Sitio principal de Mauricio Diaz (canónico desde 2026-12-10): ${abs('/es/')} · inglés: ${abs('/en/')}.`
+      : `Primary site for Mauricio Diaz (canonical since 2026-12-10): ${abs('/en/')} · Spanish: ${abs('/es/')}.`;
 
   const lines: string[] = [
     `# ${PERSON_NAME}`,
     '',
-    revision,
+    siteIntro,
     '',
     `> ${copy.positioning}`,
     '',
@@ -235,7 +234,7 @@ export function renderLlms(copy: SiteCopy, facts: BuildFacts): string {
     '',
     `- [${locale === 'es' ? 'Español' : 'English'}](${abs(`/${locale}/`)}): ${abs(`/${locale}/index.md`)}`,
     `- [${locale === 'es' ? 'English' : 'Español'}](${abs(locale === 'es' ? '/en/' : '/es/')}): ${abs(locale === 'es' ? '/en/index.md' : '/es/index.md')}`,
-    `- [x-default](${abs('/')}): ${abs('/index.md')}`,
+    `- [x-default](${abs('/es/')}): ${abs('/es/index.md')}`,
     '',
   ];
 

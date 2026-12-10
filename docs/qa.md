@@ -134,3 +134,19 @@ Medido con `curl -L` el 2026-12-09 (deploy vigente en `main` antes del merge de 
 - Prueba de usabilidad con 3 personas (§14).
 - Clip de intro y giro del haz para Awwwards.
 - Visto bueno de copy e inglés (`docs/pendientes.md`).
+
+## SEO canónico v3 (2026-12-10)
+
+Mau eligió la v3 como sitio público canónico. Estado esperado en `dist/` tras `npm run build`:
+
+| Página | `robots` | `rel=canonical` | hreflang en `<head>` |
+| --- | --- | --- | --- |
+| `/` (selector) | `noindex, follow` | `https://cotitohn.github.io/mauricio-diaz-v3/es/` | `es`, `en`, `x-default` → `/es/` |
+| `/es/` | `index, follow` | `https://cotitohn.github.io/mauricio-diaz-v3/es/` | `es`, `en`, `x-default` → `/es/` |
+| `/en/` | `index, follow` | `https://cotitohn.github.io/mauricio-diaz-v3/en/` | `es`, `en`, `x-default` → `/es/` |
+
+- Sitemap: solo `/es/` y `/en/` con alternates hreflang si `@astrojs/sitemap` los emite.
+- `public/robots.txt`: `Allow: /` y `Sitemap:` hacia `sitemap-index.xml` (los buscadores pueden leer antes `https://cotitohn.github.io/robots.txt` del portafolio).
+- `?gpu=0|1|2|3` sigue siendo override de revisión de escena; el canonical no incluye query string.
+- **v1** y **v2** (otros repos): deben quedar en `noindex` con canonical hacia esta v3; no se editan en este encargo.
+- Tras el cambio, Lighthouse SEO en `/es/` debería acercarse a 100 (antes 66 por `noindex` documentado en §12.3 arriba).
