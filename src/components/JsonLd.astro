@@ -26,7 +26,8 @@ interface Props {
 const { kind, locale = 'es', description, jobTitle, knowsAbout = [], faq = [] } = Astro.props;
 
 const siteRoot = abs('/');
-const personId = `${siteRoot}#person-v3`;
+const defaultLocaleUrl = abs('/es/');
+const personId = `${defaultLocaleUrl}#person-v3`;
 const orgId = `${siteRoot}#organization-v3`;
 const websiteId = `${siteRoot}#website-v3`;
 const pageUrl = kind === 'root' ? abs('/') : abs(`/${locale}/`);
@@ -39,7 +40,7 @@ const person = {
   jobTitle: jobTitle ?? 'Ingeniero de producto',
   description,
   image,
-  url: siteRoot,
+  url: defaultLocaleUrl,
   nationality: { '@type': 'Country', name: 'Honduras' },
   knowsAbout,
   sameAs: [LINKEDIN, GITHUB],

@@ -5,7 +5,7 @@ import Seo from '../components/Seo.astro';
 import JsonLd from '../components/JsonLd.astro';
 import facts from '../generated/facts.json';
 import type { CollectionEntry } from 'astro:content';
-import { abs, CANONICAL_PUBLIC_V1 } from '../lib/site';
+import { abs, CANONICAL_PUBLIC_V1, pageCanonical, ROBOTS_GATE } from '../lib/site';
 
 interface Props {
   gate: CollectionEntry<'gate'>['data'];
@@ -13,7 +13,7 @@ interface Props {
 
 const { gate } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonical = pageCanonical('es');
 const ogImage = abs('/og-root.png');
 ---
 
@@ -34,6 +34,7 @@ const ogImage = abs('/og-root.png');
       ogLocale="es_HN"
       ogImage={ogImage}
       ogAlt="Mauricio Diaz — selector de idioma, versión 3 en revisión"
+      robots={ROBOTS_GATE}
     />
     <JsonLd
       kind="root"

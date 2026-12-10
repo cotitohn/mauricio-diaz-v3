@@ -6,9 +6,13 @@ Landing personal de Mauricio Diaz, versión 3 («Fanal»).
 
 El sitio se construye con Astro (salida estática) y se publica en la URL anterior al hacer merge en `main`, con GitHub Actions (`withastro/action` + `actions/deploy-pages`). Base de Astro: `/mauricio-diaz-v3/`.
 
-## Revisión y SEO
+## Canónica y SEO
 
-Estado: **en revisión**. Cada HTML lleva `noindex, follow` hasta que Mauricio Diaz elija una sola página canónica entre la v1, la v2 y la v3. Mientras dure esa fase no se envía sitemap ni IndexNow. El pie y `llms.txt` señalan como página pública canónica de hoy a [https://cotitohn.github.io/mauricio-diaz/](https://cotitohn.github.io/mauricio-diaz/).
+Desde el **10 dic 2026**, Mau eligió la **v3** como sitio canónico: `/es/` y `/en/` llevan `index, follow`, `rel=canonical` absoluto hacia sí mismas (sin query; `?gpu=` queda como parámetro de revisión de escena), hreflang recíproco (`es`, `en`, `x-default` → `/es/`), sitemap en el build y `public/robots.txt` con la URL del sitemap.
+
+La raíz `/` sigue siendo selector de idioma con `noindex, follow` y canónico hacia `/es/`; no entra en el sitemap.
+
+**v1** ([`mauricio-diaz`](https://cotitohn.github.io/mauricio-diaz/)) y **v2** ([`mauricio-diaz-v2`](https://cotitohn.github.io/mauricio-diaz-v2/)) deben permanecer en `noindex` con canonical hacia esta v3; ese ajuste es encargo en cada repo v1/v2 (este repo no los modifica).
 
 ## Repos que no se tocan
 
@@ -60,7 +64,7 @@ Scripts de captura y QA (Playwright, Lighthouse, axe): ver `package.json` (`capt
 
 En fase de revisión puedes forzar el nivel de la escena con el query **`?gpu=0|1|2|3`** (0 = estática, 1 = WebGL 2, 2–3 = WebGPU medio/alto). Ejemplo: `https://cotitohn.github.io/mauricio-diaz-v3/es/?gpu=2`.
 
-**Antes de pasar a `index,follow` hay que quitar este override** del build o documentar que no esté enlazado en producción canónica (brief §5.3).
+El canonical ignora `?gpu=`; no enlazar variantes con `gpu` como URL canónica en sitios externos.
 
 Documentación de niveles y mediciones: `docs/gpu.md`. QA: `docs/qa.md`.
 
